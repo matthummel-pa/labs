@@ -7,6 +7,13 @@ const out = (name, payload) =>
   writeFileSync(new URL(`../src/data/${name}.json`, import.meta.url), JSON.stringify({ fetchedAt: new Date().toISOString(), ...payload }, null, 2));
 
 const HOSTINGER = 'https://developers.hostinger.com';
+// PUBLIC-SAFE: only these sites are ever written to disk or shown. Edit this list to show more.
+const PUBLIC_SITES = ['cobbleandcandle.matthummel.com', 'walkridge.matthummel.com', 'acreline.matthummel.com'];
+// Reduce raw API data to public-safe fields before it is saved. IPs and hostnames never leave this function.
+const sanitize = {
+  vps: (list) => [{ total: list.length, running: list.filter((v) => v.state === 'running').length }],
+  sites: (list) => list.map((s) => ({ domain: s.domains?.[0]?.fqdn ?? s.details?.domains?.[0]?.fqdn ?? s.domain, active: (s.state ?? s.details?.state) === 'active' })).filter((s) => PUBLIC_SITES.includes(s.domain)),
+};
 async function hostinger(name, path) {
   const token = process.env.HOSTINGER_API_TOKEN;
   if (!token) return out(name, { ok: false, error: 'HOSTINGER_API_TOKEN not set', data: [] });
@@ -14,7 +21,8 @@ async function hostinger(name, path) {
     const r = await fetch(HOSTINGER + path, { headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' } });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const j = await r.json();
-    out(name, { ok: true, data: Array.isArray(j) ? j : (j.data ?? j) });
+    const raw = Array.isArray(j) ? j : (j.data ?? j);
+    out(name, { ok: true, data: sanitize[name](Array.isArray(raw) ? raw : []) });
   } catch (e) { out(name, { ok: false, error: String(e.message || e), data: [] }); }
 }
 

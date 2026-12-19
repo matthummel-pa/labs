@@ -57,17 +57,11 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
   </section>
 
   <section id="servers" aria-labelledby="servers-h">
-    <h2 id="servers-h">VPS</h2>
+    <h2 id="servers-h">Infrastructure</h2>
     {vmList.length ? (
       <div class="grid" style="margin-top:24px">
-        {vmList.map((v) => (
-          <div class="card">
-            <div class="label">{v.hostname ?? `VM ${v.id}`}</div>
-            <div class="stat">{v.plan ?? '—'}</div>
-            <span class={`chip ${v.state === 'running' ? 'ok' : 'warn'}`}>{v.state ?? 'unknown'}</span>
-            <p class="mono" style="font-size:.85rem;margin:12px 0 0">{v.ipv4?.[0]?.address ?? ''} · {v.cpus ?? '?'} vCPU · {v.memory ? Math.round(v.memory / 1024) : '?'} GB</p>
-          </div>
-        ))}
+        <div class="card"><div class="label">VPS running</div><div class="stat">{vmList[0].running} <span class="label">of {vmList[0].total}</span></div></div>
+        <div class="card"><div class="label">Sites on Hostinger</div><div class="stat">{siteList.length}</div><span class="label">shown below</span></div>
       </div>
     ) : (
       <div class="card warn-card" style="margin-top:24px"><span class="chip warn">No data</span><p>Hostinger VPS: {vps.error ?? 'none returned'}</p></div>
@@ -75,12 +69,17 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
   </section>
 
   <section id="sites" aria-labelledby="sites-h">
-    <h2 id="sites-h">Websites</h2>
+    <h2 id="sites-h">What I'm building</h2>
     {siteList.length ? (
-      <div class="card scroll" style="margin-top:24px"><table>
-        <thead><tr><th>Domain</th><th>State</th></tr></thead>
-        <tbody>{siteList.map((s) => <tr><td class="mono">{s.domain ?? s.username ?? '—'}</td><td><span class={`chip ${s.is_enabled === false ? 'warn' : 'ok'}`}>{s.is_enabled === false ? 'disabled' : 'active'}</span></td></tr>)}</tbody>
-      </table></div>
+      <div class="grid" style="margin-top:24px">
+        {siteList.map((s) => (
+          <a class="card" href={`https://${s.domain}`} style="text-decoration:none">
+            <div class="label">Live site</div>
+            <div class="stat" style="font-size:1.3rem;word-break:break-all">{s.domain}</div>
+            <span class={`chip ${s.active ? 'ok' : 'warn'}`}>{s.active ? 'active' : 'paused'}</span>
+          </a>
+        ))}
+      </div>
     ) : (
       <div class="card warn-card" style="margin-top:24px"><span class="chip warn">No data</span><p>Hostinger sites: {sites.error ?? 'none returned'}</p></div>
     )}
