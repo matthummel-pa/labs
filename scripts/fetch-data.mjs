@@ -7,8 +7,11 @@ const out = (name, payload) =>
   writeFileSync(new URL(`../src/data/${name}.json`, import.meta.url), JSON.stringify({ fetchedAt: new Date().toISOString(), ...payload }, null, 2));
 
 const HOSTINGER = 'https://developers.hostinger.com';
-// PUBLIC-SAFE: only these sites are ever written to disk or shown. Edit this list to show more.
-const PUBLIC_SITES = ['cobbleandcandle.matthummel.com', 'walkridge.matthummel.com', 'acreline.matthummel.com'];
+// PUBLIC-SAFE: only these sites are ever written to disk or shown.
+// Set PUBLIC_SITES to a comma-separated list of your own domains. An empty or missing value uses the original three.
+const DEFAULT_SITES = ['cobbleandcandle.matthummel.com', 'walkridge.matthummel.com', 'acreline.matthummel.com'];
+const fromEnv = (process.env.PUBLIC_SITES || '').split(',').map((s) => s.trim()).filter(Boolean);
+const PUBLIC_SITES = fromEnv.length ? fromEnv : DEFAULT_SITES;
 // Reduce raw API data to public-safe fields before it is saved. IPs and hostnames never leave this function.
 const sanitize = {
   vps: (list) => [{ total: list.length, running: list.filter((v) => v.state === 'running').length }],

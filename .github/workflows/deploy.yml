@@ -1,4 +1,4 @@
-name: Build and publish labs.matthummel.com
+name: Build and publish the dev hub
 on:
   push: { branches: [main] }
   schedule: [{ cron: '17 10 * * *' }]   # daily rebuild so the numbers stay fresh
@@ -20,7 +20,10 @@ jobs:
           GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
           GA4_SA_EMAIL: ${{ secrets.GA4_SA_EMAIL }}
           GA4_SA_KEY: ${{ secrets.GA4_SA_KEY }}
-      # Publish the built site to the `deploy` branch. Hostinger pulls that branch as a static site.
+          # Optional repository variables. Empty values fall back to the defaults in the code.
+          SITE_URL: ${{ vars.SITE_URL }}
+          PUBLIC_SITES: ${{ vars.PUBLIC_SITES }}
+      # Publish the built site to the `deploy` branch. Point any static host at that branch.
       - name: Push dist to deploy branch
         run: |
           cd dist

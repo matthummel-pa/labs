@@ -3,11 +3,11 @@
 ## Traffic
 Source: GA4 Data API (service account). Shows users, sessions, page views and engagement rate for the last 28 days, a daily-users sparkline and the 10 most viewed pages. The sparkline has a text label with the peak value for screen readers.
 
-## VPS
-Source: Hostinger API `GET /api/vps/v1/virtual-machines`. One card per machine: hostname, plan, running state, first IPv4 address, vCPUs and memory.
+## VPS (optional)
+Source: Hostinger API `GET /api/vps/v1/virtual-machines`. Only a count is saved: how many machines exist and how many are running. Hostnames, IPs and plans are never written to disk. If you have no VPS, the tile shows an empty state.
 
-## Websites
-Source: Hostinger API `GET /api/hosting/v1/websites`. A table of domains and whether each is active.
+## Sites and subsites
+Source: Hostinger API `GET /api/hosting/v1/websites`. A table of domains and whether each is active. Only domains listed in `PUBLIC_SITES` are saved or shown, so a fork must set that variable to see its own sites.
 
 ## Empty states
 Each source writes `{ ok, error, data }` to `src/data/`. When `ok` is false the section shows a "No data" card with the reason. A bad token or a closed API never fails the build.
