@@ -2,6 +2,9 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com). Versions follow [SemVer](https://semver.org).
 
+## [0.2.0] - 2026-12-19
+- Light-mode dashboard layout: sidebar, KPI tiles, bar chart, profile.
+
 ## [0.1.0] - 2026-12-19
 
 ### Added

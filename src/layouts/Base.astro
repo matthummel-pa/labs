@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-const { title = 'Hummel dev hub' } = Astro.props;
+const { title = 'Hummel dev hub', heading = 'Overview' } = Astro.props;
+const path = Astro.url.pathname;
 ---
 <!doctype html>
 <html lang="en">
@@ -8,18 +9,31 @@ const { title = 'Hummel dev hub' } = Astro.props;
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="robots" content="noindex,nofollow" />
-  <meta name="description" content="Private dev hub for matthummel.com: servers, sites, traffic and signups." />
+  <meta name="color-scheme" content="light" />
+  <meta name="description" content="Dev hub for matthummel.com: sites, traffic and what I'm building." />
   <title>{title}</title>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="wrap">
-    <header class="top">
-      <a class="brand" href="/">MATT HUMMEL</a>
-      <span class="label">labs.matthummel.com</span>
-    </header>
-    <main id="main"><slot /></main>
-    <footer>Built with Astro. Data fetched at build time.</footer>
+  <div class="app">
+    <aside class="side">
+      <a class="brand" href="/"><span class="logo" aria-hidden="true">MH</span><span><span class="wordmark">MATT HUMMEL</span><small>Dev hub</small></span></a>
+      <nav class="nav" aria-label="Sections">
+        <a class="on" href="#overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview</a>
+        <a href="#traffic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-7"/></svg>Traffic</a>
+        <a href="#infra"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/></svg>Infrastructure</a>
+        <a href="#sites"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Sites</a>
+        <a href="#profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Profile</a>
+      </nav>
+      <div class="me">
+        <div class="me-row"><span class="avatar" aria-hidden="true">MH</span><div><div class="me-name">Matt Hummel</div><div class="me-role">Full-stack and WordPress developer</div></div></div>
+        <a href="https://matthummel.com/">matthummel.com</a>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="topbar"><div><h1>{heading}</h1><p class="muted">labs.matthummel.com</p></div></header>
+      <main id="main" class="body"><slot /></main>
+    </div>
   </div>
 </body>
 </html>

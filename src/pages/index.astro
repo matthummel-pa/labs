@@ -19,71 +19,85 @@ const max = Math.max(1, ...daily);
 const pts = daily.map((v, i) => `${(i / Math.max(1, daily.length - 1)) * 300},${76 - (v / max) * 70}`).join(' ');
 
 const vmList = Array.isArray(vps.data) ? vps.data : [];
+const days = (gaDaily.rows ?? []).map((r) => ({ d: String(r[0]), v: +r[1] }));
+const bw = days.length ? 300 / days.length : 0;
+const pageMax = Math.max(1, ...(gaPages.rows ?? []).map((r) => +r[1]));
 const siteList = Array.isArray(sites.data) ? sites.data : [];
 const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' });
 ---
-<Base title="Hummel dev hub">
-  <section class="rise">
-    <p class="eyebrow">Private dev hub</p>
-    <h1>Everything I run, <span class="grad">one page.</span></h1>
-    <p class="lede">Servers, sites and traffic for matthummel.com, refreshed on every build.</p>
+<Base title="Hummel dev hub" heading="Overview">
+  <section id="overview" aria-labelledby="ov-h">
+    <h2 id="ov-h">Overview</h2>
+    <div class="tiles">
+      <div class="tile"><span class="k">Users, 28 days</span><span class="stat">{t ? stats[0][1] : '—'}</span><span class="muted">{t ? 'Google Analytics' : 'Not connected yet'}</span></div>
+      <div class="tile"><span class="k">Page views</span><span class="stat">{t ? stats[2][1] : '—'}</span><span class="muted">Last 28 days</span></div>
+      <div class="tile"><span class="k">Servers running</span><span class="stat">{vmList.length ? `${vmList[0].running}/${vmList[0].total}` : '—'}</span><span class="muted">Hostinger VPS</span></div>
+      <div class="tile"><span class="k">Live sites</span><span class="stat">{siteList.length}</span><span class="muted">Shown below</span></div>
+    </div>
   </section>
 
-  <section id="traffic" aria-labelledby="traffic-h">
+  <section id="traffic" aria-labelledby="traffic-h" style="--c:#0891b2">
     <h2 id="traffic-h">Traffic, last 28 days</h2>
     {t ? (
-      <div class="grid" style="margin-top:24px">
-        {stats.map(([l, v], i) => (
-          <div class={`card ${i === 0 ? 'glow' : ''}`}><div class="label">{l}</div><div class="stat">{v}</div></div>
-        ))}
-        <div class="card" style="grid-column:1/-1">
-          <div class="label">Users per day</div>
-          <svg class="spark" viewBox="0 0 300 80" preserveAspectRatio="none" role="img" aria-label={`Daily users, peak ${max}`}>
-            <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset=".52" stop-color="#22d3ee"/><stop offset="1" stop-color="#a3e635"/></linearGradient></defs>
-            <polyline points={pts} fill="none" stroke="url(#g)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+      <div class="grid">
+        <div class="card"><div class="label">Users per day</div>
+          <svg class="chart" viewBox="0 0 300 80" preserveAspectRatio="none" role="img" aria-label={`Daily users, peak ${max}`}>
+            {days.map((x, i) => <rect x={i * bw + 1} width={Math.max(1, bw - 2)} y={78 - (x.v / max) * 72} height={(x.v / max) * 72} rx="1.5" fill="#1d5fd6" />)}
           </svg>
         </div>
-        <div class="card" style="grid-column:1/-1">
-          <div class="label">Top pages</div>
+        <div class="card"><div class="label">Top pages</div>
           <div class="scroll"><table>
             <thead><tr><th>Path</th><th class="num">Views</th></tr></thead>
-            <tbody>{(gaPages.rows ?? []).map((r) => <tr><td class="mono">{r[0]}</td><td class="num">{nf.format(+r[1])}</td></tr>)}</tbody>
+            <tbody>{(gaPages.rows ?? []).map((r) => <tr><td class="mono">{r[0]}</td><td class="num"><span class="bar"><i style={`width:${(+r[1] / pageMax) * 100}%`}></i></span>{nf.format(+r[1])}</td></tr>)}</tbody>
           </table></div>
+        </div>
+        <div class="tiles" style="grid-column:1/-1">
+          {stats.map(([l, v]) => <div class="tile"><span class="k">{l}</span><span class="stat">{v}</span></div>)}
         </div>
       </div>
     ) : (
-      <div class="card warn-card" style="margin-top:24px"><span class="chip warn">No data</span><p>GA4: {gaTotals.error ?? 'not loaded'}</p></div>
+      <div class="card"><span class="chip warn">No data yet</span><p class="muted">Traffic appears once Google Analytics is connected to this build.</p></div>
     )}
   </section>
 
-  <section id="servers" aria-labelledby="servers-h">
-    <h2 id="servers-h">Infrastructure</h2>
+  <section id="infra" aria-labelledby="infra-h" style="--c:#4d7c0f">
+    <h2 id="infra-h">Infrastructure</h2>
     {vmList.length ? (
-      <div class="grid" style="margin-top:24px">
-        <div class="card"><div class="label">VPS running</div><div class="stat">{vmList[0].running} <span class="label">of {vmList[0].total}</span></div></div>
-        <div class="card"><div class="label">Sites on Hostinger</div><div class="stat">{siteList.length}</div><span class="label">shown below</span></div>
+      <div class="tiles">
+        <div class="tile"><span class="k">VPS running</span><span class="stat">{vmList[0].running} <span class="label">of {vmList[0].total}</span></span></div>
+        <div class="tile"><span class="k">Sites on Hostinger</span><span class="stat">{siteList.length}</span></div>
       </div>
     ) : (
-      <div class="card warn-card" style="margin-top:24px"><span class="chip warn">No data</span><p>Hostinger VPS: {vps.error ?? 'none returned'}</p></div>
+      <div class="card"><span class="chip warn">No data yet</span><p class="muted">Server counts appear once the Hostinger token is added to this build.</p></div>
     )}
   </section>
 
-  <section id="sites" aria-labelledby="sites-h">
+  <section id="sites" aria-labelledby="sites-h" style="--c:#b45309">
     <h2 id="sites-h">What I'm building</h2>
     {siteList.length ? (
-      <div class="grid" style="margin-top:24px">
+      <div class="grid">
         {siteList.map((s) => (
-          <a class="card" href={`https://${s.domain}`} style="text-decoration:none">
+          <a class="card site" href={`https://${s.domain}`}>
             <div class="label">Live site</div>
-            <div class="stat" style="font-size:1.3rem;word-break:break-all">{s.domain}</div>
+            <div class="stat">{s.domain}</div>
             <span class={`chip ${s.active ? 'ok' : 'warn'}`}>{s.active ? 'active' : 'paused'}</span>
           </a>
         ))}
       </div>
     ) : (
-      <div class="card warn-card" style="margin-top:24px"><span class="chip warn">No data</span><p>Hostinger sites: {sites.error ?? 'none returned'}</p></div>
+      <div class="card"><span class="chip warn">No data yet</span><p class="muted">Sites appear once the Hostinger token is added to this build.</p></div>
     )}
   </section>
 
-  <p class="label">Data fetched {when(gaTotals.fetchedAt)} ET</p>
+  <section id="profile" aria-labelledby="pf-h" style="--c:#7c3aed">
+    <h2 id="pf-h">Profile</h2>
+    <div class="card">
+      <div class="me-row"><span class="avatar lg" aria-hidden="true">MH</span><div><h3>Matt Hummel</h3><p class="muted">Full-stack and WordPress developer · Gettysburg, PA</p></div></div>
+      <p>Freelance, contract and agency overflow work for small shops, tours, inns, real estate agents and agencies.</p>
+      <div class="stack"><span class="chip">Sage</span><span class="chip">Blade</span><span class="chip">Tailwind CSS</span><span class="chip">Vite</span><span class="chip">PHP</span><span class="chip">GitHub Actions</span></div>
+      <p><a href="https://matthummel.com/">matthummel.com</a></p>
+    </div>
+  </section>
+
+  <footer>Data fetched {gaTotals.fetchedAt ? when(gaTotals.fetchedAt) + ' ET' : 'at build time'}. Built with Astro.</footer>
 </Base>
