@@ -1,0 +1,17 @@
+{
+  "name": "hummel-dev-hub",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "data": "node scripts/fetch-data.mjs",
+    "dev": "astro dev",
+    "build": "node scripts/fetch-data.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.0.0",
+    "@fontsource/inter": "^5.0.0",
+    "@fontsource/ibm-plex-sans": "^5.0.0",
+    "@fontsource/ibm-plex-mono": "^5.0.0"
+  }
+}

@@ -1,0 +1,25 @@
+---
+import '../styles/global.css';
+const { title = 'Hummel dev hub' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="description" content="Private dev hub for matthummel.com: servers, sites, traffic and signups." />
+  <title>{title}</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/">MATT HUMMEL</a>
+      <span class="label">labs.matthummel.com</span>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>Built with Astro. Data fetched at build time.</footer>
+  </div>
+</body>
+</html>

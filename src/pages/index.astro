@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import vps from '../data/vps.json';
+import sites from '../data/sites.json';
+import gaTotals from '../data/ga_totals.json';
+import gaDaily from '../data/ga_daily.json';
+import gaPages from '../data/ga_pages.json';
+
+const nf = new Intl.NumberFormat('en-US');
+const t = gaTotals.rows?.[0];
+const stats = t ? [
+  ['Users', nf.format(+t[0])], ['Sessions', nf.format(+t[1])],
+  ['Page views', nf.format(+t[2])], ['Engagement', (+t[3] * 100).toFixed(0) + '%'],
+] : [];
+
+// Sparkline path from daily users (viewBox 0 0 300 80).
+const daily = (gaDaily.rows ?? []).map((r) => +r[1]);
+const max = Math.max(1, ...daily);
+const pts = daily.map((v, i) => `${(i / Math.max(1, daily.length - 1)) * 300},${76 - (v / max) * 70}`).join(' ');
+
+const vmList = Array.isArray(vps.data) ? vps.data : [];
+const siteList = Array.isArray(sites.data) ? sites.data : [];
+const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' });
+---
+<Base title="Hummel dev hub">
+  <section class="rise">
+    <p class="eyebrow">Private dev hub</p>
+    <h1>Everything I run, <span class="grad">one page.</span></h1>
+    <p class="lede">Servers, sites and traffic for matthummel.com, refreshed on every build.</p>
+  </section>
+
+  <section id="traffic" aria-labelledby="traffic-h">
+    <h2 id="traffic-h">Traffic, last 28 days</h2>
+    {t ? (
+      <div class="grid" style="margin-top:24px">
+        {stats.map(([l, v], i) => (
+          <div class={`card ${i === 0 ? 'glow' : ''}`}><div class="label">{l}</div><div class="stat">{v}</div></div>
+        ))}
+        <div class="card" style="grid-column:1/-1">
+          <div class="label">Users per day</div>
+          <svg class="spark" viewBox="0 0 300 80" preserveAspectRatio="none" role="img" aria-label={`Daily users, peak ${max}`}>
+            <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset=".52" stop-color="#22d3ee"/><stop offset="1" stop-color="#a3e635"/></linearGradient></defs>
+            <polyline points={pts} fill="none" stroke="url(#g)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+        <div class="card" style="grid-column:1/-1">
+          <div class="label">Top pages</div>
+          <div class="scroll"><table>
+            <thead><tr><th>Path</th><th class="num">Views</th></tr></thead>
+            <tbody>{(gaPages.rows ?? []).map((r) => <tr><td class="mono">{r[0]}</td><td class="num">{nf.format(+r[1])}</td></tr>)}</tbody>
+          </table></div>
+        </div>
+      </div>
+    ) : (
+      <div class="card warn-card" style="margin-top:24px"><span class="chip warn">No data</span><p>GA4: {gaTotals.error ?? 'not loaded'}</p></div>
+    )}
+  </section>
+
+  <section id="servers" aria-labelledby="servers-h">
+    <h2 id="servers-h">VPS</h2>
+    {vmList.length ? (
+      <div class="grid" style="margin-top:24px">
+        {vmList.map((v) => (
+          <div class="card">
+            <div class="label">{v.hostname ?? `VM ${v.id}`}</div>
+            <div class="stat">{v.plan ?? '—'}</div>
+            <span class={`chip ${v.state === 'running' ? 'ok' : 'warn'}`}>{v.state ?? 'unknown'}</span>
+            <p class="mono" style="font-size:.85rem;margin:12px 0 0">{v.ipv4?.[0]?.address ?? ''} · {v.cpus ?? '?'} vCPU · {v.memory ? Math.round(v.memory / 1024) : '?'} GB</p>
+          </div>
+        ))}
+      </div>
+    ) : (
+      <div class="card warn-card" style="margin-top:24px"><span class="chip warn">No data</span><p>Hostinger VPS: {vps.error ?? 'none returned'}</p></div>
+    )}
+  </section>
+
+  <section id="sites" aria-labelledby="sites-h">
+    <h2 id="sites-h">Websites</h2>
+    {siteList.length ? (
+      <div class="card scroll" style="margin-top:24px"><table>
+        <thead><tr><th>Domain</th><th>State</th></tr></thead>
+        <tbody>{siteList.map((s) => <tr><td class="mono">{s.domain ?? s.username ?? '—'}</td><td><span class={`chip ${s.is_enabled === false ? 'warn' : 'ok'}`}>{s.is_enabled === false ? 'disabled' : 'active'}</span></td></tr>)}</tbody>
+      </table></div>
+    ) : (
+      <div class="card warn-card" style="margin-top:24px"><span class="chip warn">No data</span><p>Hostinger sites: {sites.error ?? 'none returned'}</p></div>
+    )}
+  </section>
+
+  <p class="label">Data fetched {when(gaTotals.fetchedAt)} ET</p>
+</Base>
