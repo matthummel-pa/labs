@@ -1,5 +1,6 @@
 // Build-time data fetch. Each source writes src/data/<name>.json.
 // Missing token or failed call => { ok:false, error } so the page shows an empty state instead of breaking the build.
+import { readFileSync } from 'node:fs';
 import { writeFileSync } from 'node:fs';
 import { createSign } from 'node:crypto';
 
@@ -49,7 +50,31 @@ async function ga4(name, body) {
   } catch (e) { out(name, { ok: false, error: String(e.message || e), rows: [] }); }
 }
 
+
+// GitHub: public profile and public repos only. Set GH_USER to your login; GITHUB_TOKEN (optional) raises the rate limit.
+async function github() {
+  const user = process.env.GH_USER || 'matthummel-pa';
+  // Repos whose names contain any of these words are left off the public page (client work).
+  const HIDE = (process.env.HIDE_REPOS || 'bradley,dobbin').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+  const headers = { Accept: 'application/vnd.github+json', ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}) };
+  try {
+    const [u, r] = await Promise.all([
+      fetch(`https://api.github.com/users/${user}`, { headers }),
+      fetch(`https://api.github.com/users/${user}/repos?per_page=100&sort=updated`, { headers }),
+    ]);
+    if (!u.ok || !r.ok) throw new Error(`HTTP ${u.ok ? r.status : u.status}`);
+    const p = await u.json(); const repos = await r.json();
+    out('github', { ok: true, profile: { login: p.login, name: p.name || p.login, bio: p.bio || '', location: p.location || '', blog: p.blog || '', avatar: p.avatar_url, followers: p.followers, following: p.following, repos: p.public_repos, since: p.created_at, url: p.html_url },
+      repos: repos.filter((x) => !x.fork && !x.private && !HIDE.some((h) => x.name.toLowerCase().includes(h))).map((x) => ({ name: x.name, url: x.html_url, description: x.description || '', language: x.language || '', stars: x.stargazers_count, forks: x.forks_count, issues: x.open_issues_count, topics: x.topics || [], updated: x.pushed_at || x.updated_at })) });
+  } catch (e) {
+    // Keep the last good snapshot if GitHub can't be reached.
+    try { if (JSON.parse(readFileSync(new URL('../src/data/github.json', import.meta.url), 'utf8')).ok) return; } catch { /* no snapshot */ }
+    out('github', { ok: false, error: String(e.message || e), profile: null, repos: [] });
+  }
+}
+
 await Promise.all([
+  github(),
   hostinger('vps', '/api/vps/v1/virtual-machines'),
   hostinger('sites', '/api/hosting/v1/websites'),
   ga4('ga_totals', { dateRanges: [{ startDate: '28daysAgo', endDate: 'today' }], metrics: [{ name: 'totalUsers' }, { name: 'sessions' }, { name: 'screenPageViews' }, { name: 'engagementRate' }] }),

@@ -5,6 +5,7 @@ import sites from '../data/sites.json';
 import gaTotals from '../data/ga_totals.json';
 import gaDaily from '../data/ga_daily.json';
 import gaPages from '../data/ga_pages.json';
+import gh from '../data/github.json';
 
 const nf = new Intl.NumberFormat('en-US');
 const t = gaTotals.rows?.[0];
@@ -22,6 +23,11 @@ const vmList = Array.isArray(vps.data) ? vps.data : [];
 const days = (gaDaily.rows ?? []).map((r) => ({ d: String(r[0]), v: +r[1] }));
 const bw = days.length ? 300 / days.length : 0;
 const pageMax = Math.max(1, ...(gaPages.rows ?? []).map((r) => +r[1]));
+const LANG = { PHP: '#4f5d95', JavaScript: '#b89b00', HTML: '#e34c26', CSS: '#7c3aed', SCSS: '#be185d', Shell: '#3f7a0b', Astro: '#b45309' };
+const ghRepos = gh.ok ? gh.repos : [];
+const langCounts = Object.entries(ghRepos.reduce((a, r) => (r.language ? { ...a, [r.language]: (a[r.language] || 0) + 1 } : a), {})).sort((a, b) => b[1] - a[1]);
+const langTotal = langCounts.reduce((n, [, c]) => n + c, 0) || 1;
+const ghStars = ghRepos.reduce((n, r) => n + r.stars, 0);
 const siteList = Array.isArray(sites.data) ? sites.data : [];
 const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' });
 ---
@@ -86,6 +92,42 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
       </div>
     ) : (
       <div class="card"><span class="chip warn">No data yet</span><p class="muted">Sites appear once the Hostinger token is added to this build.</p></div>
+    )}
+  </section>
+
+  <section id="github" aria-labelledby="gh-h" style="--c:#0f766e">
+    <h2 id="gh-h">GitHub</h2>
+    {gh.ok && gh.profile ? (
+      <div class="split">
+        <div class="card">
+          <div class="me-row"><img src={gh.profile.avatar} alt="" width="72" height="72" style="border-radius:50%;border:1px solid var(--line)" /><div><h3 style="font-size:18px">{gh.profile.name}</h3><p class="muted">@{gh.profile.login}</p></div></div>
+          <p>{gh.profile.bio}</p>
+          <p class="muted">{gh.profile.location} · {nf.format(gh.profile.followers)} followers · {nf.format(gh.profile.following)} following</p>
+          <p><a href={gh.profile.url}>Open on GitHub</a></p>
+        </div>
+        <div style="display:grid;gap:14px">
+          <div class="tiles">
+            <div class="tile"><span class="k">Repositories</span><span class="stat">{nf.format(gh.profile.repos)}</span></div>
+            <div class="tile"><span class="k">Stars earned</span><span class="stat">{nf.format(ghStars)}</span></div>
+            <div class="tile"><span class="k">Followers</span><span class="stat">{nf.format(gh.profile.followers)}</span></div>
+          </div>
+          <div class="card"><h3>Languages</h3>
+            <div class="langbar">{langCounts.map(([l, n]) => <span style={`width:${(n / langTotal) * 100}%;background:${LANG[l] || '#5b6b85'}`} title={`${l}: ${n}`}></span>)}</div>
+            <div class="chips">{langCounts.map(([l, n]) => <span class="chip" style={`border-left:4px solid ${LANG[l] || '#5b6b85'}`}>{l} · {n}</span>)}</div>
+          </div>
+        </div>
+      </div>
+      <div class="grid">
+        {ghRepos.slice(0, 12).map((r) => (
+          <article class="card repo">
+            <h3><a href={r.url}>{r.name}</a></h3>
+            <p class="muted">{r.description || 'No description.'}</p>
+            <div class="chips">{r.language && <span class="chip" style={`border-left:4px solid ${LANG[r.language] || '#5b6b85'}`}>{r.language}</span>}{r.topics.slice(0, 4).map((t) => <span class="chip">{t}</span>)}{r.stars > 0 && <span class="chip">★ {r.stars}</span>}</div>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="card"><span class="chip warn">No data yet</span><p class="muted">GitHub repos appear on the next build.</p></div>
     )}
   </section>
 

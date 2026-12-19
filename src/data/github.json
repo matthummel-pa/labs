@@ -1,0 +1,165 @@
+{
+ "ok": true,
+ "profile": {
+  "login": "matthummel-pa",
+  "name": "Matt Hummel",
+  "bio": "WordPress developer in Gettysburg, PA. I build custom themes, plugins, and automation for agencies and small businesses.",
+  "location": "Gettysburg, PA",
+  "blog": "matthummel.com",
+  "avatar": "https://avatars.githubusercontent.com/u/194507806?v=4",
+  "followers": 74,
+  "following": 97,
+  "repos": 34,
+  "since": "2025-01-10T13:59:56Z",
+  "url": "https://github.com/matthummel-pa"
+ },
+ "repos": [
+  {
+   "name": "labs",
+   "url": "https://github.com/matthummel-pa/labs",
+   "description": "Astro learning lab built with Claude Code. A public dev hub for matthummel.com. Fork it to build your own.",
+   "language": "Astro",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "topics": [],
+   "updated": "2026-12-18T00:00:00Z"
+  },
+  {
+   "name": "wp-acreline",
+   "url": "https://github.com/matthummel-pa/wp-acreline",
+   "description": "Acreline is a WordPress theme for real estate agents and small teams: searchable listings, agent profiles, showing requests, neighborhood guides.",
+   "language": "PHP",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "topics": [
+    "gutenberg",
+    "real-estate",
+    "sage",
+    "wordpress-theme"
+   ],
+   "updated": "2026-12-18T00:00:00Z"
+  },
+  {
+   "name": "matthummel-theme",
+   "url": "https://github.com/matthummel-pa/matthummel-theme",
+   "description": "Sage 11 WordPress theme for matthummel.com: Blade, Tailwind v4, Vite.",
+   "language": "PHP",
+   "stars": 3,
+   "forks": 0,
+   "issues": 6,
+   "topics": [
+    "bedrock",
+    "sage-theme",
+    "tailwindcss",
+    "vite",
+    "wordpress"
+   ],
+   "updated": "2026-12-18T00:00:00Z"
+  },
+  {
+   "name": "wp-cobbleandcandle",
+   "url": "https://github.com/matthummel-pa/wp-cobbleandcandle",
+   "description": "Cobble & Candle is a WordPress block theme for restaurants, taverns, and inns. Sage 11, Tailwind v4, Vite.",
+   "language": "PHP",
+   "stars": 0,
+   "forks": 0,
+   "issues": 3,
+   "topics": [
+    "gutenberg",
+    "hospitality",
+    "woocommerce",
+    "wordpress-theme"
+   ],
+   "updated": "2026-12-18T00:00:00Z"
+  },
+  {
+   "name": "wp-walkridge",
+   "url": "https://github.com/matthummel-pa/wp-walkridge",
+   "description": "Walkridge is a WordPress theme for tour operators and licensed guides, sold as WooCommerce products.",
+   "language": "PHP",
+   "stars": 2,
+   "forks": 0,
+   "issues": 2,
+   "topics": [
+    "gutenberg",
+    "woocommerce",
+    "wordpress-theme"
+   ],
+   "updated": "2026-12-18T00:00:00Z"
+  },
+  {
+   "name": "ai-dev-standards-playbook",
+   "url": "https://github.com/matthummel-pa/ai-dev-standards-playbook",
+   "description": "Rules, skills, slash commands and a deploy kit that teach Claude Code how to build WordPress and front-end projects.",
+   "language": "Shell",
+   "stars": 0,
+   "forks": 0,
+   "issues": 2,
+   "topics": [
+    "claude-code",
+    "sage",
+    "tailwindcss",
+    "wordpress"
+   ],
+   "updated": "2026-12-18T00:00:00Z"
+  },
+  {
+   "name": "tocguide",
+   "url": "https://github.com/matthummel-pa/tocguide",
+   "description": "Lightweight, server-rendered Table of Contents block for Gutenberg. Accessible and SEO-friendly.",
+   "language": "PHP",
+   "stars": 2,
+   "forks": 0,
+   "issues": 8,
+   "topics": [
+    "accessibility",
+    "gutenberg-block",
+    "wordpress-plugin"
+   ],
+   "updated": "2026-12-18T00:00:00Z"
+  },
+  {
+   "name": "keepary",
+   "url": "https://github.com/matthummel-pa/keepary",
+   "description": "A personal experiment in full-stack development, built in collaboration with Claude.",
+   "language": "JavaScript",
+   "stars": 4,
+   "forks": 0,
+   "issues": 0,
+   "topics": [
+    "netlify",
+    "reactjs",
+    "supabase"
+   ],
+   "updated": "2026-12-18T00:00:00Z"
+  },
+  {
+   "name": "repofolio",
+   "url": "https://github.com/matthummel-pa/repofolio",
+   "description": "Turn your GitHub repos and website projects into a living portfolio for WordPress.",
+   "language": "PHP",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "topics": [
+    "github-api",
+    "gutenberg",
+    "wordpress-plugin"
+   ],
+   "updated": "2026-12-18T00:00:00Z"
+  },
+  {
+   "name": "wp-theme-desk",
+   "url": "https://github.com/matthummel-pa/wp-theme-desk",
+   "description": "Support desk for WordPress themes. Tickets, a saved reference, a changelog.",
+   "language": "CSS",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "topics": [],
+   "updated": "2026-12-18T00:00:00Z"
+  }
+ ]
+}
