@@ -1,5 +1,7 @@
 {
   "name": "hummel-dev-hub",
+  "version": "0.1.0",
+  "description": "Private dev hub for matthummel.com: Hostinger servers and sites plus GA4 traffic, built with Astro.",
   "type": "module",
   "private": true,
   "scripts": {

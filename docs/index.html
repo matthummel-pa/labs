@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hummel dev hub: support</title>
+<meta name="description" content="Setup help, troubleshooting and release notes for the Hummel dev hub.">
+<style>
+:root{--ink:#f1f5fb;--soft:#b7c6dc;--muted:#7d8fb0;--line:#1c3358;--cyan:#22d3ee;--lime:#a3e635;--grad:linear-gradient(90deg,#3b82f6,#22d3ee 52%,#a3e635)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--soft);font:400 1rem/1.6 system-ui,'IBM Plex Sans',sans-serif;background:radial-gradient(circle,rgba(103,232,249,.14) 1.5px,transparent 2px) 0 0/34px 34px,linear-gradient(160deg,#081a36,#061226 55%,#040b18);background-attachment:fixed;min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:24px clamp(16px,4vw,40px) 64px}
+.brand{font-weight:900;letter-spacing:.06em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.eyebrow{font:500 .75rem ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);margin:48px 0 0}
+h1{font-weight:900;font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:-.04em;line-height:1;color:#fff;margin:12px 0}
+h2{color:var(--ink);font-weight:800;letter-spacing:-.02em;margin-top:48px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:linear-gradient(180deg,rgba(14,33,64,.82),rgba(8,21,39,.82));border:1.5px solid var(--line);border-radius:20px;padding:20px 24px;margin:16px 0}
+.card h3{color:var(--ink);margin:0 0 8px}
+code{font-family:ui-monospace,monospace;color:#bef264;background:rgba(163,230,53,.08);padding:1px 6px;border-radius:6px;font-size:.9em}
+a{color:#67e8f9}a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.cta{display:inline-block;background:linear-gradient(90deg,#c3f05a,#a3e635);color:#0a1a33;font-weight:800;padding:12px 24px;border-radius:999px;text-decoration:none;box-shadow:0 0 34px rgba(163,230,53,.45)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#a3e635;color:#0a1a33;padding:8px 16px;border-radius:999px}
+footer{margin-top:56px;color:var(--muted);font:.8rem ui-monospace,monospace}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<a class="brand" href="https://matthummel.com">MATT HUMMEL</a>
+<main id="main">
+<p class="eyebrow">Support</p>
+<h1>Hummel <span class="grad">dev hub</span></h1>
+<p>One page for my Hostinger servers, sites and GA4 traffic, built with Astro and refreshed every day. Version 0.1.0.</p>
+<p><a class="cta" href="https://github.com/matthummel-pa/labs">View the repo</a></p>
+
+<h2>Quick start</h2>
+<div class="card"><pre style="margin:0;overflow-x:auto"><code>git clone https://github.com/matthummel-pa/labs
+cd labs
+npm install
+npm run build</code></pre></div>
+<p>Needs Node 22+. Without tokens the build still works and each section shows why it has no data.</p>
+
+<h2>Troubleshooting</h2>
+<div class="card"><h3>A section says "No data"</h3><p>Read the reason on the card. <code>... not set</code> means the secret is missing. <code>HTTP 401</code> or <code>403</code> means the token is wrong or lacks access.</p></div>
+<div class="card"><h3>Traffic is empty but the token is set</h3><p>Add the service account email as a Viewer on the GA4 property, and check <code>GA4_PROPERTY_ID</code> is the numeric ID, not the <code>G-</code> measurement ID.</p></div>
+<div class="card"><h3>The site did not update</h3><p>Check the latest run under the repo's Actions tab, then confirm the <code>deploy</code> branch has a new commit and Hostinger has pulled it.</p></div>
+<div class="card"><h3>Private key errors</h3><p><code>GA4_SA_KEY</code> must be the full PEM key. Escaped <code>\n</code> sequences are fine.</p></div>
+
+<h2>Docs</h2>
+<ul>
+<li><a href="https://github.com/matthummel-pa/labs#readme">README</a></li>
+<li><a href="https://github.com/matthummel-pa/labs/blob/main/docs/FEATURES.md">Features</a></li>
+<li><a href="https://github.com/matthummel-pa/labs/blob/main/docs/DEPLOYMENT.md">Deployment</a></li>
+<li><a href="https://github.com/matthummel-pa/labs/blob/main/CHANGELOG.md">Changelog</a></li>
+<li><a href="https://github.com/matthummel-pa/labs/issues">Report a problem</a></li>
+</ul>
+</main>
+<footer>Hummel dev hub v0.1.0 · matthummel.com</footer>
+</div>
+</body>
+</html>
