@@ -92,8 +92,26 @@ async function journal() {
   }
 }
 
+// Guides: the coding pages that used to live on matthummel.com, pulled from the public WordPress REST API at build time.
+const GUIDE_IDS = [2288, 2289, 2290, 2291, 2292, 2017, 1482];
+async function guides() {
+  const base = (process.env.WP_URL || 'https://matthummel.com').replace(/\/$/, '');
+  try {
+    const r = await fetch(`${base}/wp-json/wp/v2/pages?include=${GUIDE_IDS.join(',')}&per_page=20&_fields=id,slug,link,title,modified,content`);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const pages = await r.json();
+    const strip = (h) => String(h || '').replace(/&#8217;/g, "'").replace(/&amp;/g, '&').replace(/&#8211;|&#8212;/g, '-');
+    const order = Object.fromEntries(GUIDE_IDS.map((id, i) => [id, i]));
+    out('guides', { ok: true, base, pages: pages.sort((a, b) => order[a.id] - order[b.id]).map((p) => ({ id: p.id, slug: p.slug, source: p.link, title: strip(p.title.rendered), modified: p.modified, html: p.content.rendered })) });
+  } catch (e) {
+    try { if (JSON.parse(readFileSync(new URL('../src/data/guides.json', import.meta.url), 'utf8')).ok) return; } catch { /* no snapshot */ }
+    out('guides', { ok: false, error: String(e.message || e), pages: [] });
+  }
+}
+
 await Promise.all([
   github(),
+  guides(),
   journal(),
   hostinger('vps', '/api/vps/v1/virtual-machines'),
   hostinger('sites', '/api/hosting/v1/websites'),

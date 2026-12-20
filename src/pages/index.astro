@@ -4,6 +4,7 @@ import vps from '../data/vps.json';
 import sites from '../data/sites.json';
 import gh from '../data/github.json';
 import journal from '../data/journal.json';
+import guides from '../data/guides.json';
 import pkg from '../../package.json';
 import { readFileSync } from 'node:fs';
 
@@ -50,11 +51,12 @@ const sha = (process.env.COMMIT_REF || process.env.GITHUB_SHA || '').slice(0, 7)
 const builtAt = new Date().toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' });
 const netlifyUrl = process.env.NETLIFY_APP_URL || '';
 const posts = journal.ok ? journal.posts : [];
+const guideList = guides.ok ? guides.pages : [];
 const siteList = Array.isArray(sites.data) ? sites.data : [];
 const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' });
 ---
 <Base title="Hummel dev hub" heading="Overview">
-  <nav class="chipnav" aria-label="Jump to"><a href="#projects" style="--c:#1d5fd6">Projects</a><a href="#build" style="--c:#b45309">Build</a><a href="#changelog" style="--c:#4d7c0f">Changelog</a><a href="#journal" style="--c:#be185d">Code notes</a><a href="#recent" style="--c:#0f766e">Working on</a><a href="#docs" style="--c:#7c3aed">Docs</a><a href="#infra" style="--c:#4d7c0f">Infrastructure</a><a href="#sites" style="--c:#b45309">Sites</a><a href="#github" style="--c:#0f766e">GitHub</a><a href="#profile" style="--c:#7c3aed">Profile</a></nav>
+  <nav class="chipnav" aria-label="Jump to"><a href="#projects" style="--c:#1d5fd6">Projects</a><a href="#guides" style="--c:#0891b2">Guides</a><a href="#build" style="--c:#b45309">Build</a><a href="#changelog" style="--c:#4d7c0f">Changelog</a><a href="#journal" style="--c:#be185d">Code notes</a><a href="#recent" style="--c:#0f766e">Working on</a><a href="#docs" style="--c:#7c3aed">Docs</a><a href="#infra" style="--c:#4d7c0f">Infrastructure</a><a href="#sites" style="--c:#b45309">Sites</a><a href="#github" style="--c:#0f766e">GitHub</a><a href="#profile" style="--c:#7c3aed">Profile</a></nav>
 
   <section id="overview" aria-labelledby="ov-h">
     <h2 id="ov-h">Overview</h2>
@@ -98,6 +100,17 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
     <div class="grid">
       {docs.map(([t, href, d]) => <a class="card site" href={href}><div class="label">Docs</div><div class="stat" style="font-size:16px">{t}</div><p class="muted">{d}</p></a>)}
     </div>
+  </section>
+
+  <section id="guides" aria-labelledby="gd-h" style="--c:#0891b2">
+    <h2 id="gd-h">Guides: how it's built</h2>
+    {guideList.length ? (
+      <div class="grid">
+        {guideList.map((g) => <a class="card site" href={`/docs/${g.slug}/`}><div class="label">Guide</div><div class="stat" style="font-size:16px">{g.title}</div><p class="muted">Updated {new Date(g.modified).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</p></a>)}
+      </div>
+    ) : (
+      <div class="card"><span class="chip warn">No guides yet</span><p class="muted">Guides appear on the next build.</p></div>
+    )}
   </section>
 
   <section id="build" aria-labelledby="bd-h" style="--c:#b45309">

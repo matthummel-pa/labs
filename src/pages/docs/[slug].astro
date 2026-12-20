@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import guides from '../../data/guides.json';
+export function getStaticPaths() {
+  return (guides.ok ? guides.pages : []).map((p) => ({ params: { slug: p.slug }, props: { page: p } }));
+}
+const { page } = Astro.props;
+const when = new Date(page.modified).toLocaleDateString('en-US', { dateStyle: 'medium' });
+---
+<Base title={`${page.title} · Hummel dev hub`} heading={page.title}>
+  <p class="muted"><a href="/#guides">← All guides</a> · Updated {when} · <a href={page.source}>Original on matthummel.com</a></p>
+  <article class="card prose" set:html={page.html} />
+</Base>
