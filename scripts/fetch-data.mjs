@@ -73,8 +73,28 @@ async function github() {
   }
 }
 
+
+// Journal: latest public posts from the WordPress REST API (no login). Keeps the last good snapshot if the site is unreachable.
+async function journal() {
+  const base = (process.env.WP_URL || 'https://matthummel.com').replace(/\/$/, '');
+  try {
+    const [p, c] = await Promise.all([
+      fetch(`${base}/wp-json/wp/v2/posts?per_page=8&_fields=id,date,link,title,excerpt,categories`),
+      fetch(`${base}/wp-json/wp/v2/categories?per_page=100&_fields=id,name`),
+    ]);
+    if (!p.ok || !c.ok) throw new Error(`HTTP ${p.ok ? c.status : p.status}`);
+    const posts = await p.json(); const cats = Object.fromEntries((await c.json()).map((x) => [x.id, x.name]));
+    const strip = (h) => String(h || '').replace(/<[^>]*>/g, '').replace(/&#8217;|&#039;/g, "'").replace(/&amp;/g, '&').replace(/&#8211;|&#8212;/g, '-').replace(/&hellip;|\[&hellip;\]/g, '…').replace(/\s+/g, ' ').trim();
+    out('journal', { ok: true, base, posts: posts.map((x) => ({ title: strip(x.title.rendered), url: x.link, date: x.date, excerpt: strip(x.excerpt.rendered), category: cats[x.categories?.[0]] || '' })) });
+  } catch (e) {
+    try { if (JSON.parse(readFileSync(new URL('../src/data/journal.json', import.meta.url), 'utf8')).ok) return; } catch { /* no snapshot */ }
+    out('journal', { ok: false, error: String(e.message || e), posts: [] });
+  }
+}
+
 await Promise.all([
   github(),
+  journal(),
   hostinger('vps', '/api/vps/v1/virtual-machines'),
   hostinger('sites', '/api/hosting/v1/websites'),
   ga4('ga_totals', { dateRanges: [{ startDate: '28daysAgo', endDate: 'today' }], metrics: [{ name: 'totalUsers' }, { name: 'sessions' }, { name: 'screenPageViews' }, { name: 'engagementRate' }] }),

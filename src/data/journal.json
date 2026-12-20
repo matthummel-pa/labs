@@ -1,0 +1,63 @@
+{
+  "fetchedAt": "2026-12-20T04:13:21.158Z",
+  "ok": true,
+  "base": "https://matthummel.com",
+  "posts": [
+    {
+      "title": "WordPress Abilities API: What Changed in 7.2",
+      "url": "https://matthummel.com/wordpress-abilities-api-7-2/",
+      "date": "2026-12-14T19:45:00",
+      "excerpt": "What changed in the WordPress Abilities API in 7.2, and what to fix before you update: required_capabilities, stricter input, and three new core abilities.",
+      "category": "WordPress"
+    },
+    {
+      "title": "Claude vs Gemini for WordPress AI: Best Model per Setting",
+      "url": "https://matthummel.com/claude-vs-gemini-wordpress-ai/",
+      "date": "2026-12-13T06:36:05",
+      "excerpt": "Claude vs Gemini for each WordPress AI setting: my picks, current prices, a comparison chart and a five-step test you can run on your own site.",
+      "category": "WordPress"
+    },
+    {
+      "title": "WordPress 7.2 Vince: What's New, With Screenshots",
+      "url": "https://matthummel.com/wordpress-7-2-vince-whats-new/",
+      "date": "2026-12-13T02:23:33",
+      "excerpt": "WordPress 7.2 Vince brings the Ipsum theme, Notes reactions, new admin icons, and more design tools. See each change with screenshots and docs.",
+      "category": "WordPress"
+    },
+    {
+      "title": "WordPress Secrets API: Cut From 7.2, What to Do Now",
+      "url": "https://matthummel.com/wordpress-secrets-api/",
+      "date": "2026-12-12T21:22:00",
+      "excerpt": "The WordPress Secrets API didn't ship in 7.2. Here's what was planned, and how I'd protect your API keys until it arrives.",
+      "category": "WordPress"
+    },
+    {
+      "title": "WordPress 7.2 Is Out: Should You Update Today?",
+      "url": "https://matthummel.com/should-you-update-to-wordpress-7-2/",
+      "date": "2026-12-10T09:00:00",
+      "excerpt": "Should you update to WordPress 7.2 today? Yes, if you have a fresh backup and a simple site. Here's when to wait and how to update safely.",
+      "category": "WordPress"
+    },
+    {
+      "title": "WordPress Update Checklist: Before and After You Click",
+      "url": "https://matthummel.com/wordpress-update-checklist/",
+      "date": "2026-12-08T09:00:00",
+      "excerpt": "A WordPress update checklist you can follow in minutes: back up, update, flush the cache, and test. With Hostinger screenshots for each step.",
+      "category": "WordPress"
+    },
+    {
+      "title": "Can ChatGPT Find Your Business? A 20-Minute AI Search Check",
+      "url": "https://matthummel.com/can-chatgpt-find-my-business/",
+      "date": "2026-12-03T07:11:00",
+      "excerpt": "A 20-minute check to see if ChatGPT and Google's AI answers can find your business, what to fix first, and what you can skip.",
+      "category": "Web Strategy &amp; Field Notes"
+    },
+    {
+      "title": "AI Search Audit: I Ran 15 Checks on My Own Site",
+      "url": "https://matthummel.com/ai-search-audit/",
+      "date": "2026-12-03T07:10:00",
+      "excerpt": "I ran an AI search audit on my own site with 15 checks. Six passed. Here is what failed, what I fixed that night, and the checklist to run on yours.",
+      "category": "Web Strategy &amp; Field Notes"
+    }
+  ]
+}

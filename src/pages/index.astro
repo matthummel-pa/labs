@@ -3,6 +3,9 @@ import Base from '../layouts/Base.astro';
 import vps from '../data/vps.json';
 import sites from '../data/sites.json';
 import gh from '../data/github.json';
+import journal from '../data/journal.json';
+import pkg from '../../package.json';
+import { readFileSync } from 'node:fs';
 
 const nf = new Intl.NumberFormat('en-US');
 
@@ -36,11 +39,22 @@ const docs = [
   ['Walkridge support', 'https://github.com/matthummel-pa/wp-walkridge/blob/main/SUPPORT.md', 'Tours, guides and bookings'],
   ['Theme install guide', 'https://github.com/matthummel-pa/matthummel-theme/blob/main/docs/INSTALL.md', 'Deploying the matthummel.com theme'],
 ];
+// Changelog: read CHANGELOG.md at build time and show the last three releases.
+const changelogRaw = (() => { try { return readFileSync(new URL('../../CHANGELOG.md', import.meta.url), 'utf8'); } catch { return ''; } })();
+const releases = changelogRaw.split(/^## /m).slice(1, 4).map((blk) => {
+  const [head, ...rest] = blk.split('\n');
+  const m = head.match(/\[?([\w.\-]+)\]?\s*-\s*([\d-]+)/) || [];
+  return { version: m[1] || head, date: m[2] || '', notes: rest.filter((l) => /^\s*-\s/.test(l)).map((l) => l.replace(/^\s*-\s*/, '').replace(/`/g, '')).slice(0, 6) };
+});
+const sha = (process.env.COMMIT_REF || process.env.GITHUB_SHA || '').slice(0, 7);
+const builtAt = new Date().toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' });
+const netlifyUrl = process.env.NETLIFY_APP_URL || '';
+const posts = journal.ok ? journal.posts : [];
 const siteList = Array.isArray(sites.data) ? sites.data : [];
 const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' });
 ---
 <Base title="Hummel dev hub" heading="Overview">
-  <nav class="chipnav" aria-label="Jump to"><a href="#projects" style="--c:#1d5fd6">Projects</a><a href="#recent" style="--c:#0f766e">Working on</a><a href="#docs" style="--c:#7c3aed">Docs</a><a href="#infra" style="--c:#4d7c0f">Infrastructure</a><a href="#sites" style="--c:#b45309">Sites</a><a href="#github" style="--c:#0f766e">GitHub</a><a href="#profile" style="--c:#7c3aed">Profile</a></nav>
+  <nav class="chipnav" aria-label="Jump to"><a href="#projects" style="--c:#1d5fd6">Projects</a><a href="#build" style="--c:#b45309">Build</a><a href="#changelog" style="--c:#4d7c0f">Changelog</a><a href="#journal" style="--c:#be185d">Code notes</a><a href="#recent" style="--c:#0f766e">Working on</a><a href="#docs" style="--c:#7c3aed">Docs</a><a href="#infra" style="--c:#4d7c0f">Infrastructure</a><a href="#sites" style="--c:#b45309">Sites</a><a href="#github" style="--c:#0f766e">GitHub</a><a href="#profile" style="--c:#7c3aed">Profile</a></nav>
 
   <section id="overview" aria-labelledby="ov-h">
     <h2 id="ov-h">Overview</h2>
@@ -84,6 +98,45 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
     <div class="grid">
       {docs.map(([t, href, d]) => <a class="card site" href={href}><div class="label">Docs</div><div class="stat" style="font-size:16px">{t}</div><p class="muted">{d}</p></a>)}
     </div>
+  </section>
+
+  <section id="build" aria-labelledby="bd-h" style="--c:#b45309">
+    <h2 id="bd-h">Build info</h2>
+    <div class="tiles">
+      <div class="tile"><span class="k">Version</span><span class="stat">v{pkg.version}</span><span class="muted">See changelog below</span></div>
+      <div class="tile"><span class="k">Built</span><span class="stat" style="font-size:16px">{builtAt}</span><span class="muted">ET</span></div>
+      <div class="tile"><span class="k">Commit</span><span class="stat" style="font-size:18px">{sha || 'local'}</span><span class="muted">From git, on every push</span></div>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>How it builds</h3><p class="muted">Push to <code>main</code> on GitHub. The site builds from git: data is fetched at build time, Astro writes static files, and the host serves them.</p>
+        <div class="chips"><a class="chip" href="https://github.com/matthummel-pa/labs/actions">Build runs</a><a class="chip" href="https://github.com/matthummel-pa/labs/commits/main">Commits</a><a class="chip" href="https://github.com/matthummel-pa/labs/blob/main/docs/DEPLOYMENT.md">Deployment guide</a></div></div>
+      <div class="card"><h3>Netlify app</h3>{netlifyUrl ? <p class="muted">The live app builds on Netlify from the same repo.</p> : <p class="muted">Netlify is being connected. The link appears here once the app is ready.</p>}
+        <div class="chips">{netlifyUrl ? <a class="chip" href={netlifyUrl}>Open the Netlify app</a> : <span class="chip warn">Not connected yet</span>}<a class="chip" href="https://github.com/matthummel-pa/labs/blob/main/netlify.toml">netlify.toml</a></div></div>
+    </div>
+  </section>
+
+  <section id="changelog" aria-labelledby="cl-h" style="--c:#4d7c0f">
+    <h2 id="cl-h">Changelog</h2>
+    <div class="grid">
+      {releases.map((r) => (
+        <article class="card"><div class="repo"><h3>v{r.version}</h3><p class="muted">{r.date}</p></div>
+          <ul class="notes">{r.notes.map((n) => <li>{n}</li>)}</ul></article>
+      ))}
+    </div>
+    <p class="muted"><a href="https://github.com/matthummel-pa/labs/blob/main/CHANGELOG.md">Full changelog on GitHub</a></p>
+  </section>
+
+  <section id="journal" aria-labelledby="jn-h" style="--c:#be185d">
+    <h2 id="jn-h">Code notes from matthummel.com</h2>
+    {posts.length ? (
+      <div class="card"><ul class="feed">{posts.map((p) => (
+        <li><span class="when">{new Date(p.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
+          <div><a href={p.url}>{p.title}</a>{p.category && <span class="chip" style="margin-left:8px">{p.category}</span>}<div class="muted">{p.excerpt.length > 150 ? p.excerpt.slice(0, 147) + '…' : p.excerpt}</div></div></li>
+      ))}</ul></div>
+    ) : (
+      <div class="card"><span class="chip warn">No posts yet</span><p class="muted">Posts appear on the next build.</p></div>
+    )}
+    <div class="chips"><a class="chip" href="https://matthummel.com/code/">Code and repos</a><a class="chip" href="https://matthummel.com/projects/">Projects</a><a class="chip" href="https://matthummel.com/blog/">Journal</a><a class="chip" href="https://matthummel.com/feed/">RSS</a></div>
   </section>
 
   <section id="infra" aria-labelledby="infra-h" style="--c:#4d7c0f">
