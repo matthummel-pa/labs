@@ -1,0 +1,72 @@
+[
+ {
+  "rule": "Playbook core",
+  "file": "core.md",
+  "loads_when": "Every session",
+  "summary": "Answer first, then explain; Branch, small PRs, conventional commits; Sanitize, escape, nonces, capability checks; WCAG 2.2 AA; Never invent metrics or client names; Token discipline; Verify versioned APIs against the docs; Ask only for DNS, PHP, prod data, deletions, money and secrets",
+  "url": "https://github.com/matthummel-pa/ai-dev-standards-playbook/blob/main/rules/core.md"
+ },
+ {
+  "rule": "WordPress standards",
+  "file": "wordpress/wordpress.md",
+  "loads_when": "*.php, theme.json, block.json",
+  "summary": "WPCS with phpcs at 0 errors; i18n with the theme text domain; theme.json v3 keys only; WCAG 2.2 AA checks; Pre-PR checklist",
+  "url": "https://github.com/matthummel-pa/ai-dev-standards-playbook/blob/main/rules/wordpress/wordpress.md"
+ },
+ {
+  "rule": "WordPress stack, performance and QA",
+  "file": "wordpress/wordpress-stack.md",
+  "loads_when": "PHP, JS/TS, block.json, theme.json, composer.json, Vite config, workflows",
+  "summary": "PHP 8.3 target, Sage 11, Tailwind v4, Vite; Match an existing client stack; Block development; Performance; Plugin policy; Git and deploy; Testing and QA",
+  "url": "https://github.com/matthummel-pa/ai-dev-standards-playbook/blob/main/rules/wordpress/wordpress-stack.md"
+ },
+ {
+  "rule": "Peer review workflow",
+  "file": "wordpress/wp-review.md",
+  "loads_when": "*.php",
+  "summary": "Plan in 2-5 bullets first; Run wp-review, Pint and build; Blocker / Should fix / Nit reviews; Escape late, sanitize early",
+  "url": "https://github.com/matthummel-pa/ai-dev-standards-playbook/blob/main/rules/wordpress/wp-review.md"
+ },
+ {
+  "rule": "Sage (Roots) themes",
+  "file": "sage/sage.md",
+  "loads_when": "app/, resources/views, resources/js, resources/css, vite.config.js",
+  "summary": "Docs first; Blade in resources/views; Data from Composers; Visitor copy in editable content; Vite base matches the theme folder",
+  "url": "https://github.com/matthummel-pa/ai-dev-standards-playbook/blob/main/rules/sage/sage.md"
+ },
+ {
+  "rule": "Frontend, UX and brand",
+  "file": "frontend/frontend-ux.md",
+  "loads_when": "CSS, HTML, JS/TS, Blade",
+  "summary": "Design tokens on an 8pt grid; 1:1 design-to-code; Every interaction state; WCAG 2.2 AA; Asset export specs",
+  "url": "https://github.com/matthummel-pa/ai-dev-standards-playbook/blob/main/rules/frontend/frontend-ux.md"
+ },
+ {
+  "rule": "SEO and analytics",
+  "file": "seo/seo-analytics.md",
+  "loads_when": "Blade, HTML, Markdown, robots.txt",
+  "summary": "One intent and one query per page; Pillar and spoke; Technical SEO and schema; AEO and E-E-A-T; Core Web Vitals; GA4, Bing and IndexNow",
+  "url": "https://github.com/matthummel-pa/ai-dev-standards-playbook/blob/main/rules/seo/seo-analytics.md"
+ },
+ {
+  "rule": "Google AI search (GEO)",
+  "file": "seo/seo-ai-search.md",
+  "loads_when": "Blade, seo*.php, HTML templates, MDX",
+  "summary": "Information gain; BLUF answers; Strict headings and FAQ pattern; JSON-LD when asked; No llms.txt hacks",
+  "url": "https://github.com/matthummel-pa/ai-dev-standards-playbook/blob/main/rules/seo/seo-ai-search.md"
+ },
+ {
+  "rule": "Marketing and copy",
+  "file": "marketing/marketing-copy.md",
+  "loads_when": "Markdown, MDX, text",
+  "summary": "Plain human voice; Rule of One; Message match; Only real proof; Repurposing; Platform-native social; Occasional email",
+  "url": "https://github.com/matthummel-pa/ai-dev-standards-playbook/blob/main/rules/marketing/marketing-copy.md"
+ },
+ {
+  "rule": "Business operations",
+  "file": "business/business-ops.md",
+  "loads_when": "Markdown, docs/",
+  "summary": "Scopes and proposals; Client communication; Lead handling; Pre-launch checklist; Handoff; Privacy; Documentation",
+  "url": "https://github.com/matthummel-pa/ai-dev-standards-playbook/blob/main/rules/business/business-ops.md"
+ }
+]

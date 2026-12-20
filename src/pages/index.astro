@@ -6,6 +6,10 @@ import gh from '../data/github.json';
 import journal from '../data/journal.json';
 import guides from '../data/guides.json';
 import social from '../data/social.json';
+import skills from '../data/skills.json';
+import rules from '../data/rules.json';
+import starters from '../data/starters.json';
+import training from '../data/training.json';
 import commentsData from '../data/comments.json';
 import pkg from '../../package.json';
 import { readFileSync } from 'node:fs';
@@ -69,11 +73,15 @@ const bskyPosts = social.ok ? social.blueskyPosts : [];
 const devArticles = social.ok ? social.devto.articles : [];
 const recentComments = commentsData.ok ? commentsData.items : [];
 const dshort = (d) => new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+const skillGroups = Object.entries(skills.reduce((a, s) => ({ ...a, [s.group]: [...(a[s.group] || []), s] }), {}));
+const trainGroups = Object.entries(training.reduce((a, t) => ({ ...a, [t.group]: [...(a[t.group] || []), t] }), {}));
+const fieldLabels = { slug: 'Slug', url: 'Site URL', name: 'Name' };
+const fieldHolders = { slug: 'my-theme', url: 'https://example.com', name: 'My Theme' };
 const siteList = Array.isArray(sites.data) ? sites.data : [];
 const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' });
 ---
 <Base title="Hummel dev hub" heading="Overview">
-  <nav class="chipnav" aria-label="Jump to"><a href="#projects" style="--c:#1d5fd6">Projects</a><a href="#guides" style="--c:#0891b2">Guides</a><a href="#growth" style="--c:#be185d">Growth</a><a href="#build" style="--c:#b45309">Build</a><a href="#changelog" style="--c:#4d7c0f">Changelog</a><a href="#journal" style="--c:#be185d">Code notes</a><a href="#beyond" style="--c:#7c3aed">Other apps</a><a href="#recent" style="--c:#0f766e">Working on</a><a href="#docs" style="--c:#7c3aed">Docs</a><a href="#infra" style="--c:#4d7c0f">Infrastructure</a><a href="#sites" style="--c:#b45309">Sites</a><a href="#github" style="--c:#0f766e">GitHub</a><a href="#profile" style="--c:#7c3aed">Profile</a></nav>
+  <nav class="chipnav" aria-label="Jump to"><a href="#projects" style="--c:#1d5fd6">Projects</a><a href="#start" style="--c:#4d7c0f">Start</a><a href="#skills" style="--c:#7c3aed">Skills</a><a href="#rules" style="--c:#b45309">Rules</a><a href="#training" style="--c:#0891b2">Training</a><a href="#guides" style="--c:#0891b2">Guides</a><a href="#growth" style="--c:#be185d">Growth</a><a href="#build" style="--c:#b45309">Build</a><a href="#changelog" style="--c:#4d7c0f">Changelog</a><a href="#journal" style="--c:#be185d">Code notes</a><a href="#beyond" style="--c:#7c3aed">Other apps</a><a href="#recent" style="--c:#0f766e">Working on</a><a href="#docs" style="--c:#7c3aed">Docs</a><a href="#infra" style="--c:#4d7c0f">Infrastructure</a><a href="#sites" style="--c:#b45309">Sites</a><a href="#github" style="--c:#0f766e">GitHub</a><a href="#profile" style="--c:#7c3aed">Profile</a></nav>
 
   <section id="overview" aria-labelledby="ov-h">
     <h2 id="ov-h">Overview</h2>
@@ -211,6 +219,50 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
     <div class="chips"><a class="chip" href="https://matthummel.com/code/">Code and repos</a><a class="chip" href="https://matthummel.com/projects/">Projects</a><a class="chip" href="https://matthummel.com/blog/">Journal</a><a class="chip" href="https://matthummel.com/feed/">RSS</a></div>
   </section>
 
+  <section id="start" aria-labelledby="st-h" style="--c:#4d7c0f">
+    <h2 id="st-h">Start something new</h2>
+    <p class="muted">Fill in the blanks, copy, paste into a terminal.</p>
+    <div class="grid">
+      {starters.map((s) => (
+        <article class="card starter" data-template={s.template}>
+          <h3>{s.label}</h3><p class="muted">{s.description}</p>
+          <div class="fields">{s.needs.split(',').map((k) => <label>{fieldLabels[k]}<input type="text" data-key={k} placeholder={fieldHolders[k]} /></label>)}</div>
+          <div class="cmd" aria-live="polite"></div>
+          <button type="button" class="btn copy">Copy command</button>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="sk-h" style="--c:#7c3aed">
+    <h2 id="sk-h">Skills and commands</h2>
+    <p class="muted">The Claude skills and the /pb commands from the AI dev standards playbook that run my work.</p>
+    {skillGroups.map(([group, items]) => (
+      <div class="group"><h3 class="grouph">{group}</h3>
+        <div class="grid">{items.map((s) => (
+          <article class="card repo"><h3>{s.name}</h3><p class="muted">{s.description}</p>{s.prompt && <div class="cmd">{s.prompt.startsWith('/') ? s.prompt.trim() : `cd ~/code; claude "${s.prompt.trim()}"`}</div>}</article>
+        ))}</div></div>
+    ))}
+  </section>
+
+  <section id="rules" aria-labelledby="ru-h" style="--c:#b45309">
+    <h2 id="ru-h">Rules</h2>
+    <p class="muted">The playbook rules. Core loads every session; the rest load when Claude touches a matching file.</p>
+    <div class="card"><div class="scroll"><table>
+      <thead><tr><th>Rule</th><th>Loads when</th><th>What it covers</th></tr></thead>
+      <tbody>{rules.map((r) => <tr><td><a href={r.url}>{r.rule}</a><div class="muted mono">{r.file}</div></td><td>{r.loads_when}</td><td><ul class="notes">{r.summary.split(/;\s*/).map((p) => <li>{p}</li>)}</ul></td></tr>)}</tbody>
+    </table></div></div>
+  </section>
+
+  <section id="training" aria-labelledby="tr-h" style="--c:#0891b2">
+    <h2 id="tr-h">Training</h2>
+    <p class="muted">Courses, certification prep, accessibility reading and reference material I use.</p>
+    {trainGroups.map(([group, items]) => (
+      <div class="group"><h3 class="grouph">{group}</h3>
+        <div class="tgrid">{items.map((t) => <a class="tlink" href={t.url}><span class="tname">{t.name}</span><span class="muted">{t.host}</span></a>)}</div></div>
+    ))}
+  </section>
+
   <section id="infra" aria-labelledby="infra-h" style="--c:#4d7c0f">
     <h2 id="infra-h">Infrastructure</h2>
     {vmList.length ? (
@@ -288,3 +340,28 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
 
   <footer>Data fetched at build time. Built with Astro.</footer>
 </Base>
+<script>
+  // Starter cards: fill the blanks, preview the command, copy it.
+  document.querySelectorAll('.starter').forEach((card) => {
+    const tpl = card.dataset.template || '';
+    const inputs = [...card.querySelectorAll('input')];
+    const out = card.querySelector('.cmd');
+    const fill = () => tpl.replace(/\{(\w+)\}/g, (_, k) => {
+      const el = inputs.find((i) => i.dataset.key === k);
+      let v = el ? el.value.trim() : '';
+      if (k === 'slug') v = v.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+      return v.replace(/["`$\\']/g, '') || `<${k}>`;
+    });
+    const draw = () => { out.textContent = fill(); };
+    inputs.forEach((i) => i.addEventListener('input', draw));
+    draw();
+    card.querySelector('.copy').addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      const missing = inputs.find((i) => !i.value.trim());
+      if (missing) { missing.focus(); return; }
+      try { await navigator.clipboard.writeText(fill()); btn.textContent = 'Copied'; } catch { btn.textContent = 'Select the command above'; }
+      setTimeout(() => { btn.textContent = 'Copy command'; }, 2200);
+    });
+  });
+</script>
+

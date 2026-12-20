@@ -1,0 +1,30 @@
+[
+ {
+  "id": "theme",
+  "label": "New Sage theme",
+  "description": "Sage 11 repo with Vite, Tailwind v4 and the playbook template, plus a local WordPress Studio site.",
+  "needs": "slug,url,name",
+  "template": "cd ~/code; claude \"/pb:new-theme {slug} {url} '{name}'\""
+ },
+ {
+  "id": "plugin",
+  "label": "New WordPress plugin",
+  "description": "Plugin header, uninstall.php, includes/ and readme.txt, then the playbook template and a branch.",
+  "needs": "slug,name",
+  "template": "mkdir -p ~/code/{slug}; cd ~/code/{slug}; git init; claude \"Scaffold a WordPress plugin named '{name}' (slug {slug}, PHP 8.3, WPCS, text domain {slug}) using the wordpress-devkit plugin-scaffold skill, then run /pb:new-project {slug}\""
+ },
+ {
+  "id": "project",
+  "label": "Set up an existing repo",
+  "description": "Copies CLAUDE.md, settings and the ship workflow into a repo without overwriting anything.",
+  "needs": "slug,url",
+  "template": "cd ~/code/{slug}; claude \"/pb:new-project {slug} {url}\""
+ },
+ {
+  "id": "clone",
+  "label": "Clone and run a repo",
+  "description": "Clones a matthummel-pa repo, links it into Studio and starts Vite.",
+  "needs": "slug",
+  "template": "cd ~/code; claude \"/pb:dev get matthummel-pa/{slug}\""
+ }
+]

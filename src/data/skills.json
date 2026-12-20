@@ -1,0 +1,122 @@
+[
+ {
+  "name": "wp-dev-partner",
+  "group": "Your skills (Claude app)",
+  "description": "Peer senior developer for WordPress/Sage repos: plans, builds, reviews, never pushes to main."
+ },
+ {
+  "name": "wp-code-review",
+  "group": "Your skills (Claude app)",
+  "description": "Reviews a branch, diff or PR against the WordPress Developer Handbook, with CodeRabbit as second reviewer."
+ },
+ {
+  "name": "wp-content-publish",
+  "group": "Your skills (Claude app)",
+  "description": "Research, brief, draft and publish a post, page or product copy."
+ },
+ {
+  "name": "wp-content-writing-rules",
+  "group": "Your skills (Claude app)",
+  "description": "Voice, grade 6-8 readability, keyword research, structure and SEO rules for any post or page."
+ },
+ {
+  "name": "blog-content",
+  "group": "Your skills (Claude app)",
+  "description": "Writes a blog post with SEO fields and a social sharing map."
+ },
+ {
+  "name": "matthummel-brand-design",
+  "group": "Your skills (Claude app)",
+  "description": "Brand rules for videos, graphics, pages and slides, plus the faceless explainer-video pipeline."
+ },
+ {
+  "name": "sage-project",
+  "group": "Playbook skills (Claude Code)",
+  "description": "Start a new Sage theme, or clone, run and branch a theme repo locally with WordPress Studio and Vite.",
+  "prompt": "Use the sage-project skill to "
+ },
+ {
+  "name": "sage-architecture",
+  "group": "Playbook skills (Claude Code)",
+  "description": "ACF fields in PHP, Customizer settings, dark-mode defaults, the Tailwind/theme.json token bridge, deploy workflows.",
+  "prompt": "Use the sage-architecture skill to "
+ },
+ {
+  "name": "doc-references",
+  "group": "Playbook skills (Claude Code)",
+  "description": "Official docs for the whole stack, checked before writing code against an API.",
+  "prompt": "Use the doc-references skill and check the docs for "
+ },
+ {
+  "name": "content-writer",
+  "group": "Playbook skills (Claude Code)",
+  "description": "Visitor-facing copy, posts and emails, with Editor's Notes when editing someone else's text.",
+  "prompt": "Use the content-writer skill to write "
+ },
+ {
+  "name": "growth-design",
+  "group": "Playbook skills (Claude Code)",
+  "description": "Landing pages, conversion copy, visual polish or a design review.",
+  "prompt": "Use the growth-design skill to review "
+ },
+ {
+  "name": "portfolio-seo",
+  "group": "Playbook skills (Claude Code)",
+  "description": "Writing or auditing portfolio, service or project pages.",
+  "prompt": "Use the portfolio-seo skill to audit "
+ },
+ {
+  "name": "geo-blog-post",
+  "group": "Playbook skills (Claude Code)",
+  "description": "Blog post drafted for Google AI Overviews and LLM search (BLUF, E-E-A-T, FAQ, Article JSON-LD).",
+  "prompt": "Use the geo-blog-post skill to draft a post about "
+ },
+ {
+  "name": "seo-improvement",
+  "group": "Playbook skills (Claude Code)",
+  "description": "Audit and improve a WordPress site's SEO from the repo, WordPress config, rendered pages and Search Console exports.",
+  "prompt": "Use the seo-improvement skill on this site"
+ },
+ {
+  "name": "/pb:dev",
+  "group": "Playbook commands (Claude Code)",
+  "description": "Run or edit a theme repo locally: Studio site, theme link, Vite hot reload, a worktree per branch.",
+  "prompt": "/pb:dev"
+ },
+ {
+  "name": "/pb:fix",
+  "group": "Playbook commands (Claude Code)",
+  "description": "Fix a bug or make a small change end to end, then ship it.",
+  "prompt": "/pb:fix "
+ },
+ {
+  "name": "/pb:plan",
+  "group": "Playbook commands (Claude Code)",
+  "description": "Plan a large change before coding.",
+  "prompt": "/pb:plan "
+ },
+ {
+  "name": "/pb:review",
+  "group": "Playbook commands (Claude Code)",
+  "description": "Senior WordPress/Sage review of the current branch or a PR.",
+  "prompt": "/pb:review"
+ },
+ {
+  "name": "/pb:ship",
+  "group": "Playbook commands (Claude Code)",
+  "description": "Run checks, commit, push and open a PR with auto-merge.",
+  "prompt": "/pb:ship"
+ },
+ {
+  "name": "/pb:new-theme",
+  "group": "Playbook commands (Claude Code)",
+  "description": "Scaffold a new Sage 11 theme repo and start its local Studio site.",
+  "prompt": "/pb:new-theme "
+ },
+ {
+  "name": "/pb:new-project",
+  "group": "Playbook commands (Claude Code)",
+  "description": "Copy the project template (CLAUDE.md, settings, ship workflow) into the current repo.",
+  "prompt": "/pb:new-project "
+ }
+]

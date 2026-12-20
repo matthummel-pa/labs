@@ -1,0 +1,176 @@
+[
+ {
+  "group": "Learning platforms",
+  "name": "Udemy: my courses",
+  "url": "https://www.udemy.com/home/my-courses/learning/?p=2",
+  "host": "udemy.com"
+ },
+ {
+  "group": "Learning platforms",
+  "name": "Codecademy catalog",
+  "url": "https://www.codecademy.com/catalog",
+  "host": "codecademy.com"
+ },
+ {
+  "group": "Learning platforms",
+  "name": "CBT Nuggets",
+  "url": "https://www.cbtnuggets.com/",
+  "host": "cbtnuggets.com"
+ },
+ {
+  "group": "Learning platforms",
+  "name": "Claude Academy",
+  "url": "https://academy.claude.com/",
+  "host": "academy.claude.com"
+ },
+ {
+  "group": "Learning platforms",
+  "name": "DeepLearning.AI Pro: Become an AI Builder",
+  "url": "https://www.deeplearning.ai/membership",
+  "host": "deeplearning.ai"
+ },
+ {
+  "group": "Learning platforms",
+  "name": "AI Prompting for Everyone (DeepLearning.AI)",
+  "url": "https://www.deeplearning.ai/courses/ai-prompting-for-everyone",
+  "host": "deeplearning.ai"
+ },
+ {
+  "group": "Learning platforms",
+  "name": "HubSpot Academy",
+  "url": "https://academy.hubspot.com/courses?page=1",
+  "host": "academy.hubspot.com"
+ },
+ {
+  "group": "IT training",
+  "name": "CompTIA A+ certification training",
+  "url": "https://www.comptia.org/training/by-certification/a",
+  "host": "comptia.org"
+ },
+ {
+  "group": "IT training",
+  "name": "iCollege",
+  "url": "https://www.icollege.co/",
+  "host": "icollege.co"
+ },
+ {
+  "group": "IT training",
+  "name": "iDucate",
+  "url": "https://www.iducate.io/",
+  "host": "iducate.io"
+ },
+ {
+  "group": "IT training",
+  "name": "Road to becoming a ServiceNow developer",
+  "url": "https://www.servicenow.com/community/developer-forum/ten-steps-how-to-become-servicenow-developer-roadmap-to-become/m-p/3024499",
+  "host": "servicenow.com"
+ },
+ {
+  "group": "Dev training",
+  "name": "W3Schools: my learning",
+  "url": "https://my-learning.w3schools.com/",
+  "host": "my-learning.w3schools.com"
+ },
+ {
+  "group": "Dev training",
+  "name": "W3Schools",
+  "url": "https://www.w3schools.com/default.asp",
+  "host": "w3schools.com"
+ },
+ {
+  "group": "Resources",
+  "name": "Git cheat sheet (GitHub Education)",
+  "url": "https://education.github.com/git-cheat-sheet-education.pdf",
+  "host": "education.github.com"
+ },
+ {
+  "group": "Resources",
+  "name": "Up For Grabs: web projects to contribute to",
+  "url": "https://up-for-grabs.net/#/filters?tags=web",
+  "host": "up-for-grabs.net"
+ },
+ {
+  "group": "Affiliate marketing",
+  "name": "Geniuslink for affiliates",
+  "url": "https://geniuslink.com/how-it-works/for-affiliates",
+  "host": "geniuslink.com"
+ },
+ {
+  "group": "Accessibility",
+  "name": "WebAIM: contrast checker",
+  "url": "https://webaim.org/resources/contrastchecker/",
+  "host": "webaim.org"
+ },
+ {
+  "group": "Accessibility",
+  "name": "WebAIM: skip navigation links",
+  "url": "https://webaim.org/techniques/skipnav/",
+  "host": "webaim.org"
+ },
+ {
+  "group": "Accessibility",
+  "name": "WebAIM: invisible content for screen reader users",
+  "url": "https://webaim.org/techniques/css/invisiblecontent/#techniques",
+  "host": "webaim.org"
+ },
+ {
+  "group": "Accessibility",
+  "name": "WebAIM: screen reader user survey #8",
+  "url": "https://webaim.org/projects/screenreadersurvey8/",
+  "host": "webaim.org"
+ },
+ {
+  "group": "Accessibility",
+  "name": "Headings and accessibility (TPGi)",
+  "url": "https://www.tpgi.com/headings-accessibility/",
+  "host": "tpgi.com"
+ },
+ {
+  "group": "Accessibility",
+  "name": "Why headings and landmarks matter (A11ycasts #18)",
+  "url": "https://www.youtube.com/watch?v=vAAzdi1xuUY",
+  "host": "youtube.com"
+ },
+ {
+  "group": "Accessibility",
+  "name": "Link text (Google developer style guide)",
+  "url": "https://developers.google.com/style/link-text",
+  "host": "developers.google.com"
+ },
+ {
+  "group": "Accessibility",
+  "name": "WCAG 2.1",
+  "url": "https://www.w3.org/TR/WCAG21/#input-purposes",
+  "host": "w3.org"
+ },
+ {
+  "group": "Accessibility",
+  "name": "How people with mobility disabilities use technology (Level Access)",
+  "url": "https://www.levelaccess.com/blog/understanding-assistive-technology-how-do-people-with-mobility-disabilities-use-technology/",
+  "host": "levelaccess.com"
+ },
+ {
+  "group": "Accessibility",
+  "name": "How a blind person uses the internet (Level Access)",
+  "url": "https://www.levelaccess.com/blog/understanding-assistive-technology-how-does-a-blind-person-use-the-internet/",
+  "host": "levelaccess.com"
+ },
+ {
+  "group": "Accessibility",
+  "name": "How people with low vision use the internet (Level Access)",
+  "url": "https://www.levelaccess.com/blog/understanding-assistive-technology-how-do-legally-blind-people-and-others-with-low-vision-use-the-internet/",
+  "host": "levelaccess.com"
+ },
+ {
+  "group": "Accessibility",
+  "name": "Turn on and practice VoiceOver on iPhone",
+  "url": "https://support.apple.com/guide/iphone/turn-on-and-practice-voiceover-iph3e2e415f/ios",
+  "host": "support.apple.com"
+ },
+ {
+  "group": "Accessibility",
+  "name": "Get started with TalkBack on Android",
+  "url": "https://support.google.com/accessibility/android/answer/6283677?hl=en",
+  "host": "support.google.com"
+ }
+]
