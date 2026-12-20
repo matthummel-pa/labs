@@ -13,17 +13,76 @@ const ghRepos = gh.ok ? gh.repos : [];
 const langCounts = Object.entries(ghRepos.reduce((a, r) => (r.language ? { ...a, [r.language]: (a[r.language] || 0) + 1 } : a), {})).sort((a, b) => b[1] - a[1]);
 const langTotal = langCounts.reduce((n, [, c]) => n + c, 0) || 1;
 const ghStars = ghRepos.reduce((n, r) => n + r.stars, 0);
+const FEATURED = [
+  { name: 'wp-cobbleandcandle', title: 'Cobble & Candle', kind: 'Block theme · restaurants, taverns, inns', demo: 'https://cobbleandcandle.matthummel.com/', docs: 'https://github.com/matthummel-pa/wp-cobbleandcandle-docs' },
+  { name: 'wp-acreline', title: 'Acreline', kind: 'Theme · real estate agents', demo: 'https://acreline.matthummel.com/', docs: 'https://github.com/matthummel-pa/wp-acreline-docs' },
+  { name: 'wp-walkridge', title: 'Walkridge', kind: 'Theme · tour operators and guides', demo: 'https://walkridge.matthummel.com/', docs: 'https://github.com/matthummel-pa/wp-walkridge/blob/main/SUPPORT.md' },
+  { name: 'tocguide', title: 'TOCguide', kind: 'Plugin · table of contents block', demo: 'https://matthummel-pa.github.io/tocguide/', docs: 'https://github.com/matthummel-pa/tocguide#readme' },
+  { name: 'matthummel-theme', title: 'matthummel.com theme', kind: 'Theme · Sage 11, Tailwind v4', demo: 'https://matthummel.com/', docs: 'https://github.com/matthummel-pa/matthummel-theme/blob/main/docs/INSTALL.md' },
+  { name: 'ai-dev-standards-playbook', title: 'AI dev standards playbook', kind: 'Claude Code rules, skills and deploy kit', demo: '', docs: 'https://github.com/matthummel-pa/ai-dev-standards-playbook#readme' },
+  { name: 'labs', title: 'Hummel dev hub (this site)', kind: 'Astro learning lab', demo: 'https://labs.matthummel.com/', docs: 'https://github.com/matthummel-pa/labs#readme' },
+];
+const byName = Object.fromEntries(ghRepos.map((r) => [r.name, r]));
+const featured = FEATURED.map((f) => ({ ...f, repo: byName[f.name] })).filter((f) => f.repo || f.name === 'labs');
+const recent = [...ghRepos].sort((a, b) => String(b.updated).localeCompare(String(a.updated))).slice(0, 6);
+const docs = [
+  ['labs README', 'https://github.com/matthummel-pa/labs#readme', 'What this hub is and how to run it'],
+  ['Features', 'https://github.com/matthummel-pa/labs/blob/main/docs/FEATURES.md', 'Everything the hub shows'],
+  ['Deployment', 'https://github.com/matthummel-pa/labs/blob/main/docs/DEPLOYMENT.md', 'Secrets, builds and Hostinger upload'],
+  ['Changelog', 'https://github.com/matthummel-pa/labs/blob/main/CHANGELOG.md', 'Release notes'],
+  ['Support site', 'https://matthummel-pa.github.io/labs/', 'Setup help and troubleshooting'],
+  ['Cobble & Candle docs', 'https://github.com/matthummel-pa/wp-cobbleandcandle-docs', 'Install, menus, hours, bookings'],
+  ['Acreline docs', 'https://github.com/matthummel-pa/wp-acreline-docs', 'Install, listings, agents, showings'],
+  ['Walkridge support', 'https://github.com/matthummel-pa/wp-walkridge/blob/main/SUPPORT.md', 'Tours, guides and bookings'],
+  ['Theme install guide', 'https://github.com/matthummel-pa/matthummel-theme/blob/main/docs/INSTALL.md', 'Deploying the matthummel.com theme'],
+];
 const siteList = Array.isArray(sites.data) ? sites.data : [];
 const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' });
 ---
 <Base title="Hummel dev hub" heading="Overview">
-  <nav class="chipnav" aria-label="Jump to"><a href="#infra" style="--c:#4d7c0f">Infrastructure</a><a href="#sites" style="--c:#b45309">Sites</a><a href="#github" style="--c:#0f766e">GitHub</a><a href="#profile" style="--c:#7c3aed">Profile</a></nav>
+  <nav class="chipnav" aria-label="Jump to"><a href="#projects" style="--c:#1d5fd6">Projects</a><a href="#recent" style="--c:#0f766e">Working on</a><a href="#docs" style="--c:#7c3aed">Docs</a><a href="#infra" style="--c:#4d7c0f">Infrastructure</a><a href="#sites" style="--c:#b45309">Sites</a><a href="#github" style="--c:#0f766e">GitHub</a><a href="#profile" style="--c:#7c3aed">Profile</a></nav>
 
   <section id="overview" aria-labelledby="ov-h">
     <h2 id="ov-h">Overview</h2>
     <div class="tiles">
       <div class="tile"><span class="k">Servers running</span><span class="stat">{vmList.length ? `${vmList[0].running}/${vmList[0].total}` : '—'}</span><span class="muted">Hostinger VPS</span></div>
       <div class="tile"><span class="k">Live sites</span><span class="stat">{siteList.length}</span><span class="muted">Shown below</span></div>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="pr-h" style="--c:#1d5fd6">
+    <h2 id="pr-h">What I'm building</h2>
+    <div class="grid">
+      {featured.map((f) => (
+        <article class="card repo">
+          <h3><a href={f.repo ? f.repo.url : 'https://github.com/matthummel-pa/' + f.name}>{f.title}</a></h3>
+          <p class="muted">{f.kind}</p>
+          <p>{f.repo ? f.repo.description : 'Astro learning lab built with Claude Code. Fork it to build your own.'}</p>
+          <div class="chips">
+            {f.repo && f.repo.language && <span class="chip" style={`border-left:4px solid ${LANG[f.repo.language] || '#5b6b85'}`}>{f.repo.language}</span>}
+            {f.demo && <a class="chip" href={f.demo}>Live demo</a>}
+            <a class="chip" href={f.docs}>Docs</a>
+            <a class="chip" href={f.repo ? f.repo.url : 'https://github.com/matthummel-pa/' + f.name}>Source</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="recent" aria-labelledby="rc-h" style="--c:#0f766e">
+    <h2 id="rc-h">Working on now</h2>
+    <div class="card">
+      <div class="scroll"><table>
+        <thead><tr><th>Repository</th><th>Language</th><th class="num">Last push</th></tr></thead>
+        <tbody>{recent.map((r) => <tr><td><a href={r.url}>{r.name}</a><div class="muted">{r.description}</div></td><td>{r.language}</td><td class="num">{new Date(r.updated).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</td></tr>)}</tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="docs" aria-labelledby="dc-h" style="--c:#7c3aed">
+    <h2 id="dc-h">Documentation</h2>
+    <div class="grid">
+      {docs.map(([t, href, d]) => <a class="card site" href={href}><div class="label">Docs</div><div class="stat" style="font-size:16px">{t}</div><p class="muted">{d}</p></a>)}
     </div>
   </section>
 
