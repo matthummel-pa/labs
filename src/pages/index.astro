@@ -66,7 +66,7 @@ const siteList = Array.isArray(sites.data) ? sites.data : [];
 const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' });
 ---
 <Base title="Hummel dev hub" heading="Overview">
-  <nav class="chipnav" aria-label="Jump to"><a href="#projects" style="--c:#1d5fd6">Projects</a><a href="#guides" style="--c:#0891b2">Guides</a><a href="#build" style="--c:#b45309">Build</a><a href="#changelog" style="--c:#4d7c0f">Changelog</a><a href="#journal" style="--c:#be185d">Code notes</a><a href="#beyond" style="--c:#7c3aed">Beyond WordPress</a><a href="#recent" style="--c:#0f766e">Working on</a><a href="#docs" style="--c:#7c3aed">Docs</a><a href="#infra" style="--c:#4d7c0f">Infrastructure</a><a href="#sites" style="--c:#b45309">Sites</a><a href="#github" style="--c:#0f766e">GitHub</a><a href="#profile" style="--c:#7c3aed">Profile</a></nav>
+  <nav class="chipnav" aria-label="Jump to"><a href="#projects" style="--c:#1d5fd6">Projects</a><a href="#guides" style="--c:#0891b2">Guides</a><a href="#build" style="--c:#b45309">Build</a><a href="#changelog" style="--c:#4d7c0f">Changelog</a><a href="#journal" style="--c:#be185d">Code notes</a><a href="#beyond" style="--c:#7c3aed">Other apps</a><a href="#recent" style="--c:#0f766e">Working on</a><a href="#docs" style="--c:#7c3aed">Docs</a><a href="#infra" style="--c:#4d7c0f">Infrastructure</a><a href="#sites" style="--c:#b45309">Sites</a><a href="#github" style="--c:#0f766e">GitHub</a><a href="#profile" style="--c:#7c3aed">Profile</a></nav>
 
   <section id="overview" aria-labelledby="ov-h">
     <h2 id="ov-h">Overview</h2>
@@ -78,6 +78,7 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
 
   <section id="projects" aria-labelledby="pr-h" style="--c:#1d5fd6">
     <h2 id="pr-h">What I'm building</h2>
+    <h3 class="grouph">WordPress themes and plugins</h3>
     <div class="grid">
       {featured.map((f) => (
         <article class="card repo">
@@ -93,11 +94,8 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
         </article>
       ))}
     </div>
-  </section>
-
-  <section id="beyond" aria-labelledby="by-h" style="--c:#7c3aed">
-    <h2 id="by-h">Beyond WordPress</h2>
-    <p class="muted">Other things I build: Astro, React, Vite, plain JavaScript, Supabase and Netlify. WordPress themes and plugins are above.</p>
+    <h3 id="beyond" class="grouph">Apps other than WordPress</h3>
+    <p class="muted">Astro, React, Vite, plain JavaScript, Supabase and Netlify.</p>
     <div class="chips">{['Astro', 'React', 'Next.js', 'Vite', 'Supabase', 'Netlify', 'n8n', 'GitHub Actions', 'Tailwind CSS'].map((t) => <span class="chip">{t}</span>)}</div>
     <div class="grid">
       {beyond.map((b) => (

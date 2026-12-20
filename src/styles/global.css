@@ -106,3 +106,5 @@ code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px;backgro
 .prose .wp-block-columns{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .prose .wp-block-buttons{display:flex;flex-wrap:wrap;gap:8px}.prose .wp-block-button__link{display:inline-block;background:var(--acc);color:#fff;padding:8px 14px;border-radius:9px;text-decoration:none;font-weight:600}
 .prose details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 10px}.prose summary{cursor:pointer;font-weight:600}
+
+.grouph{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:6px;scroll-margin-top:90px}
