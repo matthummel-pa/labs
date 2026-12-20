@@ -1,0 +1,54 @@
+{
+  "fetchedAt": "2026-12-20T04:35:10.616Z",
+  "ok": true,
+  "items": [
+    {
+      "author": "Nicolas | workflow",
+      "date": "2026-11-18T14:23:56",
+      "url": "https://matthummel.com/ai-workflow-for-wordpress-development/#comment-21",
+      "text": "I like the write/review split you describe -- one tool drafts, a different one reviews, and you still approve anything that ships. That's been more reliable for me than letting a single assistant do both."
+    },
+    {
+      "author": "MusicVisualizer",
+      "date": "2026-11-10T02:16:45",
+      "url": "https://matthummel.com/wordpress-developer-monthly-update-october-2026/#comment-17",
+      "text": "Turning matthummel.com from a portfolio into a shop in a single October, while taking Cobble & Candle -- a theme for restaurants, taverns and inns -- from 1.0 to 1.5.1, publishing eight Journal posts, starting a YouTube "
+    },
+    {
+      "author": "TidyCode",
+      "date": "2026-10-24T02:58:38",
+      "url": "https://matthummel.com/wordpress-7-2/#comment-16",
+      "text": "Great roundup -- the form styles in Global Styles section caught my eye. I've hit exactly the specificity fights you describe between theme.json output and hand-written button CSS, and what finally made them debuggable w"
+    },
+    {
+      "author": "TidyCode",
+      "date": "2026-10-24T02:57:38",
+      "url": "https://matthummel.com/wordpress-7-2/#comment-15",
+      "text": "Great roundup -- the form styles in Global Styles section caught my eye. I've hit exactly the specificity fights you describe between theme.json output and hand-written button CSS, and what finally made them debuggable w"
+    },
+    {
+      "author": "Jimmy",
+      "date": "2026-10-18T09:11:15",
+      "url": "https://matthummel.com/claude-code-playbook-wordpress/#comment-6",
+      "text": "A playbook that lives outside the model's memory is the right call - conventions decay faster than model weights. The failure mode I keep seeing in agent-driven work is subtler: teams get consistent output but never budg"
+    },
+    {
+      "author": "Matthew Hummel",
+      "date": "2026-10-17T15:37:14",
+      "url": "https://matthummel.com/claude-code-playbook-wordpress/#comment-5",
+      "text": "Hey Arthur, glad the symlink note saved you some head-scratching on Windows! Honestly it's a bit of both -- the reviewer agent mostly reinforces the same standards, but it does catch stuff the path-loaded rules miss sinc"
+    },
+    {
+      "author": "Matthew Hummel",
+      "date": "2026-10-17T15:36:17",
+      "url": "https://matthummel.com/wordpress-mcp-adapter/#comment-4",
+      "text": "Hey Arthur, glad that landed well! Honestly, I'd lean toward a dedicated low-privilege user over a scoped Editor account -- even \"scoped\" Editor still carries a lot of implicit capabilities you might not want an AI pokin"
+    },
+    {
+      "author": "Arthur Sathish",
+      "date": "2026-10-17T10:41:28",
+      "url": "https://matthummel.com/wordpress-mcp-adapter/#comment-3",
+      "text": "Really appreciate that the guide states up front that an AI tool gets the same rights as the user you connect it with - most MCP tutorials skip that entirely. Requiring abilities to opt in with mcp.public instead of expo"
+    }
+  ]
+}

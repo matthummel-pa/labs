@@ -1,0 +1,138 @@
+{
+  "fetchedAt": "2026-12-20T04:35:10.133Z",
+  "ok": true,
+  "bluesky": {
+    "handle": "matthummel.com",
+    "url": "https://bsky.app/profile/matthummel.com",
+    "followers": 881,
+    "following": 2011,
+    "posts": 54
+  },
+  "blueskyPosts": [
+    {
+      "text": "For developers and agencies: Most Abilities API breakage in 7.2 comes from three changes. You now need to declare required_capabilities, input is stricter, and core adds three new abilities. I wrote up what to check befo",
+      "url": "https://bsky.app/profile/matthummel.com/post/3n4oncii3s22f",
+      "date": "2026-12-15T04:44:39Z",
+      "likes": 2,
+      "reposts": 0,
+      "replies": 0
+    },
+    {
+      "text": "Claude or Gemini for your WordPress AI settings? Neither wins everywhere. Small tier: Claude is cheaper ($0.45 vs $1.65 per 1,000 summaries) Mid and strong: Gemini is cheaper Images and speech: Google only #ai #wordpress",
+      "url": "https://bsky.app/profile/matthummel.com/post/3n4lvp2naq22z",
+      "date": "2026-12-14T02:36:51.636Z",
+      "likes": 4,
+      "reposts": 0,
+      "replies": 1
+    },
+    {
+      "text": "Ran my own 15-point AI search audit on my own site. It passed 6. My Google listing said I was open 24 hours. I am not. My site didn't list hours at all. Fixed most of it in an hour. Write-up: matthummel.com/ai-search-au.",
+      "url": "https://bsky.app/profile/matthummel.com/post/3n3rphl2zvc2m",
+      "date": "2026-12-03T16:36:04.785Z",
+      "likes": 3,
+      "reposts": 0,
+      "replies": 0
+    },
+    {
+      "text": "Friday afternoon. A listing price changes. Can your client update it, check it on a phone, and undo it without calling you? That’s my test for WordPress blocks vs. page builders. matthummel.com/wordpress-bl... #WordPress",
+      "url": "https://bsky.app/profile/matthummel.com/post/3n2poawnlo22l",
+      "date": "2026-11-20T03:43:57.200Z",
+      "likes": 3,
+      "reposts": 0,
+      "replies": 0
+    },
+    {
+      "text": "Does the main photo on your WordPress site take forever to load? An oversized image could be why. Does that happen on your phone? Read more and grab the free printable checklist in the post. matthummel.com/why-is-my-wo..",
+      "url": "https://bsky.app/profile/matthummel.com/post/3n2oeqqv3322g",
+      "date": "2026-11-19T15:21:10.866Z",
+      "likes": 3,
+      "reposts": 0,
+      "replies": 0
+    },
+    {
+      "text": "Restaurant Website SEO: 10 Fixes to Make Before Buying Ads — Before paying for restaurant ads, fix these ten website SEO basics: menus, locations, mobile usability, structured data and booking links. https://matthummel.c",
+      "url": "https://bsky.app/profile/matthummel.com/post/3n2jmwbn4ri2t",
+      "date": "2026-11-17T18:04:07Z",
+      "likes": 4,
+      "reposts": 0,
+      "replies": 0
+    },
+    {
+      "text": "Changing a few words on your WordPress site shouldn’t mean worrying about breaking the layout. Gutenberg 24.4 makes some welcome improvements, but there’s still work to do. I took a closer look and shared examples from m",
+      "url": "https://bsky.app/profile/matthummel.com/post/3n2i5fjxjws2g",
+      "date": "2026-11-17T03:53:39.888Z",
+      "likes": 3,
+      "reposts": 0,
+      "replies": 1
+    },
+    {
+      "text": "WordPress 7.2 RC1: Field Guide and What to Test — WordPress 7.2 Release Candidate 1 is scheduled for November 17, 2026. Here’s what RC1 brings, including the field guide and string freeze, and what developers should test",
+      "url": "https://bsky.app/profile/matthummel.com/post/3mzxhv4oqhp2a",
+      "date": "2026-11-10T12:46:04Z",
+      "likes": 3,
+      "reposts": 1,
+      "replies": 0
+    }
+  ],
+  "devto": {
+    "url": "https://dev.to/matthummeldev",
+    "articles": [
+      {
+        "title": "AI search audit: my own site passed 6 of 15 checks",
+        "url": "https://dev.to/matthummeldev/ai-search-audit-my-own-site-passed-6-of-15-checks-408f",
+        "date": "2026-12-03T16:48:12Z",
+        "reactions": 5,
+        "comments": 1
+      },
+      {
+        "title": "[Boost]",
+        "url": "https://dev.to/matthummeldev/-5599",
+        "date": "2026-11-13T01:39:06Z",
+        "reactions": 0,
+        "comments": 0
+      },
+      {
+        "title": "WordPress 7.2: Release Date, Features, and What to Test",
+        "url": "https://dev.to/matthummeldev/wordpress-72-release-date-features-and-what-to-test-405j",
+        "date": "2026-10-23T00:41:18Z",
+        "reactions": 5,
+        "comments": 0
+      },
+      {
+        "title": "Why I Built a Claude Code Playbook for WordPress",
+        "url": "https://dev.to/matthummeldev/why-i-built-a-claude-code-playbook-for-wordpress-121l",
+        "date": "2026-10-15T02:29:39Z",
+        "reactions": 6,
+        "comments": 0
+      },
+      {
+        "title": "Website Basics for New Developers and Business Owners",
+        "url": "https://dev.to/matthummeldev/website-basics-for-new-developers-and-business-owners-26fe",
+        "date": "2026-10-13T03:54:27Z",
+        "reactions": 6,
+        "comments": 0
+      },
+      {
+        "title": "WordPress MCP Adapter: Connect Claude Code and Cursor to Your Site",
+        "url": "https://dev.to/matthummeldev/wordpress-mcp-adapter-connect-claude-code-and-cursor-to-your-site-3kee",
+        "date": "2026-10-10T03:44:36Z",
+        "reactions": 1,
+        "comments": 6
+      },
+      {
+        "title": "How I published my first WordPress.org plugin with Cursor, Git, and AI",
+        "url": "https://dev.to/matthummeldev/how-i-published-my-first-wordpressorg-plugin-with-cursor-git-and-ai-118j",
+        "date": "2026-09-24T01:23:01Z",
+        "reactions": 0,
+        "comments": 0
+      },
+      {
+        "title": "WordPress Abilities API integration — A Practical First Integration",
+        "url": "https://dev.to/matthummeldev/wordpress-abilities-api-integration-a-practical-first-integration-27a2",
+        "date": "2026-09-04T16:32:53Z",
+        "reactions": 1,
+        "comments": 2
+      }
+    ]
+  }
+}

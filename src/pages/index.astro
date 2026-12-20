@@ -5,6 +5,8 @@ import sites from '../data/sites.json';
 import gh from '../data/github.json';
 import journal from '../data/journal.json';
 import guides from '../data/guides.json';
+import social from '../data/social.json';
+import commentsData from '../data/comments.json';
 import pkg from '../../package.json';
 import { readFileSync } from 'node:fs';
 
@@ -62,11 +64,16 @@ const builtAt = new Date().toLocaleString('en-US', { timeZone: 'America/New_York
 const netlifyUrl = process.env.NETLIFY_APP_URL || '';
 const posts = journal.ok ? journal.posts : [];
 const guideList = guides.ok ? guides.pages : [];
+const bsky = social.ok ? social.bluesky : null;
+const bskyPosts = social.ok ? social.blueskyPosts : [];
+const devArticles = social.ok ? social.devto.articles : [];
+const recentComments = commentsData.ok ? commentsData.items : [];
+const dshort = (d) => new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 const siteList = Array.isArray(sites.data) ? sites.data : [];
 const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' });
 ---
 <Base title="Hummel dev hub" heading="Overview">
-  <nav class="chipnav" aria-label="Jump to"><a href="#projects" style="--c:#1d5fd6">Projects</a><a href="#guides" style="--c:#0891b2">Guides</a><a href="#build" style="--c:#b45309">Build</a><a href="#changelog" style="--c:#4d7c0f">Changelog</a><a href="#journal" style="--c:#be185d">Code notes</a><a href="#beyond" style="--c:#7c3aed">Other apps</a><a href="#recent" style="--c:#0f766e">Working on</a><a href="#docs" style="--c:#7c3aed">Docs</a><a href="#infra" style="--c:#4d7c0f">Infrastructure</a><a href="#sites" style="--c:#b45309">Sites</a><a href="#github" style="--c:#0f766e">GitHub</a><a href="#profile" style="--c:#7c3aed">Profile</a></nav>
+  <nav class="chipnav" aria-label="Jump to"><a href="#projects" style="--c:#1d5fd6">Projects</a><a href="#guides" style="--c:#0891b2">Guides</a><a href="#growth" style="--c:#be185d">Growth</a><a href="#build" style="--c:#b45309">Build</a><a href="#changelog" style="--c:#4d7c0f">Changelog</a><a href="#journal" style="--c:#be185d">Code notes</a><a href="#beyond" style="--c:#7c3aed">Other apps</a><a href="#recent" style="--c:#0f766e">Working on</a><a href="#docs" style="--c:#7c3aed">Docs</a><a href="#infra" style="--c:#4d7c0f">Infrastructure</a><a href="#sites" style="--c:#b45309">Sites</a><a href="#github" style="--c:#0f766e">GitHub</a><a href="#profile" style="--c:#7c3aed">Profile</a></nav>
 
   <section id="overview" aria-labelledby="ov-h">
     <h2 id="ov-h">Overview</h2>
@@ -134,6 +141,35 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
     ) : (
       <div class="card"><span class="chip warn">No guides yet</span><p class="muted">Guides appear on the next build.</p></div>
     )}
+  </section>
+
+  <section id="growth" aria-labelledby="gr-h" style="--c:#be185d">
+    <h2 id="gr-h">Growth and connections</h2>
+    <p class="muted">Who is following, what I posted, and who is talking back. Public numbers, refreshed on every build.</p>
+    <div class="tiles">
+      <div class="tile"><span class="k">Bluesky followers</span><span class="stat">{bsky ? nf.format(bsky.followers) : '—'}</span><span class="muted">{bsky ? nf.format(bsky.posts) + ' posts' : ''}</span></div>
+      <div class="tile"><span class="k">GitHub followers</span><span class="stat">{gh.ok && gh.profile ? nf.format(gh.profile.followers) : '—'}</span><span class="muted">{gh.ok ? nf.format(ghStars) + ' stars earned' : ''}</span></div>
+      <div class="tile"><span class="k">dev.to articles</span><span class="stat">{devArticles.length || '—'}</span><span class="muted">{devArticles.length ? nf.format(devArticles.reduce((n, a) => n + a.reactions, 0)) + ' reactions' : ''}</span></div>
+      <div class="tile"><span class="k">Recent comments</span><span class="stat">{recentComments.length || '—'}</span><span class="muted">On matthummel.com</span></div>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Bluesky: recent posts</h3>
+        {bskyPosts.length ? <ul class="feed">{bskyPosts.map((p) => (
+          <li><span class="when">{dshort(p.date)}</span><div><a href={p.url}>{p.text}</a><div class="chips" style="margin-top:6px"><span class="chip">♥ {p.likes}</span><span class="chip">↻ {p.reposts}</span><span class="chip">💬 {p.replies}</span></div></div></li>
+        ))}</ul> : <p class="muted">Posts appear on the next build.</p>}
+        {bsky && <p><a href={bsky.url}>Open Bluesky</a></p>}
+      </div>
+      <div class="card"><h3>dev.to: articles</h3>
+        {devArticles.length ? <ul class="feed">{devArticles.map((a) => (
+          <li><span class="when">{dshort(a.date)}</span><div><a href={a.url}>{a.title}</a><div class="chips" style="margin-top:6px"><span class="chip">♥ {a.reactions}</span><span class="chip">💬 {a.comments}</span></div></div></li>
+        ))}</ul> : <p class="muted">Articles appear on the next build.</p>}
+      </div>
+    </div>
+    <div class="card"><h3>Recent comments on matthummel.com</h3>
+      {recentComments.length ? <ul class="feed">{recentComments.map((c) => (
+        <li><span class="when">{dshort(c.date)}</span><div><a href={c.url}>{c.author}</a><div class="muted">{c.text.length > 160 ? c.text.slice(0, 157) + '…' : c.text}</div></div></li>
+      ))}</ul> : <p class="muted">Comments appear on the next build.</p>}
+    </div>
   </section>
 
   <section id="build" aria-labelledby="bd-h" style="--c:#b45309">

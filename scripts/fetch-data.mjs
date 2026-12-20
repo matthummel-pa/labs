@@ -109,8 +109,42 @@ async function guides() {
   }
 }
 
+// Growth and connections: public social data (Bluesky, dev.to) and approved comments on the main site. No logins needed.
+const keepSnapshot = (file) => { try { return JSON.parse(readFileSync(new URL(`../src/data/${file}.json`, import.meta.url), 'utf8')).ok; } catch { return false; } };
+async function social() {
+  const did = process.env.BSKY_ACTOR || 'did:plc:ur2tikukk5onydtm6e3qtcc7';
+  const devto = process.env.DEVTO_USER || 'matthummeldev';
+  try {
+    const [pr, fd, da] = await Promise.all([
+      fetch(`https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=${did}`),
+      fetch(`https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=${did}&limit=30&filter=posts_no_replies`),
+      fetch(`https://dev.to/api/articles?username=${devto}&per_page=8`),
+    ]);
+    if (!pr.ok || !fd.ok) throw new Error(`Bluesky HTTP ${pr.ok ? fd.status : pr.status}`);
+    const p = await pr.json(); const f = await fd.json();
+    const articles = da.ok ? await da.json() : [];
+    const posts = (f.feed || []).filter((x) => x.post.author.did === did && !x.reason).slice(0, 8).map((x) => ({
+      text: String(x.post.record.text || '').replace(/\s+/g, ' ').slice(0, 220), url: `https://bsky.app/profile/${p.handle}/post/${x.post.uri.split('/').pop()}`,
+      date: x.post.record.createdAt, likes: x.post.likeCount || 0, reposts: x.post.repostCount || 0, replies: x.post.replyCount || 0,
+    }));
+    out('social', { ok: true, bluesky: { handle: p.handle, url: `https://bsky.app/profile/${p.handle}`, followers: p.followersCount, following: p.followsCount, posts: p.postsCount }, blueskyPosts: posts,
+      devto: { url: `https://dev.to/${devto}`, articles: articles.map((a) => ({ title: a.title, url: a.url, date: a.published_at, reactions: a.public_reactions_count, comments: a.comments_count })) } });
+  } catch (e) { if (!keepSnapshot('social')) out('social', { ok: false, error: String(e.message || e), bluesky: null, blueskyPosts: [], devto: { articles: [] } }); }
+}
+async function comments() {
+  const base = (process.env.WP_URL || 'https://matthummel.com').replace(/\/$/, '');
+  try {
+    const r = await fetch(`${base}/wp-json/wp/v2/comments?per_page=8&_fields=id,date,author_name,link,content`);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const strip = (h) => String(h || '').replace(/<[^>]*>/g, ' ').replace(/&#0?39;|&#8217;/g, "'").replace(/&quot;|&#8220;|&#8221;/g, '"').replace(/&amp;/g, '&').replace(/&#8211;|&#8212;/g, '-').replace(/\s+/g, ' ').trim();
+    out('comments', { ok: true, items: (await r.json()).map((c) => ({ author: c.author_name, date: c.date, url: c.link, text: strip(c.content.rendered).slice(0, 220) })) });
+  } catch (e) { if (!keepSnapshot('comments')) out('comments', { ok: false, error: String(e.message || e), items: [] }); }
+}
+
 await Promise.all([
   github(),
+  social(),
+  comments(),
   guides(),
   journal(),
   hostinger('vps', '/api/vps/v1/virtual-machines'),
