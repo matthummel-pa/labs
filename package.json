@@ -11,9 +11,12 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^5.0.0",
-    "@fontsource/inter": "^5.0.0",
+    "@fontsource/ibm-plex-mono": "^5.0.0",
     "@fontsource/ibm-plex-sans": "^5.0.0",
-    "@fontsource/ibm-plex-mono": "^5.0.0"
+    "@fontsource/inter": "^5.0.0",
+    "astro": "^5.0.0"
+  },
+  "devDependencies": {
+    "simple-icons": "^16.41.0"
   }
 }
