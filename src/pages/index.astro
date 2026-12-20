@@ -64,7 +64,10 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
         </div>
       </div>
     ) : (
-      <div class="card"><span class="chip warn">No data yet</span><p class="muted">Traffic appears once Google Analytics is connected to this build.</p></div>
+      <div class="card">
+        <div class="label">Views per day, last 28 days (Google Analytics report)</div>
+        <iframe class="embed" title="matthummel.com traffic from Google Analytics" src="https://datastudio.google.com/embed/reporting/d2b36886-6e96-4209-90e3-86a83df1bea6/page/TlJ0C" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+      </div>
     )}
   </section>
 
