@@ -28,6 +28,14 @@ const FEATURED = [
 ];
 const byName = Object.fromEntries(ghRepos.map((r) => [r.name, r]));
 const featured = FEATURED.map((f) => ({ ...f, repo: byName[f.name] })).filter((f) => f.repo || f.name === 'labs');
+const BEYOND = [
+  { name: 'labs', title: 'Hummel dev hub', stack: ['Astro', 'GitHub Actions', 'Netlify'], text: 'This site: an Astro dashboard built from git, with data fetched at build time.', url: 'https://github.com/matthummel-pa/labs' },
+  { name: 'keepary', title: 'Keepary', stack: ['React', 'Supabase', 'Netlify'], text: 'A full-stack experiment built end to end with Claude: React front end, Supabase for data and auth.', url: 'https://github.com/matthummel-pa/keepary' },
+  { name: 'branchborne-gem-quest-game', title: 'Branchborne Gem Quest', stack: ['JavaScript', 'Canvas', 'Supabase', 'Netlify'], text: 'A match-3 game with a web development learning twist.', url: 'https://github.com/matthummel-pa/branchborne-gem-quest-game' },
+  { name: 'tech-book-club-landing-page', title: 'Tech book club landing page', stack: ['Vite', 'Bootstrap 5', 'Netlify'], text: 'A Frontend Mentor challenge, built and shipped with Vite.', url: 'https://github.com/matthummel-pa/tech-book-club-landing-page' },
+  { name: 'resume', title: 'Resume', stack: ['JavaScript'], text: 'My resume as code.', url: 'https://github.com/matthummel-pa/resume' },
+];
+const beyond = BEYOND.map((b) => ({ ...b, repo: byName[b.name] }));
 const recent = [...ghRepos].sort((a, b) => String(b.updated).localeCompare(String(a.updated))).slice(0, 6);
 const docs = [
   ['labs README', 'https://github.com/matthummel-pa/labs#readme', 'What this hub is and how to run it'],
@@ -56,7 +64,7 @@ const siteList = Array.isArray(sites.data) ? sites.data : [];
 const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' });
 ---
 <Base title="Hummel dev hub" heading="Overview">
-  <nav class="chipnav" aria-label="Jump to"><a href="#projects" style="--c:#1d5fd6">Projects</a><a href="#guides" style="--c:#0891b2">Guides</a><a href="#build" style="--c:#b45309">Build</a><a href="#changelog" style="--c:#4d7c0f">Changelog</a><a href="#journal" style="--c:#be185d">Code notes</a><a href="#recent" style="--c:#0f766e">Working on</a><a href="#docs" style="--c:#7c3aed">Docs</a><a href="#infra" style="--c:#4d7c0f">Infrastructure</a><a href="#sites" style="--c:#b45309">Sites</a><a href="#github" style="--c:#0f766e">GitHub</a><a href="#profile" style="--c:#7c3aed">Profile</a></nav>
+  <nav class="chipnav" aria-label="Jump to"><a href="#projects" style="--c:#1d5fd6">Projects</a><a href="#guides" style="--c:#0891b2">Guides</a><a href="#build" style="--c:#b45309">Build</a><a href="#changelog" style="--c:#4d7c0f">Changelog</a><a href="#journal" style="--c:#be185d">Code notes</a><a href="#beyond" style="--c:#7c3aed">Beyond WordPress</a><a href="#recent" style="--c:#0f766e">Working on</a><a href="#docs" style="--c:#7c3aed">Docs</a><a href="#infra" style="--c:#4d7c0f">Infrastructure</a><a href="#sites" style="--c:#b45309">Sites</a><a href="#github" style="--c:#0f766e">GitHub</a><a href="#profile" style="--c:#7c3aed">Profile</a></nav>
 
   <section id="overview" aria-labelledby="ov-h">
     <h2 id="ov-h">Overview</h2>
@@ -80,6 +88,21 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
             <a class="chip" href={f.docs}>Docs</a>
             <a class="chip" href={f.repo ? f.repo.url : 'https://github.com/matthummel-pa/' + f.name}>Source</a>
           </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="beyond" aria-labelledby="by-h" style="--c:#7c3aed">
+    <h2 id="by-h">Beyond WordPress</h2>
+    <p class="muted">Other things I build: Astro, React, Vite, plain JavaScript, Supabase and Netlify. WordPress themes and plugins are above.</p>
+    <div class="chips">{['Astro', 'React', 'Next.js', 'Vite', 'Supabase', 'Netlify', 'n8n', 'GitHub Actions', 'Tailwind CSS'].map((t) => <span class="chip">{t}</span>)}</div>
+    <div class="grid">
+      {beyond.map((b) => (
+        <article class="card repo">
+          <h3><a href={b.url}>{b.title}</a></h3>
+          <p>{b.repo && b.repo.description ? b.repo.description : b.text}</p>
+          <div class="chips">{b.stack.map((s) => <span class="chip">{s}</span>)}<a class="chip" href={b.url}>Source</a></div>
         </article>
       ))}
     </div>
