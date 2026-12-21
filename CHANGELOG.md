@@ -2,6 +2,11 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com). Versions follow [SemVer](https://semver.org).
 
+## [Unreleased]
+
+### Added
+- Roundtop (Roundtop Labs) in "Apps other than WordPress": Next.js, Supabase, Netlify, and Stripe workspace with a client portal. Links to the Labs page while its repo is private.
+
 ## [1.0.0] - 2026-12-19
 
 ### Added
