@@ -1,38 +1,37 @@
 # Hummel dev hub
 
-A learning lab for [Astro](https://astro.build) and other frameworks, built with Claude Code to expand my skillset. The first project is a public dashboard for [matthummel.com](https://matthummel.com), live at [labs.matthummel.com](https://labs.matthummel.com). It shows my Hostinger sites and subsites next to GA4 traffic on one page, in the matthummel.com look: navy, gradient headlines and lime accents.
+A learning lab for [Astro](https://astro.build) and other frameworks, built with Claude Code to expand my skillset. The first project is a public dev hub for [matthummel.com](https://matthummel.com), live at [labs.matthummel.com](https://labs.matthummel.com). It shows my profile, what I'm building, guides, social activity and the playbook I work from, in the matthummel.com blue and green.
 
 It's built in the open so followers can see what I'm working on and how it's doing. Fork it, learn from it, and make it your own.
 
-Every number is fetched at build time and baked into the static page, so there is no server, database or browser-side API call.
+Data is fetched at build time and baked into static pages, so there is no server, database or browser-side API call.
 
 ## Features
 
-- **Traffic, last 28 days.** Users, sessions, page views and engagement rate, a daily-users sparkline and the top 10 pages (GA4 Data API).
-- **Sites and subsites.** Each site on the Hostinger plan that you put on the allowlist, with its domain and active state.
-- **Hostinger general stats.** Account-level counts from the Hostinger API. A VPS count is included, and it shows an empty state if you don't use one.
-- **Public-safe by design.** Only allowlisted domains and plain counts are written to disk. IPs, hostnames and tokens never reach the page or the repo.
-- **Honest empty states.** If a source fails or a token is missing, its section says why and the rest of the page still builds.
-- **Brand and accessibility.** Inter and IBM Plex fonts, skip link, one `h1`, labelled sections, `prefers-reduced-motion` respected, `noindex`.
-- **Fresh daily.** A GitHub Actions workflow rebuilds on every push and once a day.
+- **Profile header** with cover, photo, GitHub stats and social links.
+- **What I'm building,** with a Published, Coming soon or Archived status on each project.
+- **Activity:** recent repos, Bluesky posts, dev.to articles, site comments and journal posts.
+- **Reference:** documentation, guides, changelog, starter commands, skills, rules and training links.
+- **Honest empty states.** If a source fails, its section says so and the rest of the page still builds.
+- **Accessibility.** Skip link, one `h1`, labelled sections, visible focus and reduced-motion support. `noindex`.
+- **Fresh daily.** A GitHub Actions workflow runs on every push to `main` and once a day.
 
 See [docs/FEATURES.md](docs/FEATURES.md) for details.
 
 ## How it works
 
 ```
-GitHub Actions ─ npm run build ─┬─ scripts/fetch-data.mjs  → src/data/*.json
-                                └─ astro build             → dist/
-                 dist/ ─ push ─→ `deploy` branch ─→ Hostinger (labs.matthummel.com)
+Netlify ─ npm run build ─┬─ scripts/fetch-data.mjs  → src/data/*.json
+                        └─ astro build             → dist/  → labs.matthummel.com
 ```
 
-`main` holds the source. The `deploy` branch holds only the built site and is overwritten on every run. Never edit it by hand.
+`main` holds the source. Netlify builds and serves it on every push, and builds a preview for each pull request. A GitHub Actions workflow also publishes the built site to a `deploy` branch for other static hosts.
 
 ## Use it as your own
 
 1. **Fork or clone** the repo.
 2. **Copy the env file:** `cp .env.example .env` and fill in what you have. Every variable is optional, and a missing one just shows an empty state in that section.
-3. **Choose which sites to show.** Set `PUBLIC_SITES` to a comma-separated list of your domains. Only those are ever saved or displayed.
+3. **Make the content yours.** Projects are the `FEATURED` and `BEYOND` lists in `src/pages/index.astro`. Social links are in `src/lib/socials.js`, and the photo and cover are in `public/`.
 4. **Build locally:**
    ```bash
    set -a && source .env && set +a
@@ -42,9 +41,7 @@ GitHub Actions ─ npm run build ─┬─ scripts/fetch-data.mjs  → src/data/
    ```
 5. **Make it yours.** Brand colors and type live in `src/styles/global.css`. The page shell (header, footer, title) is in `src/layouts/Base.astro`, and the dashboard is `src/pages/index.astro`.
 6. **Set your URL.** Put your domain in `SITE_URL`. It defaults to `https://labs.matthummel.com`.
-7. **Deploy.** In your fork, add the secrets below under Settings > Secrets and variables > Actions, and add `SITE_URL` and `PUBLIC_SITES` as repository variables. The workflow builds on every push and daily, then publishes `dist` to the `deploy` branch. Point any static host at that branch, or upload `dist/` yourself.
-
-No Hostinger account? Leave `HOSTINGER_API_TOKEN` empty and those sections show an empty state. The GA4 traffic section works on its own.
+7. **Deploy.** Connect the repo to Netlify (`netlify.toml` is included), or point any static host at the `deploy` branch.
 
 ## Setup
 
@@ -59,15 +56,15 @@ npm run data       # refresh src/data/*.json only
 
 ### Environment variables
 
-Copy [.env.example](.env.example) to `.env` for local runs. In CI, the first four are repository secrets and the last two are repository variables. Any that are missing produce an empty state or the default, not an error.
+Copy [.env.example](.env.example) to `.env` for local runs. The page needs none of them. The Hostinger and GA4 values are still read by the fetch script, but the page no longer displays that data.
 
 | Variable | Used for |
 |---|---|
-| `HOSTINGER_API_TOKEN` | Hostinger API: sites and general stats |
-| `GA4_PROPERTY_ID` | Numeric GA4 property ID |
+| `HOSTINGER_API_TOKEN` | Hostinger API (fetched, not displayed) |
+| `GA4_PROPERTY_ID` | Numeric GA4 property ID (fetched, not displayed) |
 | `GA4_SA_EMAIL` | Google service account email (add it as a Viewer on the GA4 property) |
 | `GA4_SA_KEY` | The service account's private key (PEM, `\n` escapes allowed) |
-| `PUBLIC_SITES` | Optional. Comma-separated domains allowed on the page. Defaults to the original three |
+| `PUBLIC_SITES` | Optional. Domains the Hostinger fetch is allowed to save |
 | `SITE_URL` | Optional. Your deployed URL. Defaults to `https://labs.matthummel.com` |
 
 Never commit secrets. `.env` is git-ignored.
@@ -78,7 +75,10 @@ Never commit secrets. `.env` is git-ignored.
 scripts/fetch-data.mjs   build-time fetchers, one JSON file per source
 src/data/                fetched data (regenerated every build)
 src/layouts/Base.astro   page shell, skip link, header and footer
-src/pages/index.astro    the dashboard
+src/pages/index.astro    the hub page
+src/components/          date tile and icons
+src/lib/socials.js       social links and tool pills
+public/                  photo and cover image
 src/styles/global.css    brand tokens and components
 docs/                    documentation and the GitHub Pages support page
 .github/workflows/       build and publish workflow
@@ -87,7 +87,7 @@ docs/                    documentation and the GitHub Pages support page
 
 ## Deploying
 
-Pushing to `main` runs the workflow, which builds with your secrets and force-pushes `dist` to the `deploy` branch. Hostinger serves that branch for labs.matthummel.com. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+Pushing to `main` deploys through Netlify. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Support
 

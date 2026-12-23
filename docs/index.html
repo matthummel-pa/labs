@@ -91,7 +91,7 @@ pre{margin:0;overflow-x:auto}code{font-family:"IBM Plex Mono",ui-monospace,monos
 <header class="topbar"><div><h1>Hummel dev hub</h1><p class="muted">Setup help, troubleshooting and release notes</p></div></header>
 <main id="main" class="body"><div class="doc">
 <p class="muted">Support</p>
-<p>One page for my Hostinger servers, sites and GA4 traffic, built with Astro and refreshed every day. Version 1.0.0.</p>
+<p>One page for my profile, projects, guides and social activity, built with Astro. Version 1.0.0.</p>
 <p><a class="cta" href="https://github.com/matthummel-pa/labs">View the repo</a></p>
 
 <h2 id="quick-start">Quick start</h2>
@@ -99,13 +99,11 @@ pre{margin:0;overflow-x:auto}code{font-family:"IBM Plex Mono",ui-monospace,monos
 cd labs
 npm install
 npm run build</code></pre></div>
-<p>Needs Node 22+. Without tokens the build still works and each section shows why it has no data.</p>
+<p>Needs Node 22+. No tokens are needed for the page to build.</p>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
-<div class="card"><h3>A section says "No data"</h3><p>Read the reason on the card. <code>... not set</code> means the secret is missing. <code>HTTP 401</code> or <code>403</code> means the token is wrong or lacks access.</p></div>
-<div class="card"><h3>Traffic is empty but the token is set</h3><p>Add the service account email as a Viewer on the GA4 property, and check <code>GA4_PROPERTY_ID</code> is the numeric ID, not the <code>G-</code> measurement ID.</p></div>
-<div class="card"><h3>The site did not update</h3><p>Check the latest run under the repo's Actions tab, then confirm the <code>deploy</code> branch has a new commit and Hostinger has pulled it.</p></div>
-<div class="card"><h3>Private key errors</h3><p><code>GA4_SA_KEY</code> must be the full PEM key. Escaped <code>\n</code> sequences are fine.</p></div>
+<div class="card"><h3>A section is empty</h3><p>The public API for that section failed at build time. Run <code>npm run data</code> and check the matching file in <code>src/data/</code>.</p></div>
+<div class="card"><h3>The site did not update</h3><p>Check the latest Netlify deploy for <code>main</code>.</p></div>
 
 <h2 id="docs">Docs</h2>
 <ul>

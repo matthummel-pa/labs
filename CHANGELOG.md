@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). Versions follow [
 ## [Unreleased]
 
 ### Changed
+- Better phone layout, and README and docs updated to match the current page and Netlify hosting.
 - All buttons share one primary and one secondary style, each with hover and focus states.
 - The same color, icon and date treatment for Build info, Changelog, Start, Skills, Rules, Training and GitHub.
 - Higher-contrast table, calendar-style dates, and icons and color for Documentation, Guides, Growth and Code notes.
