@@ -24,24 +24,26 @@ const langCounts = Object.entries(ghRepos.reduce((a, r) => (r.language ? { ...a,
 const langTotal = langCounts.reduce((n, [, c]) => n + c, 0) || 1;
 const ghStars = ghRepos.reduce((n, r) => n + r.stars, 0);
 const FEATURED = [
-  { name: 'wp-cobbleandcandle', title: 'Cobble & Candle', kind: 'Block theme · restaurants, taverns, inns', demo: 'https://cobbleandcandle.matthummel.com/', docs: 'https://github.com/matthummel-pa/wp-cobbleandcandle-docs' },
-  { name: 'wp-acreline', title: 'Acreline', kind: 'Theme · real estate agents', demo: 'https://acreline.matthummel.com/', docs: 'https://github.com/matthummel-pa/wp-acreline-docs' },
-  { name: 'wp-walkridge', title: 'Walkridge', kind: 'Theme · tour operators and guides', demo: 'https://walkridge.matthummel.com/', docs: 'https://github.com/matthummel-pa/wp-walkridge/blob/main/SUPPORT.md' },
-  { name: 'tocguide', title: 'TOCguide', kind: 'Plugin · table of contents block', demo: 'https://matthummel-pa.github.io/tocguide/', docs: 'https://github.com/matthummel-pa/tocguide#readme' },
-  { name: 'matthummel-theme', title: 'matthummel.com theme', kind: 'Theme · Sage 11, Tailwind v4', demo: 'https://matthummel.com/', docs: 'https://github.com/matthummel-pa/matthummel-theme/blob/main/docs/INSTALL.md' },
-  { name: 'ai-dev-standards-playbook', title: 'AI dev standards playbook', kind: 'Claude Code rules, skills and deploy kit', demo: '', docs: 'https://github.com/matthummel-pa/ai-dev-standards-playbook#readme' },
-  { name: 'labs', title: 'Hummel dev hub (this site)', kind: 'Astro learning lab', demo: 'https://labs.matthummel.com/', docs: 'https://github.com/matthummel-pa/labs#readme' },
+  { name: 'wp-cobbleandcandle', status: 'published', title: 'Cobble & Candle', kind: 'Block theme · restaurants, taverns, inns', demo: 'https://cobbleandcandle.matthummel.com/', docs: 'https://github.com/matthummel-pa/wp-cobbleandcandle-docs' },
+  { name: 'wp-acreline', status: 'published', title: 'Acreline', kind: 'Theme · real estate agents', demo: 'https://acreline.matthummel.com/', docs: 'https://github.com/matthummel-pa/wp-acreline-docs' },
+  { name: 'wp-walkridge', status: 'published', title: 'Walkridge', kind: 'Theme · tour operators and guides', demo: 'https://walkridge.matthummel.com/', docs: 'https://github.com/matthummel-pa/wp-walkridge/blob/main/SUPPORT.md' },
+  { name: 'tocguide', status: 'published', title: 'TOCguide', kind: 'Plugin · table of contents block', demo: 'https://matthummel-pa.github.io/tocguide/', docs: 'https://github.com/matthummel-pa/tocguide#readme' },
+  { name: 'matthummel-theme', status: 'published', title: 'matthummel.com theme', kind: 'Theme · Sage 11, Tailwind v4', demo: 'https://matthummel.com/', docs: 'https://github.com/matthummel-pa/matthummel-theme/blob/main/docs/INSTALL.md' },
+  { name: 'ai-dev-standards-playbook', status: 'published', title: 'AI dev standards playbook', kind: 'Claude Code rules, skills and deploy kit', demo: '', docs: 'https://github.com/matthummel-pa/ai-dev-standards-playbook#readme' },
+  { name: 'labs', status: 'published', title: 'Hummel dev hub (this site)', kind: 'Astro learning lab', demo: 'https://labs.matthummel.com/', docs: 'https://github.com/matthummel-pa/labs#readme' },
 ];
+// Card status: change an entry's status to 'published', 'soon' or 'archived'.
+const STATUS = { published: ['Published', 'pill-published'], soon: ['Coming soon', 'pill-soon'], archived: ['Archived', 'pill-archived'] };
 const byName = Object.fromEntries(ghRepos.map((r) => [r.name, r]));
 const featured = FEATURED.map((f) => ({ ...f, repo: byName[f.name] })).filter((f) => f.repo || f.name === 'labs');
 const BEYOND = [
-  { name: 'labs', title: 'Hummel dev hub', stack: ['Astro', 'GitHub Actions', 'Netlify'], text: 'This site: an Astro dashboard built from git, with data fetched at build time.', url: 'https://github.com/matthummel-pa/labs' },
-  { name: 'keepary', title: 'Keepary', stack: ['React', 'Supabase', 'Netlify'], text: 'A full-stack experiment built end to end with Claude: React front end, Supabase for data and auth.', url: 'https://github.com/matthummel-pa/keepary' },
-  { name: 'branchborne-gem-quest-game', title: 'Branchborne Gem Quest', stack: ['JavaScript', 'Canvas', 'Supabase', 'Netlify'], text: 'A match-3 game with a web development learning twist.', url: 'https://github.com/matthummel-pa/branchborne-gem-quest-game' },
-  { name: 'tech-book-club-landing-page', title: 'Tech book club landing page', stack: ['Vite', 'Bootstrap 5', 'Netlify'], text: 'A Frontend Mentor challenge, built and shipped with Vite.', url: 'https://github.com/matthummel-pa/tech-book-club-landing-page' },
-  { name: 'repofolio', title: 'Repofolio', stack: ['PHP', 'GitHub API', 'OAuth', 'Gutenberg'], text: 'Turn your GitHub repos and website projects into a living portfolio, with an OAuth login and a live repo grid block.', url: 'https://github.com/matthummel-pa/repofolio' },
-  { name: 'gettysburg-tour-map', title: 'Gettysburg self-guided tour map', stack: ['JavaScript', 'Maps'], text: 'A self-guided tour map of Gettysburg.', url: 'https://github.com/matthummel-pa/gettysburg-tour-map' },
-  { name: 'resume', title: 'Resume', stack: ['JavaScript'], text: 'My resume as code.', url: 'https://github.com/matthummel-pa/resume' },
+  { name: 'labs', status: 'published', title: 'Hummel dev hub', stack: ['Astro', 'GitHub Actions', 'Netlify'], text: 'This site: an Astro dashboard built from git, with data fetched at build time.', url: 'https://github.com/matthummel-pa/labs' },
+  { name: 'keepary', status: 'published', title: 'Keepary', stack: ['React', 'Supabase', 'Netlify'], text: 'A full-stack experiment built end to end with Claude: React front end, Supabase for data and auth.', url: 'https://github.com/matthummel-pa/keepary' },
+  { name: 'branchborne-gem-quest-game', status: 'published', title: 'Branchborne Gem Quest', stack: ['JavaScript', 'Canvas', 'Supabase', 'Netlify'], text: 'A match-3 game with a web development learning twist.', url: 'https://github.com/matthummel-pa/branchborne-gem-quest-game' },
+  { name: 'tech-book-club-landing-page', status: 'published', title: 'Tech book club landing page', stack: ['Vite', 'Bootstrap 5', 'Netlify'], text: 'A Frontend Mentor challenge, built and shipped with Vite.', url: 'https://github.com/matthummel-pa/tech-book-club-landing-page' },
+  { name: 'repofolio', status: 'soon', title: 'Repofolio', stack: ['PHP', 'GitHub API', 'OAuth', 'Gutenberg'], text: 'Turn your GitHub repos and website projects into a living portfolio, with an OAuth login and a live repo grid block.', url: 'https://github.com/matthummel-pa/repofolio' },
+  { name: 'gettysburg-tour-map', status: 'soon', title: 'Gettysburg self-guided tour map', stack: ['JavaScript', 'Maps'], text: 'A self-guided tour map of Gettysburg.', url: 'https://github.com/matthummel-pa/gettysburg-tour-map' },
+  { name: 'resume', status: 'published', title: 'Resume', stack: ['JavaScript'], text: 'My resume as code.', url: 'https://github.com/matthummel-pa/resume' },
 ];
 const beyond = BEYOND.map((b) => ({ ...b, repo: byName[b.name] }));
 const recent = [...ghRepos].sort((a, b) => String(b.updated).localeCompare(String(a.updated))).slice(0, 6);
@@ -58,7 +60,7 @@ const docs = [
 ];
 // Changelog: read CHANGELOG.md at build time and show the last three releases.
 const changelogRaw = (() => { try { return readFileSync(new URL('../../CHANGELOG.md', import.meta.url), 'utf8'); } catch { return ''; } })();
-const releases = changelogRaw.split(/^## /m).slice(1, 4).map((blk) => {
+const releases = changelogRaw.split(/^## /m).slice(1).filter((blk) => !blk.startsWith('[Unreleased]')).slice(0, 3).map((blk) => {
   const [head, ...rest] = blk.split('\n');
   const m = head.match(/\[?([\w.\-]+)\]?\s*-\s*([\d-]+)/) || [];
   return { version: m[1] || head, date: m[2] || '', notes: rest.filter((l) => /^\s*-\s/.test(l)).map((l) => l.replace(/^\s*-\s*/, '').replace(/`/g, '')).slice(0, 6) };
@@ -83,20 +85,13 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
 <Base title="Hummel dev hub" heading="Overview">
   <nav class="chipnav" aria-label="Jump to"><a href="#projects" style="--c:#1d5fd6">Projects</a><a href="#start" style="--c:#4d7c0f">Start</a><a href="#skills" style="--c:#7c3aed">Skills</a><a href="#rules" style="--c:#b45309">Rules</a><a href="#training" style="--c:#0891b2">Training</a><a href="#guides" style="--c:#0891b2">Guides</a><a href="#growth" style="--c:#be185d">Growth</a><a href="#build" style="--c:#b45309">Build</a><a href="#changelog" style="--c:#4d7c0f">Changelog</a><a href="#journal" style="--c:#be185d">Code notes</a><a href="#beyond" style="--c:#7c3aed">Other apps</a><a href="#recent" style="--c:#0f766e">Working on</a><a href="#docs" style="--c:#7c3aed">Docs</a><a href="#infra" style="--c:#4d7c0f">Infrastructure</a><a href="#sites" style="--c:#b45309">Sites</a><a href="#github" style="--c:#0f766e">GitHub</a><a href="#profile" style="--c:#7c3aed">Profile</a></nav>
 
-  <section id="overview" aria-labelledby="ov-h">
-    <h2 id="ov-h">Overview</h2>
-    <div class="tiles">
-      <div class="tile"><span class="k">Servers running</span><span class="stat">{vmList.length ? `${vmList[0].running}/${vmList[0].total}` : '—'}</span><span class="muted">Hostinger VPS</span></div>
-      <div class="tile"><span class="k">Live sites</span><span class="stat">{siteList.length}</span><span class="muted">Shown below</span></div>
-    </div>
-  </section>
-
   <section id="projects" aria-labelledby="pr-h" style="--c:#1d5fd6">
     <h2 id="pr-h">What I'm building</h2>
     <h3 class="grouph">WordPress themes and plugins</h3>
     <div class="grid">
       {featured.map((f) => (
         <article class="card repo">
+          <span class={`pill ${STATUS[f.status][1]}`}>{STATUS[f.status][0]}</span>
           <h3><a href={f.repo ? f.repo.url : 'https://github.com/matthummel-pa/' + f.name}>{f.title}</a></h3>
           <p class="muted">{f.kind}</p>
           <p>{f.repo ? f.repo.description : 'Astro learning lab built with Claude Code. Fork it to build your own.'}</p>
@@ -115,6 +110,7 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
     <div class="grid">
       {beyond.map((b) => (
         <article class="card repo">
+          <span class={`pill ${STATUS[b.status][1]}`}>{STATUS[b.status][0]}</span>
           <h3><a href={b.url}>{b.title}</a></h3>
           <p>{b.repo && b.repo.description ? b.repo.description : b.text}</p>
           <div class="chips">{b.stack.map((s) => <span class="chip">{s}</span>)}<a class="chip" href={b.url}>Source</a></div>

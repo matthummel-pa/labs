@@ -2,6 +2,17 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com). Versions follow [SemVer](https://semver.org).
 
+## [Unreleased]
+
+### Changed
+- Higher text contrast, blue-green gradient boxes with hover shadows, roomier section breaks and scroll effects.
+
+### Added
+- Status badge (Published, Coming soon, Archived) on each "What I'm building" card.
+
+### Removed
+- Overview tiles (servers running, live sites) from the top of the dashboard. Infrastructure still shows both counts when VPS data is available.
+
 ## [1.0.0] - 2026-12-19
 
 ### Added
