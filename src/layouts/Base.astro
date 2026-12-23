@@ -13,12 +13,13 @@ import { socials } from '../lib/socials.js';
   <meta name="color-scheme" content="light" />
   <meta name="description" content="Dev hub for matthummel.com: what I'm building and how." />
   <title>{title}</title>
+  <script is:inline>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="app">
-    <aside class="side">
-      <a class="brand" href="/"><span class="logo" aria-hidden="true">MH</span><span><span class="wordmark">MATT HUMMEL</span><small>Dev hub</small></span></a>
+    <aside class="side" id="side">
+      <button type="button" class="menu-close" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <nav class="nav" aria-label="Sections">
         <a class="on" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview</a>
         <a href="/#profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Profile</a>
@@ -53,8 +54,9 @@ import { socials } from '../lib/socials.js';
         <a href="https://matthummel.com/">matthummel.com</a>
       </div>
     </aside>
+    <div class="scrim" aria-hidden="true"></div>
     <div class="main">
-      <header class="topbar"><div><h1>{heading}</h1><p class="muted">Public dev hub for matthummel.com: what I'm building and how.</p></div><a class="chipme" href="#profile"><span class="avatar" aria-hidden="true">MH</span>Matt</a></header>
+      <header class="topbar"><a class="brand" href="/"><span class="logo" aria-hidden="true">MH</span><span><span class="wordmark">MATT HUMMEL</span><small>Dev hub</small></span></a><div class="titles"><h1>{heading}</h1><p class="muted">Public dev hub for matthummel.com: what I'm building and how.</p></div><button type="button" class="menu-btn" aria-controls="side" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="cross" d="M6 6l12 12M18 6L6 18"/></svg>Menu</button></header>
       <main id="main" class="body"><slot /></main>
     </div>
   </div>
@@ -78,6 +80,38 @@ import { socials } from '../lib/socials.js';
     }
     addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(markCurrent); } }, { passive: true });
     markCurrent();
+  </script>
+  <script>
+    // Menu: a collapsible sidebar on wide screens, a drawer with a backdrop on small ones.
+    const app = document.querySelector('.app');
+    const side = document.getElementById('side');
+    const main = document.querySelector('.main');
+    const toggle = document.querySelector('.menu-btn');
+    const small = matchMedia('(max-width: 860px)');
+    const saved = () => { try { return localStorage.getItem('menu'); } catch { return null; } };
+    function setMenu(open) {
+      app.dataset.menu = open ? 'open' : 'closed';
+      toggle.setAttribute('aria-expanded', String(open));
+      main.inert = open && small.matches;
+      document.body.style.overflow = open && small.matches ? 'hidden' : '';
+    }
+    function closeDrawer() {
+      setMenu(false);
+      toggle.focus({ preventScroll: true });
+    }
+    toggle.addEventListener('click', () => {
+      const open = app.dataset.menu !== 'open';
+      setMenu(open);
+      if (small.matches) { if (open) side.querySelector('.menu-close').focus(); }
+      else { try { localStorage.setItem('menu', open ? 'open' : 'closed'); } catch { /* storage blocked */ } }
+    });
+    side.querySelector('.menu-close').addEventListener('click', closeDrawer);
+    document.querySelector('.scrim').addEventListener('click', closeDrawer);
+    side.addEventListener('click', (e) => { if (small.matches && e.target.closest('a')) setMenu(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && small.matches && app.dataset.menu === 'open') closeDrawer(); });
+    const reset = () => setMenu(!small.matches && saved() !== 'closed');
+    small.addEventListener('change', reset);
+    reset();
   </script>
 </body>
 </html>

@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). Versions follow [
 ## [Unreleased]
 
 ### Changed
+- A Menu button opens and closes navigation: a collapsible sidebar on desktop and a drawer on mobile.
 - Better phone layout, and README and docs updated to match the current page and Netlify hosting.
 - All buttons share one primary and one secondary style, each with hover and focus states.
 - The same color, icon and date treatment for Build info, Changelog, Start, Skills, Rules, Training and GitHub.
