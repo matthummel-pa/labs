@@ -1,0 +1,8 @@
+---
+// Calendar-style date. The full date is kept for screen readers and the tooltip.
+const { date } = Astro.props;
+const d = new Date(date);
+const f = (o) => d.toLocaleDateString('en-US', { timeZone: 'America/New_York', ...o });
+const full = f({ month: 'long', day: 'numeric', year: 'numeric' });
+---
+<time class="dt" datetime={d.toISOString()} title={full}><span aria-hidden="true">{f({ month: 'short' })}</span><b aria-hidden="true">{f({ day: 'numeric' })}</b><span class="sr-only">{full}</span></time>

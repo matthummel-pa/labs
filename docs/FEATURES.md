@@ -1,22 +1,24 @@
 # Features
 
-## Traffic
-Source: GA4 Data API (service account). Shows users, sessions, page views and engagement rate for the last 28 days, a daily-users sparkline and the 10 most viewed pages. The sparkline has a text label with the peak value for screen readers.
+## Profile
+Cover image, photo, short bio, public repo, star and follower counts, social links and tool pills. The photo and cover are files in `public/`.
 
-## VPS (optional)
-Source: Hostinger API `GET /api/vps/v1/virtual-machines`. Only a count is saved: how many machines exist and how many are running. Hostnames, IPs and plans are never written to disk. If you have no VPS, the tile shows an empty state.
+## Projects
+Cards for WordPress themes, plugins and other apps. Each has a status (`published`, `soon` or `archived`) set by hand in `src/pages/index.astro`.
 
-## Sites and subsites
-Source: Hostinger API `GET /api/hosting/v1/websites`. A table of domains and whether each is active. Only domains listed in `PUBLIC_SITES` are saved or shown, so a fork must set that variable to see its own sites.
+## Activity
+- **Working on now** and **GitHub:** public repos from the GitHub API. Names matching `HIDE_REPOS` are left out.
+- **Growth and connections:** Bluesky and dev.to public APIs, plus comments from matthummel.com.
+- **Code notes** and **Guides:** the matthummel.com WordPress REST API.
 
-## Empty states
-Each source writes `{ ok, error, data }` to `src/data/`. When `ok` is false the section shows a "No data" card with the reason. A bad token or a closed API never fails the build.
+## Reference
+Documentation links, changelog (last three releases), build info, starter commands, skills, rules and training links.
+
+## Data and empty states
+`scripts/fetch-data.mjs` writes one JSON file per source to `src/data/`. A failed source never fails the build. The script also still fetches Hostinger and GA4 data, which the page does not display.
 
 ## Design
-Tokens live in `src/styles/global.css` as CSS custom properties: navy `#081527`, line `#1c3358`, blue `#3b82f6`, cyan `#22d3ee`, lime `#a3e635`. Headlines use Inter 800/900, body uses IBM Plex Sans, data uses IBM Plex Mono. Layout is fluid and works down to 320px.
+Tokens and components live in `src/styles/global.css`: a light theme with a green-to-blue gradient, Inter and IBM Plex Mono. Scroll effects are CSS only.
 
 ## Accessibility
-Skip link, a single `h1`, sequential headings, labelled sections, visible focus rings and reduced-motion support. Target: WCAG 2.1 AA.
-
-## Not included yet
-Hostinger Reach signups, VPS usage over time, and the other sources from the original Claude dashboard.
+Skip link, a single `h1`, labelled sections, visible focus and reduced-motion support. Target: WCAG 2.2 AA.
