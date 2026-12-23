@@ -5,13 +5,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com). Versions follow [
 ## [Unreleased]
 
 ### Changed
+- All buttons share one primary and one secondary style, each with hover and focus states.
+- The same color, icon and date treatment for Build info, Changelog, Start, Skills, Rules, Training and GitHub.
+- Higher-contrast table, calendar-style dates, and icons and color for Documentation, Guides, Growth and Code notes.
+- Social links and tool pills use official brand colors; project card links are larger buttons with icons.
+- Profile header shows GitHub stats and labelled social links; the sidebar highlights the current section; card links are easier to tap.
+- Profile moved to the top as a header with a cover image and overlapping photo.
 - Higher text contrast, blue-green gradient boxes with hover shadows, roomier section breaks and scroll effects.
 
 ### Added
 - Status badge (Published, Coming soon, Archived) on each "What I'm building" card.
 
 ### Removed
-- Overview tiles (servers running, live sites) from the top of the dashboard. Infrastructure still shows both counts when VPS data is available.
+- Overview tiles (servers running, live sites) from the top of the dashboard.
+- Infrastructure section and the Hostinger sites list, with their nav links.
 
 ## [1.0.0] - 2026-12-19
 

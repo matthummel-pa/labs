@@ -1,7 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import vps from '../data/vps.json';
-import sites from '../data/sites.json';
 import gh from '../data/github.json';
 import journal from '../data/journal.json';
 import guides from '../data/guides.json';
@@ -11,13 +9,17 @@ import rules from '../data/rules.json';
 import starters from '../data/starters.json';
 import training from '../data/training.json';
 import commentsData from '../data/comments.json';
+import { socials, tools } from '../lib/socials.js';
+import DateTile from '../components/DateTile.astro';
+import Icon from '../components/Icon.astro';
 import pkg from '../../package.json';
 import { readFileSync } from 'node:fs';
 
+const TONES = ['#15803d', '#1650b8', '#6d28d9', '#0e7490', '#a14a06', '#be185d'];
+const DOC_ICONS = ['doc', 'list', 'server', 'history', 'help', 'book', 'book', 'book', 'doc'];
 const nf = new Intl.NumberFormat('en-US');
 
 
-const vmList = Array.isArray(vps.data) ? vps.data : [];
 const LANG = { PHP: '#4f5d95', JavaScript: '#b89b00', HTML: '#e34c26', CSS: '#7c3aed', SCSS: '#be185d', Shell: '#3f7a0b', Astro: '#b45309' };
 const ghRepos = gh.ok ? gh.repos : [];
 const langCounts = Object.entries(ghRepos.reduce((a, r) => (r.language ? { ...a, [r.language]: (a[r.language] || 0) + 1 } : a), {})).sort((a, b) => b[1] - a[1]);
@@ -79,11 +81,42 @@ const skillGroups = Object.entries(skills.reduce((a, s) => ({ ...a, [s.group]: [
 const trainGroups = Object.entries(training.reduce((a, t) => ({ ...a, [t.group]: [...(a[t.group] || []), t] }), {}));
 const fieldLabels = { slug: 'Slug', url: 'Site URL', name: 'Name' };
 const fieldHolders = { slug: 'my-theme', url: 'https://example.com', name: 'My Theme' };
-const siteList = Array.isArray(sites.data) ? sites.data : [];
 const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' });
 ---
 <Base title="Hummel dev hub" heading="Overview">
-  <nav class="chipnav" aria-label="Jump to"><a href="#projects" style="--c:#1d5fd6">Projects</a><a href="#start" style="--c:#4d7c0f">Start</a><a href="#skills" style="--c:#7c3aed">Skills</a><a href="#rules" style="--c:#b45309">Rules</a><a href="#training" style="--c:#0891b2">Training</a><a href="#guides" style="--c:#0891b2">Guides</a><a href="#growth" style="--c:#be185d">Growth</a><a href="#build" style="--c:#b45309">Build</a><a href="#changelog" style="--c:#4d7c0f">Changelog</a><a href="#journal" style="--c:#be185d">Code notes</a><a href="#beyond" style="--c:#7c3aed">Other apps</a><a href="#recent" style="--c:#0f766e">Working on</a><a href="#docs" style="--c:#7c3aed">Docs</a><a href="#infra" style="--c:#4d7c0f">Infrastructure</a><a href="#sites" style="--c:#b45309">Sites</a><a href="#github" style="--c:#0f766e">GitHub</a><a href="#profile" style="--c:#7c3aed">Profile</a></nav>
+  <section id="profile" aria-labelledby="pf-h" style="--c:#1d5fd6">
+    <div class="card prof">
+      <div class="prof-cover" role="img" aria-label="Matt Hummel, WordPress Developer. Code. Ship. Automate."></div>
+      <div class="prof-body">
+        <img class="prof-photo" src="/matt-hummel.jpg" alt="Matt Hummel" width="128" height="128" />
+        <a class="btn prof-cta" href="https://matthummel.com/">matthummel.com</a>
+        <div>
+          <h2 id="pf-h">Matt Hummel</h2>
+          <p class="prof-role">Full-stack and WordPress developer · Gettysburg, PA</p>
+        </div>
+        <p class="prof-bio">Freelance, contract and agency overflow work for small shops, tours, inns, real estate agents and agencies.</p>
+        {gh.ok && gh.profile && (
+          <dl class="prof-stats">
+            <div><dt>Public repos</dt><dd>{nf.format(gh.profile.repos)}</dd></div>
+            <div><dt>Stars</dt><dd>{nf.format(ghStars)}</dd></div>
+            <div><dt>GitHub followers</dt><dd>{nf.format(gh.profile.followers)}</dd></div>
+          </dl>
+        )}
+        <ul class="prof-social" aria-label="Find me elsewhere">
+          {socials.map(([name, href, d, bg, fg]) => (
+            <li><a class="brandline" style={`--b:${bg};--f:${fg}`} href={href} target="_blank" rel="noopener me"><span class="badge brandbg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={d} /></svg></span>{name}<span class="sr-only"> (opens in a new tab)</span></a></li>
+          ))}
+        </ul>
+        <ul class="prof-tools" aria-label="Tools I use">
+          {tools.map(([name, d, bg, fg]) => (
+            <li class="brandline" style={`--b:${bg};--f:${fg}`}><span class="badge brandbg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={d} /></svg></span>{name}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <nav class="chipnav" aria-label="Jump to"><a href="#profile" style="--c:#7c3aed">Profile</a><a href="#projects" style="--c:#1d5fd6">Projects</a><a href="#start" style="--c:#4d7c0f">Start</a><a href="#skills" style="--c:#7c3aed">Skills</a><a href="#rules" style="--c:#b45309">Rules</a><a href="#training" style="--c:#0891b2">Training</a><a href="#guides" style="--c:#0891b2">Guides</a><a href="#growth" style="--c:#be185d">Growth</a><a href="#build" style="--c:#b45309">Build</a><a href="#changelog" style="--c:#4d7c0f">Changelog</a><a href="#journal" style="--c:#be185d">Code notes</a><a href="#beyond" style="--c:#7c3aed">Other apps</a><a href="#recent" style="--c:#0f766e">Working on</a><a href="#docs" style="--c:#7c3aed">Docs</a><a href="#github" style="--c:#0f766e">GitHub</a></nav>
 
   <section id="projects" aria-labelledby="pr-h" style="--c:#1d5fd6">
     <h2 id="pr-h">What I'm building</h2>
@@ -95,11 +128,11 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
           <h3><a href={f.repo ? f.repo.url : 'https://github.com/matthummel-pa/' + f.name}>{f.title}</a></h3>
           <p class="muted">{f.kind}</p>
           <p>{f.repo ? f.repo.description : 'Astro learning lab built with Claude Code. Fork it to build your own.'}</p>
-          <div class="chips">
-            {f.repo && f.repo.language && <span class="chip" style={`border-left:4px solid ${LANG[f.repo.language] || '#5b6b85'}`}>{f.repo.language}</span>}
-            {f.demo && <a class="chip" href={f.demo}>Live demo</a>}
-            <a class="chip" href={f.docs}>Docs</a>
-            <a class="chip" href={f.repo ? f.repo.url : 'https://github.com/matthummel-pa/' + f.name}>Source</a>
+          {f.repo && f.repo.language && <p class="lang"><i style={`background:${LANG[f.repo.language] || '#5b6b85'}`} aria-hidden="true"></i>{f.repo.language}</p>}
+          <div class="actions">
+            {f.demo && <a class="act main" href={f.demo}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></svg>Live demo<span class="sr-only"> for {f.title}</span></a>}
+            <a class="act" href={f.docs}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>Docs<span class="sr-only"> for {f.title}</span></a>
+            <a class="act" href={f.repo ? f.repo.url : 'https://github.com/matthummel-pa/' + f.name}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Source<span class="sr-only"> for {f.title}</span></a>
           </div>
         </article>
       ))}
@@ -113,7 +146,8 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
           <span class={`pill ${STATUS[b.status][1]}`}>{STATUS[b.status][0]}</span>
           <h3><a href={b.url}>{b.title}</a></h3>
           <p>{b.repo && b.repo.description ? b.repo.description : b.text}</p>
-          <div class="chips">{b.stack.map((s) => <span class="chip">{s}</span>)}<a class="chip" href={b.url}>Source</a></div>
+          <div class="chips">{b.stack.map((s) => <span class="chip">{s}</span>)}</div>
+          <div class="actions"><a class="act" href={b.url}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Source<span class="sr-only"> for {b.title}</span></a></div>
         </article>
       ))}
     </div>
@@ -122,9 +156,9 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
   <section id="recent" aria-labelledby="rc-h" style="--c:#0f766e">
     <h2 id="rc-h">Working on now</h2>
     <div class="card">
-      <div class="scroll"><table>
-        <thead><tr><th>Repository</th><th>Language</th><th class="num">Last push</th></tr></thead>
-        <tbody>{recent.map((r) => <tr><td><a href={r.url}>{r.name}</a><div class="muted">{r.description}</div></td><td>{r.language}</td><td class="num">{new Date(r.updated).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</td></tr>)}</tbody>
+      <div class="scroll"><table class="data">
+        <thead><tr><th scope="col"><Icon name="repo" />Repository</th><th scope="col"><Icon name="code" />Language</th><th scope="col" class="mid"><Icon name="calendar" />Last push</th></tr></thead>
+        <tbody>{recent.map((r) => <tr><td><a class="rname" href={r.url}>{r.name}</a><div class="muted">{r.description}</div></td><td>{r.language && <span class="lang"><i style={`background:${LANG[r.language] || '#5b6b85'}`} aria-hidden="true"></i>{r.language}</span>}</td><td class="mid"><DateTile date={r.updated} /></td></tr>)}</tbody>
       </table></div>
     </div>
   </section>
@@ -132,7 +166,13 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
   <section id="docs" aria-labelledby="dc-h" style="--c:#7c3aed">
     <h2 id="dc-h">Documentation</h2>
     <div class="grid">
-      {docs.map(([t, href, d]) => <a class="card site" href={href}><div class="label">Docs</div><div class="stat" style="font-size:16px">{t}</div><p class="muted">{d}</p></a>)}
+      {docs.map(([t, href, d], i) => (
+        <a class="card tile-link" href={href} style={`--t:${TONES[i % TONES.length]}`}>
+          <span class="tbadge"><Icon name={DOC_ICONS[i] || 'doc'} /></span>
+          <h3>{t}</h3><p class="muted">{d}</p>
+          <span class="more" aria-hidden="true">Read<Icon name="arrow" /></span>
+        </a>
+      ))}
     </div>
   </section>
 
@@ -140,7 +180,13 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
     <h2 id="gd-h">Guides: how it's built</h2>
     {guideList.length ? (
       <div class="grid">
-        {guideList.map((g) => <a class="card site" href={`/docs/${g.slug}/`}><div class="label">Guide</div><div class="stat" style="font-size:16px">{g.title}</div><p class="muted">Updated {new Date(g.modified).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</p></a>)}
+        {guideList.map((g, i) => (
+          <a class="card tile-link" href={`/docs/${g.slug}/`} style={`--t:${TONES[(i + 3) % TONES.length]}`}>
+            <span class="trow"><span class="tbadge"><Icon name="book" /></span><DateTile date={g.modified} /></span>
+            <h3>{g.title}</h3><p class="muted">Guide, last updated on the date shown</p>
+            <span class="more" aria-hidden="true">Open guide<Icon name="arrow" /></span>
+          </a>
+        ))}
       </div>
     ) : (
       <div class="card"><span class="chip warn">No guides yet</span><p class="muted">Guides appear on the next build.</p></div>
@@ -151,27 +197,27 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
     <h2 id="gr-h">Growth and connections</h2>
     <p class="muted">Who is following, what I posted, and who is talking back. Public numbers, refreshed on every build.</p>
     <div class="tiles">
-      <div class="tile"><span class="k">Bluesky followers</span><span class="stat">{bsky ? nf.format(bsky.followers) : '—'}</span><span class="muted">{bsky ? nf.format(bsky.posts) + ' posts' : ''}</span></div>
-      <div class="tile"><span class="k">GitHub followers</span><span class="stat">{gh.ok && gh.profile ? nf.format(gh.profile.followers) : '—'}</span><span class="muted">{gh.ok ? nf.format(ghStars) + ' stars earned' : ''}</span></div>
-      <div class="tile"><span class="k">dev.to articles</span><span class="stat">{devArticles.length || '—'}</span><span class="muted">{devArticles.length ? nf.format(devArticles.reduce((n, a) => n + a.reactions, 0)) + ' reactions' : ''}</span></div>
-      <div class="tile"><span class="k">Recent comments</span><span class="stat">{recentComments.length || '—'}</span><span class="muted">On matthummel.com</span></div>
+      <div class="tile stat-tile" style="--t:#0b63c5"><span class="tbadge"><Icon name="comment" /></span><span class="k">Bluesky followers</span><span class="stat">{bsky ? nf.format(bsky.followers) : '—'}</span><span class="muted">{bsky ? nf.format(bsky.posts) + ' posts' : ''}</span></div>
+      <div class="tile stat-tile" style="--t:#181717"><span class="tbadge"><Icon name="repo" /></span><span class="k">GitHub followers</span><span class="stat">{gh.ok && gh.profile ? nf.format(gh.profile.followers) : '—'}</span><span class="muted">{gh.ok ? nf.format(ghStars) + ' stars earned' : ''}</span></div>
+      <div class="tile stat-tile" style="--t:#6d28d9"><span class="tbadge"><Icon name="doc" /></span><span class="k">dev.to articles</span><span class="stat">{devArticles.length || '—'}</span><span class="muted">{devArticles.length ? nf.format(devArticles.reduce((n, a) => n + a.reactions, 0)) + ' reactions' : ''}</span></div>
+      <div class="tile stat-tile" style="--t:#15803d"><span class="tbadge"><Icon name="comment" /></span><span class="k">Recent comments</span><span class="stat">{recentComments.length || '—'}</span><span class="muted">On matthummel.com</span></div>
     </div>
     <div class="grid">
-      <div class="card"><h3>Bluesky: recent posts</h3>
+      <div class="card panel" style="--t:#0b63c5"><h3><Icon name="comment" />Bluesky: recent posts</h3>
         {bskyPosts.length ? <ul class="feed">{bskyPosts.map((p) => (
-          <li><span class="when">{dshort(p.date)}</span><div><a href={p.url}>{p.text}</a><div class="chips" style="margin-top:6px"><span class="chip">♥ {p.likes}</span><span class="chip">↻ {p.reposts}</span><span class="chip">💬 {p.replies}</span></div></div></li>
+          <li><DateTile date={p.date} /><div><a href={p.url}>{p.text}</a><div class="counts"><span class="count"><Icon name="heart" />{p.likes}<span class="sr-only"> likes</span></span><span class="count"><Icon name="repost" />{p.reposts}<span class="sr-only"> reposts</span></span><span class="count"><Icon name="comment" />{p.replies}<span class="sr-only"> replies</span></span></div></div></li>
         ))}</ul> : <p class="muted">Posts appear on the next build.</p>}
-        {bsky && <p><a href={bsky.url}>Open Bluesky</a></p>}
+        {bsky && <p><a class="button" href={bsky.url}>Open Bluesky<Icon name="arrow" /></a></p>}
       </div>
-      <div class="card"><h3>dev.to: articles</h3>
+      <div class="card panel" style="--t:#6d28d9"><h3><Icon name="doc" />dev.to: articles</h3>
         {devArticles.length ? <ul class="feed">{devArticles.map((a) => (
-          <li><span class="when">{dshort(a.date)}</span><div><a href={a.url}>{a.title}</a><div class="chips" style="margin-top:6px"><span class="chip">♥ {a.reactions}</span><span class="chip">💬 {a.comments}</span></div></div></li>
+          <li><DateTile date={a.date} /><div><a href={a.url}>{a.title}</a><div class="counts"><span class="count"><Icon name="heart" />{a.reactions}<span class="sr-only"> reactions</span></span><span class="count"><Icon name="comment" />{a.comments}<span class="sr-only"> comments</span></span></div></div></li>
         ))}</ul> : <p class="muted">Articles appear on the next build.</p>}
       </div>
     </div>
-    <div class="card"><h3>Recent comments on matthummel.com</h3>
+    <div class="card panel" style="--t:#15803d"><h3><Icon name="comment" />Recent comments on matthummel.com</h3>
       {recentComments.length ? <ul class="feed">{recentComments.map((c) => (
-        <li><span class="when">{dshort(c.date)}</span><div><a href={c.url}>{c.author}</a><div class="muted">{c.text.length > 160 ? c.text.slice(0, 157) + '…' : c.text}</div></div></li>
+        <li><DateTile date={c.date} /><div><a href={c.url}>{c.author}</a><div class="muted">{c.text.length > 160 ? c.text.slice(0, 157) + '…' : c.text}</div></div></li>
       ))}</ul> : <p class="muted">Comments appear on the next build.</p>}
     </div>
   </section>
@@ -179,14 +225,14 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
   <section id="build" aria-labelledby="bd-h" style="--c:#b45309">
     <h2 id="bd-h">Build info</h2>
     <div class="tiles">
-      <div class="tile"><span class="k">Version</span><span class="stat">v{pkg.version}</span><span class="muted">See changelog below</span></div>
-      <div class="tile"><span class="k">Built</span><span class="stat" style="font-size:16px">{builtAt}</span><span class="muted">ET</span></div>
-      <div class="tile"><span class="k">Commit</span><span class="stat" style="font-size:18px">{sha || 'local'}</span><span class="muted">From git, on every push</span></div>
+      <div class="tile stat-tile" style="--t:#15803d"><span class="tbadge"><Icon name="tag" /></span><span class="k">Version</span><span class="stat">v{pkg.version}</span><span class="muted">See changelog below</span></div>
+      <div class="tile stat-tile" style="--t:#1650b8"><span class="tbadge"><Icon name="clock" /></span><span class="k">Built</span><span class="stat" style="font-size:16px">{builtAt}</span><span class="muted">ET</span></div>
+      <div class="tile stat-tile" style="--t:#6d28d9"><span class="tbadge"><Icon name="branch" /></span><span class="k">Commit</span><span class="stat" style="font-size:18px">{sha || 'local'}</span><span class="muted">From git, on every push</span></div>
     </div>
     <div class="grid">
-      <div class="card"><h3>How it builds</h3><p class="muted">Push to <code>main</code> on GitHub. The site builds from git: data is fetched at build time, Astro writes static files, and the host serves them.</p>
+      <div class="card panel" style="--t:#0e7490"><h3><Icon name="server" />How it builds</h3><p class="muted">Push to <code>main</code> on GitHub. The site builds from git: data is fetched at build time, Astro writes static files, and the host serves them.</p>
         <div class="chips"><a class="chip" href="https://github.com/matthummel-pa/labs/actions">Build runs</a><a class="chip" href="https://github.com/matthummel-pa/labs/commits/main">Commits</a><a class="chip" href="https://github.com/matthummel-pa/labs/blob/main/docs/DEPLOYMENT.md">Deployment guide</a></div></div>
-      <div class="card"><h3>Netlify app</h3>{netlifyUrl ? <p class="muted">The live app builds on Netlify from the same repo.</p> : <p class="muted">Netlify is being connected. The link appears here once the app is ready.</p>}
+      <div class="card panel" style="--t:#0f6b62"><h3><Icon name="cloud" />Netlify app</h3>{netlifyUrl ? <p class="muted">The live app builds on Netlify from the same repo.</p> : <p class="muted">Netlify is being connected. The link appears here once the app is ready.</p>}
         <div class="chips">{netlifyUrl ? <a class="chip" href={netlifyUrl}>Open the Netlify app</a> : <span class="chip warn">Not connected yet</span>}<a class="chip" href="https://github.com/matthummel-pa/labs/blob/main/netlify.toml">netlify.toml</a></div></div>
     </div>
   </section>
@@ -195,18 +241,18 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
     <h2 id="cl-h">Changelog</h2>
     <div class="grid">
       {releases.map((r) => (
-        <article class="card"><div class="repo"><h3>v{r.version}</h3><p class="muted">{r.date}</p></div>
-          <ul class="notes">{r.notes.map((n) => <li>{n}</li>)}</ul></article>
+        <article class="card panel" style="--t:#166534"><h3><Icon name="tag" />v{r.version}</h3>
+          <div class="release">{r.date && <DateTile date={`${r.date}T12:00:00-05:00`} />}<ul class="notes">{r.notes.map((n) => <li>{n}</li>)}</ul></div></article>
       ))}
     </div>
-    <p class="muted"><a href="https://github.com/matthummel-pa/labs/blob/main/CHANGELOG.md">Full changelog on GitHub</a></p>
+    <p><a class="button" href="https://github.com/matthummel-pa/labs/blob/main/CHANGELOG.md">Full changelog on GitHub<Icon name="arrow" /></a></p>
   </section>
 
   <section id="journal" aria-labelledby="jn-h" style="--c:#be185d">
     <h2 id="jn-h">Code notes from matthummel.com</h2>
     {posts.length ? (
-      <div class="card"><ul class="feed">{posts.map((p) => (
-        <li><span class="when">{new Date(p.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
+      <div class="card panel" style="--t:#be185d"><h3><Icon name="doc" />Latest posts</h3><ul class="feed">{posts.map((p) => (
+        <li><DateTile date={p.date} />
           <div><a href={p.url}>{p.title}</a>{p.category && <span class="chip" style="margin-left:8px">{p.category}</span>}<div class="muted">{p.excerpt.length > 150 ? p.excerpt.slice(0, 147) + '…' : p.excerpt}</div></div></li>
       ))}</ul></div>
     ) : (
@@ -220,8 +266,8 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
     <p class="muted">Fill in the blanks, copy, paste into a terminal.</p>
     <div class="grid">
       {starters.map((s) => (
-        <article class="card starter" data-template={s.template}>
-          <h3>{s.label}</h3><p class="muted">{s.description}</p>
+        <article class="card starter tint" style="--t:#166534" data-template={s.template}>
+          <span class="tbadge"><Icon name="terminal" /></span><h3>{s.label}</h3><p class="muted">{s.description}</p>
           <div class="fields">{s.needs.split(',').map((k) => <label>{fieldLabels[k]}<input type="text" data-key={k} placeholder={fieldHolders[k]} /></label>)}</div>
           <div class="cmd" aria-live="polite"></div>
           <button type="button" class="btn copy">Copy command</button>
@@ -236,7 +282,7 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
     {skillGroups.map(([group, items]) => (
       <div class="group"><h3 class="grouph">{group}</h3>
         <div class="grid">{items.map((s) => (
-          <article class="card repo"><h3>{s.name}</h3><p class="muted">{s.description}</p>{s.prompt && <div class="cmd">{s.prompt.startsWith('/') ? s.prompt.trim() : `cd ~/code; claude "${s.prompt.trim()}"`}</div>}</article>
+          <article class="card repo tint" style="--t:#6d28d9"><span class="tbadge"><Icon name="terminal" /></span><h3>{s.name}</h3><p class="muted">{s.description}</p>{s.prompt && <div class="cmd">{s.prompt.startsWith('/') ? s.prompt.trim() : `cd ~/code; claude "${s.prompt.trim()}"`}</div>}</article>
         ))}</div></div>
     ))}
   </section>
@@ -244,49 +290,22 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
   <section id="rules" aria-labelledby="ru-h" style="--c:#b45309">
     <h2 id="ru-h">Rules</h2>
     <p class="muted">The playbook rules. Core loads every session; the rest load when Claude touches a matching file.</p>
-    <div class="card"><div class="scroll"><table>
-      <thead><tr><th>Rule</th><th>Loads when</th><th>What it covers</th></tr></thead>
-      <tbody>{rules.map((r) => <tr><td><a href={r.url}>{r.rule}</a><div class="muted mono">{r.file}</div></td><td>{r.loads_when}</td><td><ul class="notes">{r.summary.split(/;\s*/).map((p) => <li>{p}</li>)}</ul></td></tr>)}</tbody>
+    <div class="card"><div class="scroll"><table class="data">
+      <thead><tr><th scope="col"><Icon name="book" />Rule</th><th scope="col"><Icon name="clock" />Loads when</th><th scope="col"><Icon name="list" />What it covers</th></tr></thead>
+      <tbody>{rules.map((r) => <tr><td><a class="rname" href={r.url}>{r.rule}</a><div class="muted mono">{r.file}</div></td><td>{r.loads_when}</td><td><ul class="notes">{r.summary.split(/;\s*/).map((p) => <li>{p}</li>)}</ul></td></tr>)}</tbody>
     </table></div></div>
   </section>
 
   <section id="training" aria-labelledby="tr-h" style="--c:#0891b2">
     <h2 id="tr-h">Training</h2>
     <p class="muted">Courses, certification prep, accessibility reading and reference material I use.</p>
-    {trainGroups.map(([group, items]) => (
+    {trainGroups.map(([group, items], i) => (
       <div class="group"><h3 class="grouph">{group}</h3>
-        <div class="tgrid">{items.map((t) => <a class="tlink" href={t.url}><span class="tname">{t.name}</span><span class="muted">{t.host}</span></a>)}</div></div>
+        <div class="tgrid">{items.map((t) => <a class="tlink" href={t.url} style={`--t:${TONES[i % TONES.length]}`}><span class="tbadge"><Icon name="school" /></span><span class="ttext"><span class="tname">{t.name}</span><span class="muted">{t.host}</span></span><Icon name="arrow" /></a>)}</div></div>
     ))}
   </section>
 
-  <section id="infra" aria-labelledby="infra-h" style="--c:#4d7c0f">
-    <h2 id="infra-h">Infrastructure</h2>
-    {vmList.length ? (
-      <div class="tiles">
-        <div class="tile"><span class="k">VPS running</span><span class="stat">{vmList[0].running} <span class="label">of {vmList[0].total}</span></span></div>
-        <div class="tile"><span class="k">Sites on Hostinger</span><span class="stat">{siteList.length}</span></div>
-      </div>
-    ) : (
-      <div class="card"><span class="chip warn">No data yet</span><p class="muted">Server counts appear once the Hostinger token is added to this build.</p></div>
-    )}
-  </section>
 
-  <section id="sites" aria-labelledby="sites-h" style="--c:#b45309">
-    <h2 id="sites-h">What I'm building</h2>
-    {siteList.length ? (
-      <div class="grid">
-        {siteList.map((s) => (
-          <a class="card site" href={`https://${s.domain}`}>
-            <div class="label">Live site</div>
-            <div class="stat">{s.domain}</div>
-            <span class={`chip ${s.active ? 'ok' : 'warn'}`}>{s.active ? 'active' : 'paused'}</span>
-          </a>
-        ))}
-      </div>
-    ) : (
-      <div class="card"><span class="chip warn">No data yet</span><p class="muted">Sites appear once the Hostinger token is added to this build.</p></div>
-    )}
-  </section>
 
   <section id="github" aria-labelledby="gh-h" style="--c:#0f766e">
     <h2 id="gh-h">GitHub</h2>
@@ -296,23 +315,24 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
           <div class="me-row"><img src={gh.profile.avatar} alt="" width="72" height="72" style="border-radius:50%;border:1px solid var(--line)" /><div><h3 style="font-size:18px">{gh.profile.name}</h3><p class="muted">@{gh.profile.login}</p></div></div>
           <p>{gh.profile.bio}</p>
           <p class="muted">{gh.profile.location} · {nf.format(gh.profile.followers)} followers · {nf.format(gh.profile.following)} following</p>
-          <p><a href={gh.profile.url}>Open on GitHub</a></p>
+          <p><a class="button" href={gh.profile.url}>Open on GitHub<Icon name="arrow" /></a></p>
         </div>
         <div style="display:grid;gap:14px">
           <div class="tiles">
-            <div class="tile"><span class="k">Repositories</span><span class="stat">{nf.format(gh.profile.repos)}</span></div>
-            <div class="tile"><span class="k">Stars earned</span><span class="stat">{nf.format(ghStars)}</span></div>
-            <div class="tile"><span class="k">Followers</span><span class="stat">{nf.format(gh.profile.followers)}</span></div>
+            <div class="tile stat-tile" style="--t:#181717"><span class="tbadge"><Icon name="repo" /></span><span class="k">Repositories</span><span class="stat">{nf.format(gh.profile.repos)}</span></div>
+            <div class="tile stat-tile" style="--t:#a14a06"><span class="tbadge"><Icon name="star" /></span><span class="k">Stars earned</span><span class="stat">{nf.format(ghStars)}</span></div>
+            <div class="tile stat-tile" style="--t:#1650b8"><span class="tbadge"><Icon name="comment" /></span><span class="k">Followers</span><span class="stat">{nf.format(gh.profile.followers)}</span></div>
           </div>
-          <div class="card"><h3>Languages</h3>
+          <div class="card panel pad" style="--t:#0f6b62"><h3><Icon name="code" />Languages</h3>
             <div class="langbar">{langCounts.map(([l, n]) => <span style={`width:${(n / langTotal) * 100}%;background:${LANG[l] || '#5b6b85'}`} title={`${l}: ${n}`}></span>)}</div>
             <div class="chips">{langCounts.map(([l, n]) => <span class="chip" style={`border-left:4px solid ${LANG[l] || '#5b6b85'}`}>{l} · {n}</span>)}</div>
           </div>
         </div>
       </div>
       <div class="grid">
-        {ghRepos.slice(0, 12).map((r) => (
-          <article class="card repo">
+        {ghRepos.slice(0, 12).map((r, i) => (
+          <article class="card repo tint" style={`--t:${TONES[i % TONES.length]}`}>
+            <span class="trow"><span class="tbadge"><Icon name="repo" /></span><DateTile date={r.updated} /></span>
             <h3><a href={r.url}>{r.name}</a></h3>
             <p class="muted">{r.description || 'No description.'}</p>
             <div class="chips">{r.language && <span class="chip" style={`border-left:4px solid ${LANG[r.language] || '#5b6b85'}`}>{r.language}</span>}{r.topics.slice(0, 4).map((t) => <span class="chip">{t}</span>)}{r.stars > 0 && <span class="chip">★ {r.stars}</span>}</div>
@@ -322,16 +342,6 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
     ) : (
       <div class="card"><span class="chip warn">No data yet</span><p class="muted">GitHub repos appear on the next build.</p></div>
     )}
-  </section>
-
-  <section id="profile" aria-labelledby="pf-h" style="--c:#7c3aed">
-    <h2 id="pf-h">Profile</h2>
-    <div class="card">
-      <div class="me-row"><span class="avatar lg" aria-hidden="true">MH</span><div><h3>Matt Hummel</h3><p class="muted">Full-stack and WordPress developer · Gettysburg, PA</p></div></div>
-      <p>Freelance, contract and agency overflow work for small shops, tours, inns, real estate agents and agencies.</p>
-      <div class="stack"><span class="chip">Sage</span><span class="chip">Blade</span><span class="chip">Tailwind CSS</span><span class="chip">Vite</span><span class="chip">PHP</span><span class="chip">GitHub Actions</span></div>
-      <p><a href="https://matthummel.com/">matthummel.com</a></p>
-    </div>
   </section>
 
   <footer>Data fetched at build time. Built with Astro.</footer>
