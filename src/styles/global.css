@@ -182,7 +182,7 @@ th { background: #e9eef7; }
 .body > #profile { padding: 0 0 24px; animation: none; }
 .body > #profile::before { display: none; }
 .card.prof, .card.prof:hover, .card.prof:focus-within { padding: 0; gap: 0; overflow: hidden; transform: none; }
-.prof-cover { aspect-ratio: 3 / 1; background: #0a1a33 url('/cover.webp') center / cover; }
+.prof-cover { aspect-ratio: 3 / 1; background: #f4f7fb url('/cover.webp') center / cover; border-bottom: 1px solid var(--line); }
 .prof-body { display: grid; gap: 12px; padding: 64px 24px 22px; position: relative; }
 .prof-photo { position: absolute; top: -64px; left: 24px; width: 128px; height: 128px; border-radius: 50%; object-fit: cover; border: 5px solid #fff; box-shadow: 0 8px 22px rgba(10, 18, 34, .3); }
 .prof-cta { position: absolute; top: 16px; right: 24px; display: inline-flex; align-items: center; text-decoration: none; }

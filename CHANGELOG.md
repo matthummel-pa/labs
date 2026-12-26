@@ -4,6 +4,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com). Versions follow [
 
 ## [Unreleased]
 
+### Changed
+- Light profile cover image, drawn by `scripts/build-cover.py`.
+
 ## [1.1.0] - 2026-12-26
 
 ### Added
