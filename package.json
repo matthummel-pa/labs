@@ -1,6 +1,6 @@
 {
   "name": "hummel-dev-hub",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Astro learning lab and public dev hub for matthummel.com: Hostinger sites plus GA4 traffic. Fork it to build your own.",
   "type": "module",
   "private": true,

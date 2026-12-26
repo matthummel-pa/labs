@@ -4,6 +4,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com). Versions follow [
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-26
+
+### Added
+- Four free tools, each live: Bot-Reality Auditor, Contrast and Readability Checker, Blade to Block Playground and Customer Friction Receipt.
+- Preview pages for four paid products, marked Coming soon.
+
 ### Changed
 - A Menu button opens and closes navigation: a collapsible sidebar on desktop and a drawer on mobile.
 - Better phone layout, and README and docs updated to match the current page and Netlify hosting.

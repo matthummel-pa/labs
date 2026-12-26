@@ -38,6 +38,22 @@ const FEATURED = [
 const STATUS = { published: ['Published', 'pill-published'], soon: ['Coming soon', 'pill-soon'], archived: ['Archived', 'pill-archived'] };
 const byName = Object.fromEntries(ghRepos.map((r) => [r.name, r]));
 const featured = FEATURED.map((f) => ({ ...f, repo: byName[f.name] })).filter((f) => f.repo || f.name === 'labs');
+const TOOLS = [
+  { title: 'Bot-Reality Auditor', stack: ['robots.txt', 'llms.txt'], text: 'Free check of what AI crawlers really get from your site.', url: 'https://bot-drift-auditor.netlify.app/' },
+  { title: 'Contrast and Readability Checker', stack: ['WCAG 2.2'], text: 'Check color contrast, hard-to-read copy and weak link labels. Text stays in your browser.', url: 'https://readability-contrast-sim.netlify.app/' },
+  { title: 'Blade to Block Playground', stack: ['Sage 11', 'Gutenberg', 'Tailwind CSS'], text: 'Common page sections as Blade, core block markup and Tailwind HTML.', url: 'https://blade-block-playground.netlify.app/' },
+  { title: 'Customer Friction Receipt', stack: ['Audit', 'Print view'], text: 'Ten plain questions, then a ranked list of fixes for your website.', url: 'https://friction-receipt-audit.netlify.app/' },
+];
+const PRODUCTS = [
+  { title: 'Anti-Slop Skill Pack', stack: ['AI coding', 'Writing rules'], text: 'Editorial and code rules for your AI coding assistant.', url: 'https://anti-slop-skill-pack.netlify.app/' },
+  { title: 'Retainer Client Vault', stack: ['Self-hosted', 'Supabase'], text: 'A client portal for monthly retainers.', url: 'https://retainer-client-vault.netlify.app/' },
+  { title: 'Handover and Care-Plan Kit', stack: ['WordPress', 'PHP'], text: 'A handover and maintenance plugin your client can read in WP Admin.', url: 'https://handover-care-kit.netlify.app/' },
+  { title: 'Proof-of-Work n8n Suite', stack: ['n8n'], text: 'Three workflows that draft updates after the work is done.', url: 'https://proof-of-work-n8n-suite.netlify.app/' },
+];
+const launches = [
+  { id: 'tools', heading: 'Free tools', note: 'Live now.', status: 'published', link: 'Open tool', items: TOOLS },
+  { id: 'products', heading: 'Paid products', note: 'In the works. Not on sale yet.', status: 'soon', link: 'Preview', items: PRODUCTS },
+];
 const BEYOND = [
   { name: 'labs', status: 'published', title: 'Hummel dev hub', stack: ['Astro', 'GitHub Actions', 'Netlify'], text: 'This site: an Astro dashboard built from git, with data fetched at build time.', url: 'https://github.com/matthummel-pa/labs' },
   { name: 'keepary', status: 'published', title: 'Keepary', stack: ['React', 'Supabase', 'Netlify'], text: 'A full-stack experiment built end to end with Claude: React front end, Supabase for data and auth.', url: 'https://github.com/matthummel-pa/keepary' },
@@ -116,10 +132,27 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
     </div>
   </section>
 
-  <nav class="chipnav" aria-label="Jump to"><a href="#profile" style="--c:#7c3aed">Profile</a><a href="#projects" style="--c:#1d5fd6">Projects</a><a href="#start" style="--c:#4d7c0f">Start</a><a href="#skills" style="--c:#7c3aed">Skills</a><a href="#rules" style="--c:#b45309">Rules</a><a href="#training" style="--c:#0891b2">Training</a><a href="#guides" style="--c:#0891b2">Guides</a><a href="#growth" style="--c:#be185d">Growth</a><a href="#build" style="--c:#b45309">Build</a><a href="#changelog" style="--c:#4d7c0f">Changelog</a><a href="#journal" style="--c:#be185d">Code notes</a><a href="#beyond" style="--c:#7c3aed">Other apps</a><a href="#recent" style="--c:#0f766e">Working on</a><a href="#docs" style="--c:#7c3aed">Docs</a><a href="#github" style="--c:#0f766e">GitHub</a></nav>
+  <nav class="chipnav" aria-label="Jump to"><a href="#profile" style="--c:#7c3aed">Profile</a><a href="#projects" style="--c:#1d5fd6">Projects</a><a href="#tools" style="--c:#15803d">Free tools</a><a href="#start" style="--c:#4d7c0f">Start</a><a href="#skills" style="--c:#7c3aed">Skills</a><a href="#rules" style="--c:#b45309">Rules</a><a href="#training" style="--c:#0891b2">Training</a><a href="#guides" style="--c:#0891b2">Guides</a><a href="#growth" style="--c:#be185d">Growth</a><a href="#build" style="--c:#b45309">Build</a><a href="#changelog" style="--c:#4d7c0f">Changelog</a><a href="#journal" style="--c:#be185d">Code notes</a><a href="#beyond" style="--c:#7c3aed">Other apps</a><a href="#recent" style="--c:#0f766e">Working on</a><a href="#docs" style="--c:#7c3aed">Docs</a><a href="#github" style="--c:#0f766e">GitHub</a></nav>
 
   <section id="projects" aria-labelledby="pr-h" style="--c:#1d5fd6">
     <h2 id="pr-h">What I'm building</h2>
+    {launches.map((g) => (
+      <Fragment>
+        <h3 id={g.id} class="grouph">{g.heading}</h3>
+        <p class="muted">{g.note}</p>
+        <div class="grid">
+          {g.items.map((t) => (
+            <article class="card repo">
+              <span class={`pill ${STATUS[g.status][1]}`}>{STATUS[g.status][0]}</span>
+              <h3><a href={t.url}>{t.title}</a></h3>
+              <p>{t.text}</p>
+              <div class="chips">{t.stack.map((c) => <span class="chip">{c}</span>)}</div>
+              <div class="actions"><a class="act main" href={t.url}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></svg>{g.link}<span class="sr-only">: {t.title}</span></a></div>
+            </article>
+          ))}
+        </div>
+      </Fragment>
+    ))}
     <h3 class="grouph">WordPress themes and plugins</h3>
     <div class="grid">
       {featured.map((f) => (

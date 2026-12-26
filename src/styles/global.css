@@ -370,7 +370,7 @@ html.js .menu-btn:active { transform: none; }
   .app { grid-template-columns: minmax(0, 1fr); }
   html.js .side { inset: 0 0 0 auto; box-shadow: -18px 0 40px rgba(10, 18, 34, .3); }
   html.js .side .menu-close { align-self: flex-start; }
-  .topbar .titles { display: none; }
+  .topbar .titles { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; border: 0; }
   .topbar .brand { margin-right: auto; }
   .topbar .brand > span:last-child { display: block; }
   /* Without JavaScript the menu stays on the page, above the content. */

@@ -22,3 +22,7 @@ Tokens and components live in `src/styles/global.css`: a light theme with a gree
 
 ## Accessibility
 Skip link, a single `h1`, labelled sections, visible focus and reduced-motion support. Target: WCAG 2.2 AA.
+
+## Free tools and paid products
+
+Two card groups at the top of Projects. Edit the `TOOLS` and `PRODUCTS` lists in `src/pages/index.astro`.
