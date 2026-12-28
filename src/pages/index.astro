@@ -311,11 +311,11 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
 
   <section id="skills" aria-labelledby="sk-h" style="--c:#7c3aed">
     <h2 id="sk-h">Skills and commands</h2>
-    <p class="muted">The Claude skills and the /pb commands from the AI dev standards playbook that run my work.</p>
+    <p class="muted">The Claude skills and /pb commands that run my work. The first group is public and free to copy from <a href="https://github.com/matthummel-pa/skills">matthummel-pa/skills</a>; the rest come from my playbook and Claude app.</p>
     {skillGroups.map(([group, items]) => (
       <div class="group"><h3 class="grouph">{group}</h3>
         <div class="grid">{items.map((s) => (
-          <article class="card repo tint" style="--t:#6d28d9"><span class="tbadge"><Icon name="terminal" /></span><h3>{s.name}</h3><p class="muted">{s.description}</p>{s.prompt && <div class="cmd">{s.prompt.startsWith('/') ? s.prompt.trim() : `cd ~/code; claude "${s.prompt.trim()}"`}</div>}</article>
+          <article class="card repo tint" style="--t:#6d28d9"><span class="tbadge"><Icon name="terminal" /></span><h3>{s.url ? <a href={s.url}>{s.name}</a> : s.name}</h3><p class="muted">{s.description}</p>{s.prompt && <div class="cmd">{s.prompt.startsWith('/') ? s.prompt.trim() : `cd ~/code; claude "${s.prompt.trim()}"`}</div>}</article>
         ))}</div></div>
     ))}
   </section>

@@ -1,23 +1,46 @@
 [
  {
+  "name": "seo-improvement",
+  "group": "Start here: public skills",
+  "description": "Audit and improve a WordPress site's SEO from the repo, WordPress config, rendered pages and Search Console exports.",
+  "prompt": "Use the seo-improvement skill on this site",
+  "url": "https://github.com/matthummel-pa/skills/blob/main/skills/seo-improvement/SKILL.md"
+ },
+ {
+  "name": "doc-references",
+  "group": "Start here: public skills",
+  "description": "Official docs for the whole stack, checked before writing code against an API.",
+  "prompt": "Use the doc-references skill and check the docs for ",
+  "url": "https://github.com/matthummel-pa/skills/blob/main/skills/doc-references/SKILL.md"
+ },
+ {
+  "name": "token-discipline",
+  "description": "Spend fewer credits per coding session.",
+  "prompt": "Use the token-discipline skill to ",
+  "group": "Start here: public skills",
+  "url": "https://github.com/matthummel-pa/skills/blob/main/skills/token-discipline/SKILL.md"
+ },
+ {
+  "name": "wp-code-review",
+  "group": "Start here: public skills",
+  "description": "Reviews a branch, diff or PR against the WordPress Developer Handbook, with CodeRabbit as second reviewer.",
+  "url": "https://github.com/matthummel-pa/skills/blob/main/skills/wp-code-review/SKILL.md"
+ },
+ {
+  "name": "wp-content-writing-rules",
+  "group": "Start here: public skills",
+  "description": "Voice, grade 6-8 readability, keyword research, structure and SEO rules for any post or page.",
+  "url": "https://github.com/matthummel-pa/skills/blob/main/skills/wp-content-writing-rules/SKILL.md"
+ },
+ {
   "name": "wp-dev-partner",
   "group": "Your skills (Claude app)",
   "description": "Peer senior developer for WordPress/Sage repos: plans, builds, reviews, never pushes to main."
  },
  {
-  "name": "wp-code-review",
-  "group": "Your skills (Claude app)",
-  "description": "Reviews a branch, diff or PR against the WordPress Developer Handbook, with CodeRabbit as second reviewer."
- },
- {
   "name": "wp-content-publish",
   "group": "Your skills (Claude app)",
   "description": "Research, brief, draft and publish a post, page or product copy."
- },
- {
-  "name": "wp-content-writing-rules",
-  "group": "Your skills (Claude app)",
-  "description": "Voice, grade 6-8 readability, keyword research, structure and SEO rules for any post or page."
  },
  {
   "name": "blog-content",
@@ -42,12 +65,6 @@
   "prompt": "Use the sage-architecture skill to "
  },
  {
-  "name": "doc-references",
-  "group": "Playbook skills (Claude Code)",
-  "description": "Official docs for the whole stack, checked before writing code against an API.",
-  "prompt": "Use the doc-references skill and check the docs for "
- },
- {
   "name": "content-writer",
   "group": "Playbook skills (Claude Code)",
   "description": "Visitor-facing copy, posts and emails, with Editor's Notes when editing someone else's text.",
@@ -70,12 +87,6 @@
   "group": "Playbook skills (Claude Code)",
   "description": "Blog post drafted for Google AI Overviews and LLM search (BLUF, E-E-A-T, FAQ, Article JSON-LD).",
   "prompt": "Use the geo-blog-post skill to draft a post about "
- },
- {
-  "name": "seo-improvement",
-  "group": "Playbook skills (Claude Code)",
-  "description": "Audit and improve a WordPress site's SEO from the repo, WordPress config, rendered pages and Search Console exports.",
-  "prompt": "Use the seo-improvement skill on this site"
  },
  {
   "name": "/pb:dev",
