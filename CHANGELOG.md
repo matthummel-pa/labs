@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). Versions follow [
 ## [Unreleased]
 
 ### Added
+- A "Start here" group in Skills that links to the public matthummel-pa/skills repo.
 - Google Analytics 4 with a consent banner and custom events. See `docs/ANALYTICS.md`.
 
 ### Changed
