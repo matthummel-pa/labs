@@ -142,7 +142,7 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
         <p class="muted">{g.note}</p>
         <div class="grid">
           {g.items.map((t) => (
-            <article class="card repo">
+            <article class="card repo" data-kind={g.id}>
               <span class={`pill ${STATUS[g.status][1]}`}>{STATUS[g.status][0]}</span>
               <h3><a href={t.url}>{t.title}</a></h3>
               <p>{t.text}</p>
@@ -248,7 +248,7 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
         ))}</ul> : <p class="muted">Articles appear on the next build.</p>}
       </div>
     </div>
-    <div class="card panel" style="--t:#15803d"><h3><Icon name="comment" />Recent comments on matthummel.com</h3>
+    <div class="card panel" style="--t:#15803d" data-track-anon><h3><Icon name="comment" />Recent comments on matthummel.com</h3>
       {recentComments.length ? <ul class="feed">{recentComments.map((c) => (
         <li><DateTile date={c.date} /><div><a href={c.url}>{c.author}</a><div class="muted">{c.text.length > 160 ? c.text.slice(0, 157) + '…' : c.text}</div></div></li>
       ))}</ul> : <p class="muted">Comments appear on the next build.</p>}
@@ -377,7 +377,7 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
     )}
   </section>
 
-  <footer>Data fetched at build time. Built with Astro.</footer>
+  <footer>Data fetched at build time. Built with Astro. {import.meta.env.PUBLIC_GA_ID && <button type="button" class="linkbtn" data-consent-open hidden>Cookie settings</button>}</footer>
 </Base>
 <script>
   // Starter cards: fill the blanks, preview the command, copy it.
@@ -398,7 +398,7 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
       const btn = e.currentTarget;
       const missing = inputs.find((i) => !i.value.trim());
       if (missing) { missing.focus(); return; }
-      try { await navigator.clipboard.writeText(fill()); btn.textContent = 'Copied'; } catch { btn.textContent = 'Select the command above'; }
+      try { await navigator.clipboard.writeText(fill()); btn.textContent = 'Copied'; window.mhTrack?.('copy_command', { item_name: card.querySelector('h3')?.textContent }); } catch { btn.textContent = 'Select the command above'; }
       setTimeout(() => { btn.textContent = 'Copy command'; }, 2200);
     });
   });

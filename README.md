@@ -65,6 +65,7 @@ Copy [.env.example](.env.example) to `.env` for local runs. The page needs none 
 | `GA4_SA_EMAIL` | Google service account email (add it as a Viewer on the GA4 property) |
 | `GA4_SA_KEY` | The service account's private key (PEM, `\n` escapes allowed) |
 | `PUBLIC_SITES` | Optional. Domains the Hostinger fetch is allowed to save |
+| `PUBLIC_GA_ID` | Optional. GA4 measurement ID. Turns on the consent banner and event tracking |
 | `SITE_URL` | Optional. Your deployed URL. Defaults to `https://labs.matthummel.com` |
 
 Never commit secrets. `.env` is git-ignored.

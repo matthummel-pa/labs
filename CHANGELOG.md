@@ -4,6 +4,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com). Versions follow [
 
 ## [Unreleased]
 
+### Added
+- Google Analytics 4 with a consent banner and custom events. See `docs/ANALYTICS.md`.
+
 ### Changed
 - Light profile cover image, drawn by `scripts/build-cover.py`.
 

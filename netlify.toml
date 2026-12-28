@@ -5,6 +5,8 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # GA4 measurement ID (public). It only sends from the SITE_URL hostname.
+  PUBLIC_GA_ID = "G-N3X7BK8ERY"
 
 # Keep the hub out of search results; it is a private-ish landing dashboard.
 [[headers]]

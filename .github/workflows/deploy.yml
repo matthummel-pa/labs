@@ -22,6 +22,7 @@ jobs:
           GA4_SA_KEY: ${{ secrets.GA4_SA_KEY }}
           # Optional repository variables. Empty values fall back to the defaults in the code.
           SITE_URL: ${{ vars.SITE_URL }}
+          PUBLIC_GA_ID: ${{ vars.PUBLIC_GA_ID }}
           PUBLIC_SITES: ${{ vars.PUBLIC_SITES }}
       # Publish the built site to the `deploy` branch. Point any static host at that branch.
       - name: Push dist to deploy branch

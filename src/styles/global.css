@@ -379,3 +379,10 @@ html.js .menu-btn:active { transform: none; }
 }
 @media (prefers-reduced-motion: no-preference) { @keyframes drawer { from { transform: translateX(100%); } } }
 @media (prefers-reduced-motion: reduce) { html.js .menu-btn { transition: none; } html.js .menu-btn:hover { transform: none; } }
+
+/* Analytics consent banner */
+.consent { position: fixed; z-index: 30; left: 16px; bottom: 16px; width: min(380px, calc(100% - 32px)); padding: 16px; display: grid; gap: 10px; }
+.consent[hidden] { display: none; }
+.consent h2 { font-size: 15px; }
+.consent-actions { display: flex; gap: 10px; }
+.linkbtn { font: inherit; color: var(--acc); background: none; border: 0; padding: 0; min-height: 24px; text-decoration: underline; cursor: pointer; }

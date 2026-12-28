@@ -3,6 +3,7 @@ import '../styles/global.css';
 const { title = 'Hummel dev hub', heading = 'Overview' } = Astro.props;
 const path = Astro.url.pathname;
 import { socials } from '../lib/socials.js';
+import Analytics from '../components/Analytics.astro';
 ---
 <!doctype html>
 <html lang="en">
@@ -60,6 +61,7 @@ import { socials } from '../lib/socials.js';
       <main id="main" class="body"><slot /></main>
     </div>
   </div>
+  <Analytics />
   <script>
     const links = [...document.querySelectorAll('.side .nav a')];
     const items = links.map((a) => [a, document.getElementById(a.hash.slice(1))]).filter(([, el]) => el);

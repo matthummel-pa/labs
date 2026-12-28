@@ -1,0 +1,23 @@
+---
+// Google Analytics 4 with Consent Mode v2 (basic): nothing loads from Google until the visitor accepts.
+// Set PUBLIC_GA_ID to turn it on. With no ID, this component renders nothing.
+const id = import.meta.env.PUBLIC_GA_ID || '';
+// Only the real site sends data, so previews, local runs and forks stay out of the reports.
+const host = Astro.site?.hostname || '';
+const on = /^G-[A-Z0-9]+$/.test(id);
+---
+{on && (
+  <Fragment>
+    <div class="consent card" id="consent" role="region" aria-labelledby="consent-h" data-ga={id} data-host={host} hidden>
+      <h2 id="consent-h">Analytics cookies</h2>
+      <p>I use Google Analytics to see which tools and projects get used. No ads, no personal details.</p>
+      <div class="consent-actions">
+        <button type="button" class="btn" data-consent="granted">Accept</button>
+        <button type="button" class="btn" data-consent="denied">Decline</button>
+      </div>
+    </div>
+    <script>
+      import '../lib/analytics.js';
+    </script>
+  </Fragment>
+)}
