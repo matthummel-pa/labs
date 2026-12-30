@@ -16,4 +16,4 @@ Guides are copies of pages on matthummel.com. Each one's canonical link points t
 
 ## Previews
 
-Netlify adds its own `noindex` to deploy previews, so only the live site can be listed.
+Netlify adds `noindex` to deploy previews, but not to the latest deploy of a named branch, and it can't promise a preview is never listed. Canonical links always point to the live site as a backstop.

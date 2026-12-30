@@ -41,7 +41,7 @@ Netlify ─ npm run build ─┬─ scripts/fetch-data.mjs  → src/data/*.json
    npm run preview   # serve the built site
    ```
 5. **Make it yours.** Brand colors and type live in `src/styles/global.css`. The page shell (header, footer, title) is in `src/layouts/Base.astro`, and the dashboard is `src/pages/index.astro`.
-6. **Set your URL and search details.** Change the name, job title and main site in `src/lib/seo.js`, and replace `public/og.png` and the icons. If you use IndexNow, make your own key file.
+6. **Set your URL and search details.** Change the name, job title and main site in `src/lib/seo.js`, and replace `public/og.png` and the icons. If you use IndexNow, make your own key file and change the URL, key and repo name in `.github/workflows/deploy.yml`. Otherwise delete the `indexnow` job.
 7. **Set your domain.** Put your domain in `SITE_URL`. It defaults to `https://labs.matthummel.com`.
 8. **Deploy.** Connect the repo to Netlify (`netlify.toml` is included), or point any static host at the `deploy` branch.
 

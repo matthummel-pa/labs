@@ -20,7 +20,7 @@ export function hubGraph(site, description) {
   const person = { '@id': `${MAIN}#person` };
   return [
     { '@type': 'WebSite', '@id': `${url}#website`, url, name: 'Matt Hummel Labs', description, inLanguage: 'en-US', publisher: person },
-    { '@type': 'CollectionPage', '@id': `${url}#webpage`, url, name: 'Free Web & WordPress Developer Tools', description, inLanguage: 'en-US', isPartOf: { '@id': `${url}#website` }, about: person, dateModified: new Date().toISOString(), primaryImageOfPage: new URL('/og.png', site).href, mainEntity: { '@id': `${url}#tools` } },
+    { '@type': 'CollectionPage', '@id': `${url}#webpage`, url, name: 'Free Web & WordPress Developer Tools', description, inLanguage: 'en-US', isPartOf: { '@id': `${url}#website` }, about: person, primaryImageOfPage: new URL('/og.png', site).href, mainEntity: { '@id': `${url}#tools` } },
     { '@type': 'Person', '@id': person['@id'], name: 'Matt Hummel', url: MAIN, image: new URL('/matt-hummel.jpg', site).href, jobTitle: 'Web and software developer', address: { '@type': 'PostalAddress', addressLocality: 'Gettysburg', addressRegion: 'PA', addressCountry: 'US' }, sameAs: socials.filter(([name]) => name !== 'RSS feed').map(([, href]) => href) },
     { '@type': 'ItemList', '@id': `${url}#tools`, name: 'Free tools', numberOfItems: TOOLS.length, itemListElement: TOOLS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'WebApplication', name: t.title, url: t.url, description: t.text, applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: person } })) },
   ];
