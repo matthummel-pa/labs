@@ -84,8 +84,8 @@ async function journal() {
     ]);
     if (!p.ok || !c.ok) throw new Error(`HTTP ${p.ok ? c.status : p.status}`);
     const posts = await p.json(); const cats = Object.fromEntries((await c.json()).map((x) => [x.id, x.name]));
-    const strip = (h) => String(h || '').replace(/<[^>]*>/g, '').replace(/&#8217;|&#039;/g, "'").replace(/&amp;/g, '&').replace(/&#8211;|&#8212;/g, '-').replace(/&hellip;|\[&hellip;\]/g, '…').replace(/\s+/g, ' ').trim();
-    out('journal', { ok: true, base, posts: posts.map((x) => ({ title: strip(x.title.rendered), url: x.link, date: x.date, excerpt: strip(x.excerpt.rendered), category: cats[x.categories?.[0]] || '' })) });
+    const strip = (h) => String(h || '').replace(/<[^>]*>/g, '').replace(/&#8217;|&#039;/g, "'").replace(/&amp;|&#0?38;/g, '&').replace(/&#8211;|&#8212;/g, '-').replace(/&hellip;|\[&hellip;\]/g, '…').replace(/\s+/g, ' ').trim();
+    out('journal', { ok: true, base, posts: posts.map((x) => ({ title: strip(x.title.rendered), url: x.link, date: x.date, excerpt: strip(x.excerpt.rendered), category: strip(cats[x.categories?.[0]]) })) });
   } catch (e) {
     try { if (JSON.parse(readFileSync(new URL('../src/data/journal.json', import.meta.url), 'utf8')).ok) return; } catch { /* no snapshot */ }
     out('journal', { ok: false, error: String(e.message || e), posts: [] });
@@ -100,7 +100,7 @@ async function guides() {
     const r = await fetch(`${base}/wp-json/wp/v2/pages?include=${GUIDE_IDS.join(',')}&per_page=20&_fields=id,slug,link,title,modified,content`);
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const pages = await r.json();
-    const strip = (h) => String(h || '').replace(/&#8217;/g, "'").replace(/&amp;/g, '&').replace(/&#8211;|&#8212;/g, '-');
+    const strip = (h) => String(h || '').replace(/&#8217;/g, "'").replace(/&amp;|&#0?38;/g, '&').replace(/&#8211;|&#8212;/g, '-');
     const order = Object.fromEntries(GUIDE_IDS.map((id, i) => [id, i]));
     out('guides', { ok: true, base, pages: pages.sort((a, b) => order[a.id] - order[b.id]).map((p) => ({ id: p.id, slug: p.slug, source: p.link, title: strip(p.title.rendered), modified: p.modified, html: p.content.rendered })) });
   } catch (e) {
@@ -108,6 +108,9 @@ async function guides() {
     out('guides', { ok: false, error: String(e.message || e), pages: [] });
   }
 }
+
+// Shorten long text at a word, with an ellipsis.
+const clip = (s, n) => { const t = String(s || '').replace(/\s+/g, ' ').trim(); return t.length <= n ? t : `${t.slice(0, n - 1).replace(/\s+\S*$/, '')}…`; };
 
 // Growth and connections: public social data (Bluesky, dev.to) and approved comments on the main site. No logins needed.
 const keepSnapshot = (file) => { try { return JSON.parse(readFileSync(new URL(`../src/data/${file}.json`, import.meta.url), 'utf8')).ok; } catch { return false; } };
@@ -124,11 +127,11 @@ async function social() {
     const p = await pr.json(); const f = await fd.json();
     const articles = da.ok ? await da.json() : [];
     const posts = (f.feed || []).filter((x) => x.post.author.did === did && !x.reason).slice(0, 8).map((x) => ({
-      text: String(x.post.record.text || '').replace(/\s+/g, ' ').slice(0, 220), url: `https://bsky.app/profile/${p.handle}/post/${x.post.uri.split('/').pop()}`,
+      text: clip(x.post.record.text, 220), url: `https://bsky.app/profile/${p.handle}/post/${x.post.uri.split('/').pop()}`,
       date: x.post.record.createdAt, likes: x.post.likeCount || 0, reposts: x.post.repostCount || 0, replies: x.post.replyCount || 0,
     }));
     out('social', { ok: true, bluesky: { handle: p.handle, url: `https://bsky.app/profile/${p.handle}`, followers: p.followersCount, following: p.followsCount, posts: p.postsCount }, blueskyPosts: posts,
-      devto: { url: `https://dev.to/${devto}`, articles: articles.map((a) => ({ title: a.title, url: a.url, date: a.published_at, reactions: a.public_reactions_count, comments: a.comments_count })) } });
+      devto: { url: `https://dev.to/${devto}`, articles: articles.filter((a) => a.title !== '[Boost]').map((a) => ({ title: a.title, url: a.url, date: a.published_at, reactions: a.public_reactions_count, comments: a.comments_count })) } });
   } catch (e) { if (!keepSnapshot('social')) out('social', { ok: false, error: String(e.message || e), bluesky: null, blueskyPosts: [], devto: { articles: [] } }); }
 }
 async function comments() {

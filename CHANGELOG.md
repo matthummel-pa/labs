@@ -4,12 +4,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com). Versions follow [
 
 ## [Unreleased]
 
-### Added
-- A "Start here" group in Skills that links to the public matthummel-pa/skills repo.
-- Google Analytics 4 with a consent banner and custom events. See `docs/ANALYTICS.md`.
+## [1.2.0] - 2026-12-30
 
 ### Changed
-- Light profile cover image, drawn by `scripts/build-cover.py`.
+- New design to match matthummel.com: navy on white, hairline rules, square corners and numbered sections, with lime for signals only.
+- A text headline replaces the cover image, and a navy bar shows when the page last updated.
+- Cobble & Candle and Acreline show as On sale and link to their product pages. WalkRidge shows as Coming soon. TOCguide links to WordPress.org.
+- The retired blog-content skill is gone from Skills.
+- The stylesheet is rewritten and about half the size.
+
+### Added
+- A "Start here" group in Skills that links to the public matthummel-pa/skills repo, plus a project card for it.
+- Google Analytics 4 with a consent banner and custom events. See `docs/ANALYTICS.md`.
+
+### Fixed
+- Build info no longer says Netlify is being connected.
+- Guide titles show "&" instead of its HTML code, and long Bluesky posts end at a whole word.
 
 ## [1.1.0] - 2026-12-26
 

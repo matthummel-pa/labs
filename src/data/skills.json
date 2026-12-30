@@ -34,22 +34,17 @@
  },
  {
   "name": "wp-dev-partner",
-  "group": "Your skills (Claude app)",
+  "group": "My skills (Claude app)",
   "description": "Peer senior developer for WordPress/Sage repos: plans, builds, reviews, never pushes to main."
  },
  {
   "name": "wp-content-publish",
-  "group": "Your skills (Claude app)",
+  "group": "My skills (Claude app)",
   "description": "Research, brief, draft and publish a post, page or product copy."
  },
  {
-  "name": "blog-content",
-  "group": "Your skills (Claude app)",
-  "description": "Writes a blog post with SEO fields and a social sharing map."
- },
- {
   "name": "matthummel-brand-design",
-  "group": "Your skills (Claude app)",
+  "group": "My skills (Claude app)",
   "description": "Brand rules for videos, graphics, pages and slides, plus the faceless explainer-video pipeline."
  },
  {
