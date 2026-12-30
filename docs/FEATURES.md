@@ -1,10 +1,10 @@
 # Features
 
 ## Profile
-Cover image, photo, short bio, public repo, star and follower counts, social links and tool pills. The photo and cover are files in `public/`.
+Headline, photo, short bio, public repo, star and follower counts, social links and tools. The photo is in `public/`.
 
 ## Projects
-Cards for WordPress themes, plugins and other apps. Each has a status (`published`, `soon` or `archived`) set by hand in `src/pages/index.astro`.
+Cards for WordPress themes, plugins and other apps. Each has a status (`sale`, `free`, `published`, `soon` or `archived`) set by hand in `src/pages/index.astro`.
 
 ## Activity
 - **Working on now** and **GitHub:** public repos from the GitHub API. Names matching `HIDE_REPOS` are left out.
@@ -18,7 +18,7 @@ Documentation links, changelog (last three releases), build info, starter comman
 `scripts/fetch-data.mjs` writes one JSON file per source to `src/data/`. A failed source never fails the build. The script also still fetches Hostinger and GA4 data, which the page does not display.
 
 ## Design
-Tokens and components live in `src/styles/global.css`: a light theme with a green-to-blue gradient, Inter and IBM Plex Mono. Scroll effects are CSS only.
+Tokens and components live in `src/styles/global.css`: navy on white, hairline rules, square corners, and lime for signals only. Type is Inter, IBM Plex Sans and IBM Plex Mono. It follows the matthummel.com design; see `resources/css/swiss.css` in matthummel-theme.
 
 ## Accessibility
 Skip link, a single `h1`, labelled sections, visible focus and reduced-motion support. Target: WCAG 2.2 AA.

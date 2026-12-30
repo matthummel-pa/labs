@@ -1,6 +1,6 @@
 # Hummel dev hub
 
-A learning lab for [Astro](https://astro.build) and other frameworks, built with Claude Code to expand my skillset. The first project is a public dev hub for [matthummel.com](https://matthummel.com), live at [labs.matthummel.com](https://labs.matthummel.com). It shows my profile, what I'm building, guides, social activity and the playbook I work from, in the matthummel.com blue and green.
+A learning lab for [Astro](https://astro.build) and other frameworks, built with Claude Code to expand my skillset. The first project is a public dev hub for [matthummel.com](https://matthummel.com), live at [labs.matthummel.com](https://labs.matthummel.com). It shows my profile, what I'm building, guides, social activity and the playbook I work from, in the matthummel.com navy and lime design.
 
 It's built in the open so followers can see what I'm working on and how it's doing. Fork it, learn from it, and make it your own.
 
@@ -8,8 +8,8 @@ Data is fetched at build time and baked into static pages, so there is no server
 
 ## Features
 
-- **Profile header** with cover, photo, GitHub stats and social links.
-- **What I'm building,** with a Published, Coming soon or Archived status on each project.
+- **Profile header** with photo, GitHub stats and social links.
+- **What I'm building,** with an On sale, Free, Published, Coming soon or Archived status on each project.
 - **Activity:** recent repos, Bluesky posts, dev.to articles, site comments and journal posts.
 - **Reference:** documentation, guides, changelog, starter commands, skills, rules and training links.
 - **Honest empty states.** If a source fails, its section says so and the rest of the page still builds.
@@ -31,7 +31,7 @@ Netlify ─ npm run build ─┬─ scripts/fetch-data.mjs  → src/data/*.json
 
 1. **Fork or clone** the repo.
 2. **Copy the env file:** `cp .env.example .env` and fill in what you have. Every variable is optional, and a missing one just shows an empty state in that section.
-3. **Make the content yours.** Projects are the `FEATURED` and `BEYOND` lists in `src/pages/index.astro`. Social links are in `src/lib/socials.js`, and the photo and cover are in `public/`.
+3. **Make the content yours.** Projects are the `FEATURED` and `BEYOND` lists in `src/pages/index.astro`. Social links are in `src/lib/socials.js`, and the photo is in `public/`.
 4. **Build locally:**
    ```bash
    set -a && source .env && set +a
@@ -79,7 +79,7 @@ src/layouts/Base.astro   page shell, skip link, header and footer
 src/pages/index.astro    the hub page
 src/components/          date tile and icons
 src/lib/socials.js       social links and tool pills
-public/                  photo and cover image
+public/                  photo
 src/styles/global.css    brand tokens and components
 docs/                    documentation and the GitHub Pages support page
 .github/workflows/       build and publish workflow
