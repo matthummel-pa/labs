@@ -4,7 +4,7 @@
 Headline, photo, short bio, public repo, star and follower counts, social links and tools. The photo is in `public/`.
 
 ## Projects
-Cards for WordPress themes, plugins and other apps. Each has a status (`sale`, `free`, `published`, `soon` or `archived`) set by hand in `src/pages/index.astro`.
+Cards for WordPress themes, plugins and other apps. Each has a status (`sale`, `free`, `published`, `soon` or `archived`) set by hand in `src/lib/projects.js`.
 
 ## Activity
 - **Working on now** and **GitHub:** public repos from the GitHub API. Names matching `HIDE_REPOS` are left out.
@@ -25,4 +25,4 @@ Skip link, a single `h1`, labelled sections, visible focus and reduced-motion su
 
 ## Free tools and paid products
 
-Two card groups at the top of Projects. Edit the `TOOLS` and `PRODUCTS` lists in `src/pages/index.astro`.
+Two card groups at the top of Projects. Edit the `TOOLS` and `PRODUCTS` lists in `src/lib/projects.js`.

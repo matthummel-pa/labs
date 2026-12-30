@@ -13,7 +13,8 @@ Data is fetched at build time and baked into static pages, so there is no server
 - **Activity:** recent repos, Bluesky posts, dev.to articles, site comments and journal posts.
 - **Reference:** documentation, guides, changelog, starter commands, skills, rules and training links.
 - **Honest empty states.** If a source fails, its section says so and the rest of the page still builds.
-- **Accessibility.** Skip link, one `h1`, labelled sections, visible focus and reduced-motion support. `noindex`.
+- **Accessibility.** Skip link, one `h1`, labelled sections, visible focus and reduced-motion support.
+- **Ready for search.** Page titles, canonical links, structured data, sitemap, `robots.txt` and `llms.txt`, all built from the same project lists. See [docs/SEO.md](docs/SEO.md).
 - **Fresh daily.** A GitHub Actions workflow runs on every push to `main` and once a day.
 
 See [docs/FEATURES.md](docs/FEATURES.md) for details.
@@ -31,7 +32,7 @@ Netlify ─ npm run build ─┬─ scripts/fetch-data.mjs  → src/data/*.json
 
 1. **Fork or clone** the repo.
 2. **Copy the env file:** `cp .env.example .env` and fill in what you have. Every variable is optional, and a missing one just shows an empty state in that section.
-3. **Make the content yours.** Projects are the `FEATURED` and `BEYOND` lists in `src/pages/index.astro`. Social links are in `src/lib/socials.js`, and the photo is in `public/`.
+3. **Make the content yours.** Projects, tools and questions are the lists in `src/lib/projects.js`. Social links are in `src/lib/socials.js`, and the photo is in `public/`.
 4. **Build locally:**
    ```bash
    set -a && source .env && set +a
@@ -40,8 +41,9 @@ Netlify ─ npm run build ─┬─ scripts/fetch-data.mjs  → src/data/*.json
    npm run preview   # serve the built site
    ```
 5. **Make it yours.** Brand colors and type live in `src/styles/global.css`. The page shell (header, footer, title) is in `src/layouts/Base.astro`, and the dashboard is `src/pages/index.astro`.
-6. **Set your URL.** Put your domain in `SITE_URL`. It defaults to `https://labs.matthummel.com`.
-7. **Deploy.** Connect the repo to Netlify (`netlify.toml` is included), or point any static host at the `deploy` branch.
+6. **Set your URL and search details.** Change the name, job title and main site in `src/lib/seo.js`, and replace `public/og.png` and the icons. If you use IndexNow, make your own key file and change the URL, key and repo name in `.github/workflows/deploy.yml`. Otherwise delete the `indexnow` job.
+7. **Set your domain.** Put your domain in `SITE_URL`. It defaults to `https://labs.matthummel.com`.
+8. **Deploy.** Connect the repo to Netlify (`netlify.toml` is included), or point any static host at the `deploy` branch.
 
 ## Setup
 
@@ -78,8 +80,10 @@ src/data/                fetched data (regenerated every build)
 src/layouts/Base.astro   page shell, skip link, header and footer
 src/pages/index.astro    the hub page
 src/components/          date tile and icons
+src/lib/projects.js      projects, tools, docs and questions
+src/lib/seo.js           structured data and description helpers
 src/lib/socials.js       social links and tool pills
-public/                  photo
+public/                  photo, share image, icons and IndexNow key
 src/styles/global.css    brand tokens and components
 docs/                    documentation and the GitHub Pages support page
 .github/workflows/       build and publish workflow

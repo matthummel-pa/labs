@@ -34,3 +34,18 @@ jobs:
           git add -A
           git commit -qm "Build ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" deploy
+  # Tell Bing and other IndexNow search engines that the page changed. Never fails the build.
+  indexnow:
+    if: github.repository == 'matthummel-pa/labs' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Wait until the live page shows this commit, then ping IndexNow
+        run: |
+          # The page prints its short commit ID under Build info.
+          for i in $(seq 1 30); do
+            if curl -fsS -m 20 https://labs.matthummel.com/ | grep -q "${GITHUB_SHA::7}"; then live=1; break; fi
+            sleep 20
+          done
+          if [ -z "$live" ]; then echo "::warning::The new build was not live after 10 minutes. IndexNow was not pinged."; exit 0; fi
+          curl -sS -m 30 --retry 3 -o /dev/null -w 'IndexNow: HTTP %{http_code}\n' 'https://api.indexnow.org/indexnow?url=https://labs.matthummel.com/&key=c42d2c10b528c8caa4bd267c36010c1f' || true
