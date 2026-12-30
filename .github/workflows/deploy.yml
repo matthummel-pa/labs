@@ -34,3 +34,13 @@ jobs:
           git add -A
           git commit -qm "Build ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" deploy
+  # Tell Bing and other IndexNow search engines that the page changed. Never fails the build.
+  indexnow:
+    if: github.repository == 'matthummel-pa/labs' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Wait for the Netlify deploy, then ping IndexNow
+        run: |
+          sleep 120
+          curl -sS -m 30 -o /dev/null -w 'IndexNow: HTTP %{http_code}\n' 'https://api.indexnow.org/indexnow?url=https://labs.matthummel.com/&key=c42d2c10b528c8caa4bd267c36010c1f' || true

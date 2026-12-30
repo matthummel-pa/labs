@@ -10,11 +10,14 @@ import starters from '../data/starters.json';
 import training from '../data/training.json';
 import commentsData from '../data/comments.json';
 import { socials, tools } from '../lib/socials.js';
+import { STATUS, TOOLS, PRODUCTS, FEATURED, BEYOND, DOCS, QUESTIONS } from '../lib/projects.js';
+import { hubGraph } from '../lib/seo.js';
 import DateTile from '../components/DateTile.astro';
 import Icon from '../components/Icon.astro';
 import pkg from '../../package.json';
 import { readFileSync } from 'node:fs';
 
+const description = 'Free tools to check what AI crawlers see, test color contrast and compare Blade with blocks. Plus WordPress themes, guides and public code by Matt Hummel.';
 const nf = new Intl.NumberFormat('en-US');
 
 
@@ -22,57 +25,14 @@ const ghRepos = gh.ok ? gh.repos : [];
 const langCounts = Object.entries(ghRepos.reduce((a, r) => (r.language ? { ...a, [r.language]: (a[r.language] || 0) + 1 } : a), {})).sort((a, b) => b[1] - a[1]);
 const langTotal = langCounts.reduce((n, [, c]) => n + c, 0) || 1;
 const ghStars = ghRepos.reduce((n, r) => n + r.stars, 0);
-const FEATURED = [
-  { name: 'wp-cobbleandcandle', status: 'sale', title: 'Cobble & Candle', kind: 'Block theme · restaurants, taverns, inns · free edition', page: 'https://matthummel.com/wordpress/restaurants/cobble-candle/', cta: 'See the theme', demo: 'https://cobbleandcandle.matthummel.com/', docs: 'https://github.com/matthummel-pa/wp-cobbleandcandle-docs' },
-  { name: 'wp-acreline', status: 'sale', title: 'Acreline', kind: 'Theme · real estate agents · free edition', page: 'https://matthummel.com/themes/acreline/', cta: 'See the theme', demo: 'https://acreline.matthummel.com/', docs: 'https://github.com/matthummel-pa/wp-acreline-docs' },
-  { name: 'wp-walkridge', status: 'soon', title: 'WalkRidge', kind: 'Theme · tour operators and guides', page: 'https://matthummel.com/themes/walkridge/', cta: 'See the theme', demo: 'https://walkridge.matthummel.com/', docs: 'https://github.com/matthummel-pa/wp-walkridge/blob/main/SUPPORT.md' },
-  { name: 'tocguide', status: 'free', title: 'TOCguide', kind: 'Plugin · table of contents block', page: 'https://wordpress.org/plugins/tocguide/', cta: 'Get it on WordPress.org', demo: 'https://matthummel-pa.github.io/tocguide/', docs: 'https://github.com/matthummel-pa/tocguide#readme' },
-  { name: 'matthummel-theme', status: 'published', title: 'matthummel.com theme', kind: 'Theme · Sage 11, Tailwind v4', page: 'https://matthummel.com/', cta: 'See the live site', docs: 'https://github.com/matthummel-pa/matthummel-theme/blob/main/docs/INSTALL.md' },
-  { name: 'skills', status: 'free', title: 'Claude Code skills', kind: 'Five skills for WordPress and web work', text: 'SEO, docs checks, credit use, code review and content rules. Copy one at a time.', docs: 'https://github.com/matthummel-pa/skills#readme' },
-  { name: 'ai-dev-standards-playbook', status: 'free', title: 'AI dev standards playbook', kind: 'Claude Code rules, skills and deploy kit', docs: 'https://github.com/matthummel-pa/ai-dev-standards-playbook#readme' },
-  { name: 'labs', status: 'published', title: 'Hummel dev hub', kind: 'This site · Astro learning lab', text: 'Astro learning lab built with Claude Code. Fork it to build your own.', docs: 'https://github.com/matthummel-pa/labs#readme' },
-];
-// Card status: change an entry's status to 'sale', 'free', 'published', 'soon' or 'archived'.
-const STATUS = { sale: ['On sale', 'pill-sale'], free: ['Free', 'pill-free'], published: ['Published', 'pill-published'], soon: ['Coming soon', 'pill-soon'], archived: ['Archived', 'pill-archived'] };
 const byName = Object.fromEntries(ghRepos.map((r) => [r.name, r]));
 const featured = FEATURED.map((f) => ({ ...f, repo: byName[f.name] })).filter((f) => f.repo || f.text);
-const TOOLS = [
-  { title: 'Bot-Reality Auditor', stack: ['robots.txt', 'llms.txt'], text: 'Free check of what AI crawlers really get from your site.', url: 'https://bot-drift-auditor.netlify.app/' },
-  { title: 'Contrast and Readability Checker', stack: ['WCAG 2.2'], text: 'Check color contrast, hard-to-read copy and weak link labels. Text stays in your browser.', url: 'https://readability-contrast-sim.netlify.app/' },
-  { title: 'Blade to Block Playground', stack: ['Sage 11', 'Gutenberg', 'Tailwind CSS'], text: 'Common page sections as Blade, core block markup and Tailwind HTML.', url: 'https://blade-block-playground.netlify.app/' },
-  { title: 'Customer Friction Receipt', stack: ['Audit', 'Print view'], text: 'Ten plain questions, then a ranked list of fixes for your website.', url: 'https://friction-receipt-audit.netlify.app/' },
-];
-const PRODUCTS = [
-  { title: 'Anti-Slop Skill Pack', stack: ['AI coding', 'Writing rules'], text: 'Editorial and code rules for your AI coding assistant.', url: 'https://anti-slop-skill-pack.netlify.app/' },
-  { title: 'Retainer Client Vault', stack: ['Self-hosted', 'Supabase'], text: 'A client portal for monthly retainers.', url: 'https://retainer-client-vault.netlify.app/' },
-  { title: 'Handover and Care-Plan Kit', stack: ['WordPress', 'PHP'], text: 'A handover and maintenance plugin your client can read in WP Admin.', url: 'https://handover-care-kit.netlify.app/' },
-  { title: 'Proof-of-Work n8n Suite', stack: ['n8n'], text: 'Three workflows that draft updates after the work is done.', url: 'https://proof-of-work-n8n-suite.netlify.app/' },
-];
 const launches = [
   { id: 'tools', heading: 'Free tools', note: 'Live now. No sign-up.', status: 'free', link: 'Open tool', items: TOOLS },
   { id: 'products', heading: 'Paid products', note: 'In the works. Not on sale yet.', status: 'soon', link: 'Preview', items: PRODUCTS },
 ];
-const BEYOND = [
-  { name: 'keepary', status: 'published', title: 'Keepary', stack: ['React', 'Supabase', 'Netlify'], text: 'A full-stack experiment built end to end with Claude: React front end, Supabase for data and auth.', url: 'https://github.com/matthummel-pa/keepary' },
-  { name: 'branchborne-gem-quest-game', status: 'published', title: 'Branchborne Gem Quest', stack: ['JavaScript', 'Canvas', 'Supabase', 'Netlify'], text: 'A match-3 game with a web development learning twist.', url: 'https://github.com/matthummel-pa/branchborne-gem-quest-game' },
-  { name: 'tech-book-club-landing-page', status: 'published', title: 'Tech book club landing page', stack: ['Vite', 'Bootstrap 5', 'Netlify'], text: 'A Frontend Mentor challenge, built and shipped with Vite.', url: 'https://github.com/matthummel-pa/tech-book-club-landing-page' },
-  { name: 'repofolio', status: 'soon', title: 'Repofolio', stack: ['PHP', 'GitHub API', 'OAuth', 'Gutenberg'], text: 'Turn your GitHub repos and website projects into a living portfolio, with an OAuth login and a live repo grid block.', url: 'https://github.com/matthummel-pa/repofolio' },
-  { name: 'gettysburg-tour-map', status: 'soon', title: 'Gettysburg self-guided tour map', stack: ['JavaScript', 'Maps'], text: 'A self-guided tour map of Gettysburg.', url: 'https://github.com/matthummel-pa/gettysburg-tour-map' },
-  { name: 'resume', status: 'published', title: 'Resume', stack: ['JavaScript'], text: 'My resume as code.', url: 'https://github.com/matthummel-pa/resume' },
-];
 const beyond = BEYOND.map((b) => ({ ...b, repo: byName[b.name] }));
 const recent = [...ghRepos].sort((a, b) => String(b.updated).localeCompare(String(a.updated))).slice(0, 6);
-const docs = [
-  ['labs README', 'https://github.com/matthummel-pa/labs#readme', 'What this hub is and how to run it'],
-  ['Features', 'https://github.com/matthummel-pa/labs/blob/main/docs/FEATURES.md', 'Everything the hub shows'],
-  ['Deployment', 'https://github.com/matthummel-pa/labs/blob/main/docs/DEPLOYMENT.md', 'Netlify builds, secrets and rollbacks'],
-  ['Changelog', 'https://github.com/matthummel-pa/labs/blob/main/CHANGELOG.md', 'Release notes'],
-  ['Support site', 'https://matthummel-pa.github.io/labs/', 'Setup help and troubleshooting'],
-  ['Cobble & Candle docs', 'https://github.com/matthummel-pa/wp-cobbleandcandle-docs', 'Install, menus, hours, bookings'],
-  ['Acreline docs', 'https://github.com/matthummel-pa/wp-acreline-docs', 'Install, listings, agents, showings'],
-  ['WalkRidge support', 'https://github.com/matthummel-pa/wp-walkridge/blob/main/SUPPORT.md', 'Tours, guides and bookings'],
-  ['Theme install guide', 'https://github.com/matthummel-pa/matthummel-theme/blob/main/docs/INSTALL.md', 'Deploying the matthummel.com theme'],
-];
 // Changelog: read CHANGELOG.md at build time and show the last three releases.
 const changelogRaw = (() => { try { return readFileSync(new URL('../../CHANGELOG.md', import.meta.url), 'utf8'); } catch { return ''; } })();
 const releases = changelogRaw.split(/^## /m).slice(1).filter((blk) => !blk.startsWith('[Unreleased]')).slice(0, 3).map((blk) => {
@@ -95,15 +55,15 @@ const fieldLabels = { slug: 'Slug', url: 'Site URL', name: 'Name' };
 const fieldHolders = { slug: 'my-theme', url: 'https://example.com', name: 'My Theme' };
 const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' });
 ---
-<Base title="Hummel dev hub">
+<Base title="Free Web & WordPress Developer Tools | Matt Hummel Labs" description={description} graph={hubGraph(Astro.site, description)}>
   <section id="profile" class="hero" aria-labelledby="pf-h">
     <p class="eyebrow">Labs · Public dev hub</p>
-    <h1 id="pf-h">Built in <mark>the open</mark></h1>
+    <h1 id="pf-h">Free web and WordPress tools, <mark>built in the open</mark></h1>
     <div class="hero-row">
-      <img class="prof-photo" src="/matt-hummel.jpg" alt="Matt Hummel" width="128" height="128" />
+      <img class="prof-photo" src="/matt-hummel.jpg" alt="Matt Hummel" width="128" height="128" fetchpriority="high" />
       <div>
-        <p class="lede">I’m Matt Hummel, a web and software developer in Gettysburg, PA. This is what I’m building, how I build it, and the tools and rules I work from.</p>
-        <div class="actions"><a class="btn" href="#projects">See what I'm building</a><a class="button" href="https://matthummel.com/hire/">Hire me</a></div>
+        <p class="lede">Labs is where I share free website checkers, WordPress themes and plugins, setup guides, and the skills and rules I work from. I’m Matt Hummel, a web and software developer in Gettysburg, PA.</p>
+        <div class="actions"><a class="btn" href="#tools">Try the free tools</a><a class="button" href="https://matthummel.com/hire/">Hire me</a></div>
       </div>
     </div>
     {gh.ok && gh.profile && (
@@ -131,7 +91,7 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
 
 
   <section id="projects" aria-labelledby="pr-h">
-    <h2 id="pr-h">What I'm building</h2>
+    <h2 id="pr-h">Tools, themes and apps</h2>
     {launches.map((g) => (
       <Fragment>
         <h3 id={g.id} class="grouph">{g.heading}</h3>
@@ -197,7 +157,7 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
   <section id="docs" aria-labelledby="dc-h">
     <h2 id="dc-h">Documentation</h2>
     <div class="grid">
-      {docs.map(([t, href, d]) => (
+      {DOCS.map(([t, href, d]) => (
         <a class="card tile-link" href={href}>
           
           <h3>{t}</h3><p class="muted">{d}</p>
@@ -246,7 +206,7 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
         ))}</ul> : <p class="muted">Articles appear on the next build.</p>}
       </div>
     </div>
-    <div class="card panel" data-track-anon><h3>Recent comments on matthummel.com</h3>
+    <div class="card panel" data-track-anon data-nosnippet><h3>Recent comments on matthummel.com</h3>
       {recentComments.length ? <ul class="feed">{recentComments.map((c) => (
         <li><DateTile date={c.date} /><div><a href={c.url}>{c.author}</a><div class="muted">{c.text.length > 160 ? c.text.slice(0, 157) + '…' : c.text}</div></div></li>
       ))}</ul> : <p class="muted">Comments appear on the next build.</p>}
@@ -336,14 +296,12 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
     ))}
   </section>
 
-
-
   <section id="github" aria-labelledby="gh-h">
     <h2 id="gh-h">GitHub</h2>
     {gh.ok && gh.profile ? (
       <div class="split">
         <div class="card">
-          <div class="me-row"><img src={gh.profile.avatar} alt="" width="72" height="72" /><div><h3>{gh.profile.name}</h3><p class="muted">@{gh.profile.login}</p></div></div>
+          <div class="me-row"><img src={`${gh.profile.avatar}&s=144`} alt="" width="72" height="72" loading="lazy" decoding="async" /><div><h3>{gh.profile.name}</h3><p class="muted">@{gh.profile.login}</p></div></div>
           <p>{gh.profile.bio}</p>
           <p class="muted">{gh.profile.location} · {nf.format(gh.profile.followers)} followers · {nf.format(gh.profile.following)} following</p>
           <p><a class="button" href={gh.profile.url}>Open on GitHub<Icon name="arrow" /></a></p>
@@ -373,6 +331,13 @@ const when = (s) => new Date(s).toLocaleString('en-US', { timeZone: 'America/New
     ) : (
       <div class="card"><span class="chip warn">No data yet</span><p class="muted">GitHub repos appear on the next build.</p></div>
     )}
+  </section>
+
+  <section id="questions" aria-labelledby="qa-h">
+    <h2 id="qa-h">Questions about Labs</h2>
+    <div class="grid two">
+      {QUESTIONS.map(({ q, a }) => <article class="card"><h3>{q}</h3><p set:html={a} /></article>)}
+    </div>
   </section>
 
   <footer>Data fetched at build time. Built with Astro. {import.meta.env.PUBLIC_GA_ID && <button type="button" class="linkbtn" data-consent-open hidden>Cookie settings</button>}</footer>

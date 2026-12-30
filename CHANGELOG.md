@@ -4,6 +4,24 @@ Format follows [Keep a Changelog](https://keepachangelog.com). Versions follow [
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-30
+
+### Added
+- Labs can now appear in Google, Bing and AI search. The old `noindex` tag and header are gone.
+- Structured data for the site, its author and the four free tools.
+- A sitemap, `robots.txt`, `llms.txt`, share image, site icon and "Page not found" page.
+- A Questions section with short answers about the tools.
+- Bing and other IndexNow search engines get a ping after each push.
+
+### Changed
+- New headline, page title and intro that say what is here: free web and WordPress tools.
+- Guides credit the original page on matthummel.com as the main copy.
+- Fonts load sooner and only the needed files ship, so the stylesheet is about 40% smaller.
+- Project, tool and document lists moved to `src/lib/projects.js`.
+
+### Fixed
+- Guide pages had two main headings. They now have one.
+
 ## [1.2.0] - 2026-12-30
 
 ### Changed

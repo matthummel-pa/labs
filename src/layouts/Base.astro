@@ -1,19 +1,41 @@
 ---
 import '../styles/global.css';
-const { title = 'Hummel dev hub', heading = '' } = Astro.props;
-const path = Astro.url.pathname;
+import inter from '@fontsource/inter/files/inter-latin-800-normal.woff2?url';
+import plex from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
 import { socials } from '../lib/socials.js';
 import Analytics from '../components/Analytics.astro';
+import { jsonLd } from '../lib/seo.js';
+// canonical: set it when a page is a copy of one that lives elsewhere. index={false} keeps a page out of search.
+const { title, description, heading = '', graph = null, index = true, canonical = new URL(Astro.url.pathname, Astro.site).href } = Astro.props;
+const card = new URL('/og.png', Astro.site).href;
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="robots" content="noindex,nofollow" />
-  <meta name="color-scheme" content="light" />
-  <meta name="description" content="Dev hub for matthummel.com: what I'm building and how." />
   <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content={index ? 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' : 'noindex, follow'} />
+  {index && <link rel="canonical" href={canonical} />}
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Matt Hummel Labs" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={card} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Free web and WordPress tools, built in the open. Matt Hummel Labs." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={plex} as="font" type="font/woff2" crossorigin />
+  {graph && <script type="application/ld+json" is:inline set:html={jsonLd(graph)} />}
   <script is:inline>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -36,6 +58,7 @@ import Analytics from '../components/Analytics.astro';
         <a href="/#changelog">Changelog</a>
         <a href="/#journal">Code notes</a>
         <a href="/#github">GitHub</a>
+        <a href="/#questions">Questions</a>
       </nav>
       <div class="elsewhere">
         <p class="nav-h">Elsewhere</p>
