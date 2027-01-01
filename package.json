@@ -6,6 +6,7 @@
   "private": true,
   "scripts": {
     "data": "node scripts/fetch-data.mjs",
+    "ask": "node --env-file-if-exists=.env scripts/ask.mjs",
     "dev": "astro dev",
     "build": "node scripts/fetch-data.mjs && astro build",
     "preview": "astro preview"
@@ -17,6 +18,7 @@
     "astro": "^5.0.0"
   },
   "devDependencies": {
+    "@perplexity-ai/perplexity_ai": "^0.47.0",
     "simple-icons": "^16.41.0"
   }
 }

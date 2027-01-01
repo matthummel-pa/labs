@@ -4,6 +4,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com). Versions follow [
 
 ## [Unreleased]
 
+### Added
+- `npm run ask` answers a question from the web, with sources, through the Perplexity Agent API. Local use only.
+
 ## [1.3.0] - 2026-12-30
 
 ### Added

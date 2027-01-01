@@ -69,13 +69,24 @@ Copy [.env.example](.env.example) to `.env` for local runs. The page needs none 
 | `PUBLIC_SITES` | Optional. Domains the Hostinger fetch is allowed to save |
 | `PUBLIC_GA_ID` | Optional. GA4 measurement ID. Turns on the consent banner and event tracking |
 | `SITE_URL` | Optional. Your deployed URL. Defaults to `https://labs.matthummel.com` |
+| `PERPLEXITY_API_KEY` | Optional. For `npm run ask` on your own machine. Do not add it to Netlify or GitHub |
 
 Never commit secrets. `.env` is git-ignored.
+
+### Ask the web a question
+
+`npm run ask` sends one question to the [Perplexity Agent API](https://docs.perplexity.ai/docs/agent-api/quickstart) and prints the answer with its sources. Every call is billed to your key.
+
+```bash
+npm run ask -- "What changed in the latest Astro release?"
+npm run ask -- "..." --effort medium   # fast, low (default), medium, high, xhigh, ultra
+```
 
 ## Project layout
 
 ```
 scripts/fetch-data.mjs   build-time fetchers, one JSON file per source
+scripts/ask.mjs          local web-grounded answers through Perplexity
 src/data/                fetched data (regenerated every build)
 src/layouts/Base.astro   page shell, skip link, header and footer
 src/pages/index.astro    the hub page
