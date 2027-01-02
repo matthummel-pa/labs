@@ -261,3 +261,70 @@ html.js .menu-btn { display: inline-flex; flex: none; }
   @keyframes drawer { from { transform: translateX(100%); } }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* --- Tool pages: calculator, checklist and comparison. No numbers or mono labels here. --- */
+.body > .tool > h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.05; letter-spacing: -.035em; }
+.body > .tool > h2::before { content: none; }
+.body > .tool > p, .tool > .notes { max-width: 65ch; }
+.body > .tool.intro { border-top: 0; padding-block: 24px 40px; gap: 14px; }
+.tool > * { min-width: 0; }
+.tool-cols { display: grid; gap: 40px clamp(2rem, 5vw, 5rem); align-items: start; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+@media (max-width: 1100px) { .tool-cols { grid-template-columns: minmax(0, 1fr); } }
+.tool .fields { gap: 20px; }
+.field { display: grid; gap: 4px; }
+.field .muted { font-size: .875rem; }
+.fields select { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--field); border-radius: 0; background: #fff; color: var(--navy); font: 400 1rem var(--body); }
+.fields fieldset { display: grid; margin: 0; padding: 0; border: 0; }
+.fields legend { padding: 0; font-size: .9375rem; font-weight: 600; }
+.fields .check, .ck-list label { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 10px 0; font-weight: 400; cursor: pointer; }
+.fields .check input, .ck-list input { flex: none; width: 20px; height: 20px; min-height: 0; margin: 2px 0 0; accent-color: var(--navy); }
+.results { display: grid; gap: 20px; min-width: 0; }
+.results > h3 { scroll-margin-top: 88px; }
+@media (min-width: 1101px) { .to-totals { display: none; } #calc + .results { position: sticky; top: 88px; } }
+.results h3 { font-size: 1.375rem; }
+.verdict { margin-bottom: 8px; font: 700 1.25rem/1.35 var(--display); letter-spacing: -.02em; }
+.bars { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.bar-head { display: flex; justify-content: space-between; gap: 16px; font-weight: 600; }
+.bar-head strong { font: 800 1.25rem/1.2 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.bar { height: 14px; margin: 6px 0; border-bottom: 1px solid var(--rule); }
+.bar span { display: block; height: 100%; background: var(--navy); }
+.sources { display: grid; gap: 16px; max-width: 75ch; margin: 0; }
+.sources dt { font-weight: 600; }
+.sources dd { margin: 2px 0 0; }
+.compare th, .compare td, .ck-table th, .ck-table td { padding: 12px 20px 12px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.compare thead th, .ck-table thead th { border-bottom-color: var(--navy); }
+.compare { min-width: 520px; }
+.compare.wide { min-width: 760px; table-layout: fixed; }
+.ck-bar { display: grid; gap: 10px; }
+.ck-bar [data-progress] { font: 700 1.125rem/1.4 var(--display); }
+.ck-bar [data-progress]:empty, [data-said]:empty, [data-copied]:empty { display: none; }
+#checklist { display: grid; gap: 28px; min-width: 0; }
+#checklist .ck-title { font-size: 1.75rem; line-height: 1.1; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.ck-group { min-width: 0; padding-top: 14px; border-top: 1px solid var(--navy); }
+.ck-group .muted { margin-top: 4px; }
+.ck-list { margin: 8px 0 0; padding: 0; list-style: none; }
+.ck-list li { border-bottom: 1px solid var(--rule); }
+.ck-list li:last-child { border-bottom: 0; }
+.ck-table { min-width: 480px; margin-top: 8px; }
+
+@media print {
+  @page { margin: 16mm; }
+  .app { min-height: 0; }
+  .body { padding-bottom: 0; }
+  .body > section, .doc-title { padding-inline: 0; }
+  .side, .topbar, .scrim, .skip, .consent, .actions, .tool.intro, #handover, .tool:not(:has(.results)):not(#sources), .ck-bar, .body > footer { display: none !important; }
+  .app, .tool-cols { display: block; }
+  .body > section { padding-block: 0 16px; border: 0; }
+  .doc-title { font-size: 20pt; padding-top: 0; }
+  .body:has(#checklist) > .doc-title, .body > .tool:has(#checklist) > h2 { display: none; }
+  .ck-list li, .bars li, .sources div, tr { break-inside: avoid; }
+  .ck-group h3 { break-after: avoid; }
+  .ck-group:last-child { break-inside: avoid; }
+  /* The printed totals keep the numbers behind them. */
+  #calc { grid-template-columns: repeat(3, 1fr); gap: 10px 20px; margin-bottom: 20px; }
+  #calc .muted { display: none; }
+  #calc :is(input, select) { min-height: 0; padding: 0; border: 0; appearance: none; }
+  .ck-list label { min-height: 0; padding: 5px 0; }
+  .ck-table td { height: 28px; }
+  .bar span { print-color-adjust: exact; }
+}

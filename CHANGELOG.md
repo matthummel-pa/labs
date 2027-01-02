@@ -4,6 +4,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com). Versions follow [
 
 ## [Unreleased]
 
+## [1.4.0] - 2027-01-01
+
+### Added
+- Website handover checklist: four questions, then a list you can tick, print, copy or download.
+- Restaurant website cost calculator: three-year totals with dated sources and a link that keeps your numbers.
+- Comparison page: Cobble & Candle, Popmenu, a custom site or Squarespace, and who should choose each.
+- Tests for the calculator math and the checklist. Run them with `npm test`.
+
 ## [1.3.0] - 2026-12-30
 
 ### Added

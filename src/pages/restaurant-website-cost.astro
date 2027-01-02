@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import ToolFooter from '../components/ToolFooter.astro';
+import { CHECKED_LABEL, DEFAULTS, FIELDS, LINKS, POPMENU, SETUP, SOURCES, compare, money, summary } from '../lib/restaurant-cost.js';
+import { toolGraph } from '../lib/seo.js';
+
+const title = 'Restaurant Website Cost Calculator: Three-Year Totals';
+const description = 'Compare three years of Popmenu, Squarespace, a WordPress theme and a custom restaurant website. Real prices, dated sources, no sign-up.';
+const rows = compare(DEFAULTS);
+const said = summary(rows);
+const top = Math.max(...rows.map((r) => r.total));
+
+const numbers = [
+  { key: 'locations', label: 'Locations', hint: 'Popmenu charges per location and gives a discount it doesn’t publish, so the real total may be lower.' },
+  { key: 'addons', label: 'Popmenu add-ons, per month', hint: 'From your quote. Online ordering is an add-on with no published price.' },
+  { key: 'ordering', label: 'Ordering or booking service, per month', hint: 'What you’d pay a separate service if you ran your own site. Leave it at 0 if you don’t need one.' },
+  { key: 'hosting', label: 'WordPress hosting, per month', hint: 'Starts at a renewal price, which is higher than the first-term deal.' },
+  { key: 'upkeep', label: 'WordPress upkeep, per month', hint: 'Starts at the median price of a care plan. Use 0 if you’ll do updates and backups yourself.' },
+  { key: 'setup', label: 'Cobble & Candle setup, one time', hint: `Planned range: ${money(SETUP.low)} to ${money(SETUP.high)}, depending on the work.` },
+  { key: 'custom', label: 'Custom site build, one time', hint: 'Use your own quote. Published estimates run from $1,000 to more than $20,000.' },
+];
+---
+<Base title={`${title} | Matt Hummel Labs`} description={description} heading="What a restaurant website costs over three years" graph={toolGraph(Astro.site, '/restaurant-website-cost/', 'Restaurant website cost calculator', description)}>
+  <section class="tool intro" aria-label="About this calculator">
+    <p class="lede">A monthly plan looks small next to a one-time build. Three years shows the real gap. Change any number and the totals update right here.</p>
+    <p class="muted">I make Cobble &amp; Candle, one of the options below. It isn’t always the cheapest, and the calculator says so. Prices checked {CHECKED_LABEL}.</p>
+  </section>
+
+  <section class="tool" aria-labelledby="calc-h">
+    <h2 id="calc-h">Your numbers</h2>
+    <div class="tool-cols">
+      <form id="calc" class="fields" novalidate>
+        <label>Popmenu plan
+          <select name="plan">{Object.entries(POPMENU).map(([id, p]) => <option value={id} selected={id === DEFAULTS.plan}>{p.name}</option>)}</select>
+        </label>
+        <label>Popmenu billing
+          <select name="billing"><option value="annual">Paid yearly (10% less)</option><option value="monthly">Paid monthly</option></select>
+        </label>
+        {numbers.map(({ key, label, hint }) => (
+          <div class="field">
+            <label for={`f-${key}`}>{label}</label>
+            <input id={`f-${key}`} name={key} type="number" inputmode={key === 'locations' ? 'numeric' : 'decimal'} value={DEFAULTS[key]} min={FIELDS[key].min} max={FIELDS[key].max} step={FIELDS[key].step === 1 || key === 'hosting' ? FIELDS[key].step : 'any'} aria-describedby={`h-${key}`} />
+            <p id={`h-${key}`} class="muted">{hint}</p>
+          </div>
+        ))}
+        <div class="actions"><a class="btn to-totals" href="#totals">See the totals</a><button type="reset" class="button">Reset the numbers</button></div>
+      </form>
+
+      <div class="results">
+        <h3 id="totals" tabindex="-1">Three-year totals</h3>
+        <div role="status"><p class="verdict" data-low>{said.low}</p><p data-versus>{said.versus}</p></div>
+        <ul class="bars">
+          {rows.map((r) => (
+            <li data-row={r.id}>
+              <div class="bar-head"><span data-name>{r.name}</span><strong data-total>{money(r.total)}</strong></div>
+              <div class="bar" aria-hidden="true"><span style={`width:${(r.total / top) * 100}%`}></span></div>
+              <p class="muted"><span data-start>{money(r.start)}</span> to start, then <span data-month>{money(r.month)}</span> a month. First year: <span data-year>{money(r.yearOne)}</span>.</p>
+            </li>
+          ))}
+        </ul>
+        <p class="muted">Yearly bills are shown as a monthly average.</p>
+        <div class="actions">
+          <button type="button" class="btn" data-copy hidden>Copy a link to these numbers</button>
+          <button type="button" class="button" data-print hidden>Print or save as PDF</button>
+        </div>
+        <p class="muted" role="status" data-copied></p>
+        <noscript><p>The calculator needs JavaScript. These totals use the starting numbers on this page.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool" aria-labelledby="not-h">
+    <h2 id="not-h">What the totals leave out</h2>
+    <ul class="notes">
+      <li><strong>These options don’t do the same job.</strong> Popmenu includes email marketing and dish reviews, and higher plans add text messages. A website alone doesn’t.</li>
+      <li><strong>Your time.</strong> Building a Squarespace site or setting up a theme yourself takes hours that aren’t priced here.</li>
+      <li><strong>Per-order and card fees.</strong> Popmenu charges $1.00 per online order, which you can pass to the guest. Other ordering services set their own fees.</li>
+      <li><strong>Domain, photos and writing.</strong> Most restaurants pay for these either way.</li>
+      <li><strong>Price changes, taxes and discounts.</strong> The math holds today’s prices steady for 36 months.</li>
+    </ul>
+  </section>
+
+  <section class="tool" aria-labelledby="next-h">
+    <h2 id="next-h">Which one fits you?</h2>
+    <p>Price is half the answer. The comparison covers who should choose each option, including when to pick Popmenu or Squarespace over mine.</p>
+    <div class="actions"><a class="btn" href="/cobble-candle-vs-popmenu/">Compare the options</a><a class="button" href={LINKS.demo}>Try the Cobble &amp; Candle demo</a><a class="button" href={LINKS.setup}>Ask about setup</a></div>
+  </section>
+
+  <section class="tool" id="sources" aria-labelledby="src-h">
+    <h2 id="src-h">Where the prices come from</h2>
+    <p class="muted">I read each page on {CHECKED_LABEL}. Prices are in US dollars. If one has changed, <a href="mailto:matt@matthummel.com?subject=Restaurant%20cost%20calculator%20price">tell me</a> and I’ll fix it.</p>
+    <dl class="sources">{SOURCES.map((s) => <div><dt><a href={s.url}>{s.name}</a></dt><dd>{s.text}</dd></div>)}</dl>
+  </section>
+  <ToolFooter />
+</Base>
+<script>
+  import { compare, summary, money, clean, DEFAULTS, FIELDS } from '../lib/restaurant-cost.js';
+  import { copyText } from '../lib/copy.js';
+  const form = document.getElementById('calc');
+  const results = document.querySelector('.results');
+  const say = results.querySelector('[data-copied]');
+  const values = () => clean(Object.fromEntries(new FormData(form)));
+  let timer;
+
+  function draw() {
+    const rows = compare(values());
+    const top = Math.max(1, ...rows.map((r) => r.total));
+    for (const r of rows) {
+      const li = results.querySelector(`[data-row="${r.id}"]`);
+      const set = (key, text) => { li.querySelector(`[data-${key}]`).textContent = text; };
+      set('name', r.name); set('total', money(r.total)); set('start', money(r.start)); set('month', money(r.month)); set('year', money(r.yearOne));
+      li.querySelector('.bar span').style.width = `${(r.total / top) * 100}%`;
+    }
+    // The spoken summary waits for a pause in typing, so a screen reader isn't interrupted on every key.
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const s = summary(rows);
+      results.querySelector('[data-low]').textContent = s.low;
+      results.querySelector('[data-versus]').textContent = s.versus;
+    }, 400);
+  }
+  function fill(v) { for (const [k, val] of Object.entries(v)) form.elements[k].value = val; }
+
+  // Numbers in a shared link sit after the #, so they are never sent to a server.
+  function load() {
+    const given = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
+    if (!Object.keys(given).some((k) => k in DEFAULTS)) return;
+    fill(clean(given));
+    draw();
+  }
+  form.addEventListener('input', draw);
+  // On leaving a field, show the number the math really used (limits applied, blanks filled in).
+  form.addEventListener('change', (e) => { if (e.target.name in FIELDS) e.target.value = values()[e.target.name]; draw(); window.mhTrack?.('tool_use', { item_name: 'Restaurant cost calculator' }); });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('reset', () => setTimeout(() => { fill(DEFAULTS); draw(); }));
+  addEventListener('hashchange', load);
+
+  const copy = results.querySelector('[data-copy]');
+  const print = results.querySelector('[data-print]');
+  copy.hidden = print.hidden = false;
+  copy.addEventListener('click', async () => {
+    const link = `${location.origin}${location.pathname}#${new URLSearchParams(Object.entries(values()).map(([k, v]) => [k, String(v)]))}`;
+    say.textContent = (await copyText(link)) ? 'Link copied. Anyone who opens it sees the same numbers.' : `Copy this link: ${link}`;
+  });
+  print.addEventListener('click', () => window.print());
+  load();
+</script>

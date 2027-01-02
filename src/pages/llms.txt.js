@@ -8,7 +8,8 @@ const section = (heading, lines) => `## ${heading}\n\n${lines.join('\n')}\n`;
 
 export const GET = ({ site }) => new Response([
   `# Matt Hummel Labs\n\n> Free website and WordPress developer tools, themes, guides and public code by Matt Hummel, a web and software developer in Gettysburg, PA. Main site: https://matthummel.com/ This site: ${site.href}\n`,
-  section('Free tools', TOOLS.map((t) => line(t.title, t.url, t.text))),
+  section('Free tools', TOOLS.map((t) => line(t.title, new URL(t.url, site).href, t.text))),
+  section('Comparisons', [line('Cobble & Candle, Popmenu or a custom site', new URL('/cobble-candle-vs-popmenu/', site).href, 'Who should choose each, with three-year costs and dated sources.')]),
   section('Themes, plugins and developer kits', FEATURED.map((f) => line(f.title, f.page || f.docs, `${f.kind}. ${STATUS[f.status][0]}.`))),
   section('Apps', BEYOND.map((b) => line(b.title, b.url, b.text))),
   section('Guides', (guides.ok ? guides.pages : []).map((g) => `- [${g.title}](${g.source})`)),

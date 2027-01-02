@@ -5,6 +5,8 @@
 export const STATUS = { sale: ['On sale', 'pill-sale'], free: ['Free', 'pill-free'], published: ['Published', 'pill-published'], soon: ['Coming soon', 'pill-soon'], archived: ['Archived', 'pill-archived'] };
 
 export const TOOLS = [
+  { title: 'Website handover checklist', stack: ['Agencies', 'Print view'], text: 'Four questions, then a handover list for that client, with five tasks they should do alone.', url: '/handover-checklist/', category: 'BusinessApplication' },
+  { title: 'Restaurant website cost calculator', stack: ['Restaurants', 'Dated prices'], text: 'Three-year totals for Popmenu, Squarespace, a WordPress theme and a custom site.', url: '/restaurant-website-cost/', category: 'BusinessApplication' },
   { title: 'Bot-Reality Auditor', stack: ['robots.txt', 'llms.txt'], text: 'Free check of what AI crawlers really get from your site.', url: 'https://bot-drift-auditor.netlify.app/' },
   { title: 'Contrast and Readability Checker', stack: ['WCAG 2.2'], text: 'Check color contrast, hard-to-read copy and weak link labels. Text stays in your browser.', url: 'https://readability-contrast-sim.netlify.app/' },
   { title: 'Blade to Block Playground', stack: ['Sage 11', 'Gutenberg', 'Tailwind CSS'], text: 'Common page sections as Blade, core block markup and Tailwind HTML.', url: 'https://blade-block-playground.netlify.app/' },
@@ -53,7 +55,7 @@ export const DOCS = [
 // Short answers shown in "Questions". `a` is trusted HTML written here, never fetched.
 export const QUESTIONS = [
   { q: 'What is Matt Hummel Labs?', a: 'Labs is the public workspace of Matt Hummel, a web and software developer in Gettysburg, PA. It holds free website tools, WordPress themes and plugins, setup guides, and the Claude Code skills and rules behind them.' },
-  { q: 'Are the tools free?', a: 'Yes. The four <a href="#tools">free tools</a> cost nothing and need no sign-up. The TOCguide plugin, the Claude Code skills and the AI dev standards playbook are free too.' },
+  { q: 'Are the tools free?', a: 'Yes. The <a href="#tools">free tools</a> cost nothing and need no sign-up. The TOCguide plugin, the Claude Code skills and the AI dev standards playbook are free too.' },
   { q: 'How do I check what AI crawlers see on my website?', a: 'Enter a page address in the <a href="https://bot-drift-auditor.netlify.app/">Bot-Reality Auditor</a>. It reads that page, your robots.txt and your AI files, then lists what to fix first and what is mostly hype.' },
   { q: 'How do I check color contrast and readability?', a: 'Use the <a href="https://readability-contrast-sim.netlify.app/">Contrast and Readability Checker</a>. It tests two colors against WCAG 2.2 and flags long sentences, walls of text and weak link labels. Your text stays in your browser.' },
   { q: 'Can I use the code?', a: 'The source for each tool and for this site is on <a href="https://github.com/matthummel-pa">GitHub</a>. Check the license in each repo before you reuse it.' },
