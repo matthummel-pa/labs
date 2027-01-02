@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import ToolFooter from '../components/ToolFooter.astro';
+import { AFTERCARE, DEFAULTS, FEATURES, PLATFORMS, toHtml } from '../lib/handover.js';
+import { toolGraph } from '../lib/seo.js';
+
+const title = 'Website Handover Checklist Generator';
+const description = 'Answer four questions and get a website handover checklist for that client: ownership, access, backups and five tasks they should do alone. Free, no sign-up.';
+---
+<Base title={`${title} | Matt Hummel Labs`} description={description} heading="Website handover checklist" graph={toolGraph(Astro.site, '/handover-checklist/', title, description)}>
+  <section class="tool intro" aria-label="About this tool">
+    <p class="lede">A site is handed over when the client owns every account and can do five everyday jobs without you. Answer four questions and get a list for that site.</p>
+    <p class="muted">For agencies and freelancers. Free, with no sign-up. What you type stays in this browser.</p>
+  </section>
+
+  <section class="tool" aria-labelledby="make-h">
+    <h2 id="make-h">Make your list</h2>
+    <div class="tool-cols">
+      <form id="handover" class="fields" method="dialog" autocomplete="off">
+        <div class="field"><label for="h-site">Client or site name (optional)</label><input id="h-site" name="site" type="text" maxlength="80" /></div>
+        <label>How is the site built?
+          <select name="platform">{Object.entries(PLATFORMS).map(([id, name]) => <option value={id} selected={id === DEFAULTS.platform}>{name}</option>)}</select>
+        </label>
+        <fieldset><legend>What does the site do?</legend>
+          {Object.entries(FEATURES).map(([id, name]) => <label class="check"><input type="checkbox" name="features" value={id} checked={DEFAULTS.features.includes(id)} /><span>{name}</span></label>)}
+        </fieldset>
+        <label>Who looks after it next?
+          <select name="aftercare">{Object.entries(AFTERCARE).map(([id, name]) => <option value={id} selected={id === DEFAULTS.aftercare}>{name}</option>)}</select>
+        </label>
+        <p class="muted">Don’t type passwords here. Share those through a password manager.</p>
+        <noscript><p>The questions need JavaScript. The list on this page is the version for a WordPress site with a contact form.</p></noscript>
+      </form>
+
+      <div class="results">
+        <div class="ck-bar">
+          <p role="status" data-progress></p>
+          <div class="actions">
+            <button type="button" class="btn" data-act="print" hidden>Print or save as PDF</button>
+            <button type="button" class="button" data-act="copy" hidden>Copy as Markdown</button>
+            <button type="button" class="button" data-act="download" hidden>Download .md</button>
+            <button type="button" class="button" data-act="clear" hidden>Start over</button>
+          </div>
+          <p class="muted" role="status" data-said></p>
+        </div>
+        <div id="checklist" set:html={toHtml(DEFAULTS)} />
+      </div>
+    </div>
+  </section>
+
+  <section class="tool" aria-labelledby="why-h">
+    <h2 id="why-h">Why five tasks?</h2>
+    <p>A login and a training video don’t prove anything. Watching someone change their own hours does. If the client gets stuck, you find out while you’re still on the project, not in a Saturday night email.</p>
+    <p>Pick a person who wasn’t in your meetings. Give them the site and the guide, then watch without helping. Fix whatever stops them and try again.</p>
+  </section>
+
+  <section class="tool" aria-labelledby="more-h">
+    <h2 id="more-h">Using this on every project?</h2>
+    <p>I’m planning a WordPress plugin that keeps this list, the update history and the client’s guide inside their own dashboard. It isn’t on sale yet.</p>
+    <div class="actions"><a class="btn" href="https://matthummel.com/get-updates/">Get updates by email</a><a class="button" href="https://handover-care-kit.netlify.app/">See the plugin preview</a></div>
+  </section>
+  <ToolFooter />
+</Base>
+<script>
+  import { clean, stillDone, toHtml, toMarkdown, titleFor, DEFAULTS } from '../lib/handover.js';
+  import { copyText } from '../lib/copy.js';
+  const KEY = 'handover-checklist';
+  const form = document.getElementById('handover');
+  const list = document.getElementById('checklist');
+  const progress = document.querySelector('[data-progress]');
+  const said = document.querySelector('[data-said]');
+  let done = new Set();
+  let last;
+
+  const answers = () => {
+    const f = new FormData(form);
+    return clean({ site: f.get('site'), platform: f.get('platform'), features: f.getAll('features'), aftercare: f.get('aftercare') });
+  };
+  function fill(o) {
+    form.elements.site.value = o.site;
+    form.elements.platform.value = o.platform;
+    form.elements.aftercare.value = o.aftercare;
+    form.querySelectorAll('[name="features"]').forEach((b) => { b.checked = o.features.includes(b.value); });
+  }
+  function count() {
+    const boxes = [...list.querySelectorAll('[data-id]')];
+    progress.textContent = `${boxes.filter((b) => b.checked).length} of ${boxes.length} done`;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ ...answers(), done: [...done] })); } catch { /* storage blocked: the list still works */ } }
+  function draw() { last = answers(); list.innerHTML = toHtml(last, done); count(); }
+
+  form.addEventListener('input', () => {
+    // A tick only counts for the wording that was ticked. Changing the platform rewrites some items.
+    const kept = stillDone(done, last, answers());
+    said.textContent = kept.size < done.size ? 'Some items changed, so their ticks were cleared.' : '';
+    done = kept;
+    draw(); save();
+  });
+  form.addEventListener('change', () => window.mhTrack?.('tool_use', { item_name: 'Handover checklist' }));
+  form.addEventListener('submit', (e) => e.preventDefault());
+  list.addEventListener('change', (e) => {
+    const id = e.target.dataset.id;
+    if (!id) return;
+    if (e.target.checked) done.add(id); else done.delete(id);
+    count(); save();
+  });
+
+  const act = {
+    print: () => window.print(),
+    copy: async () => { said.textContent = (await copyText(toMarkdown(answers(), done))) ? 'Copied. Paste it into Notion, GitHub or a document.' : 'Your browser blocked copying. Use Download instead.'; },
+    download: () => {
+      const name = titleFor(answers()).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      const url = URL.createObjectURL(new Blob([toMarkdown(answers(), done)], { type: 'text/markdown' }));
+      Object.assign(document.createElement('a'), { href: url, download: `${name}.md` }).click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      said.textContent = `Downloaded ${name}.md.`;
+    },
+    clear: () => { done = new Set(); fill(DEFAULTS); try { localStorage.removeItem(KEY); } catch { /* storage blocked */ } draw(); said.textContent = 'Cleared. Nothing is saved in this browser now.'; },
+  };
+  document.querySelectorAll('[data-act]').forEach((b) => { b.hidden = false; b.addEventListener('click', () => act[b.dataset.act]()); });
+
+  try {
+    const old = JSON.parse(localStorage.getItem(KEY));
+    if (old) { fill(clean(old)); done = new Set(Array.isArray(old.done) ? old.done.map(String) : []); }
+  } catch { /* nothing saved, or not readable */ }
+  draw();
+</script>

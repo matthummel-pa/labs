@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import ToolFooter from '../components/ToolFooter.astro';
+import { CHECKED_LABEL, DEFAULTS, LINKS, SETUP, SOURCES, compare, money } from '../lib/restaurant-cost.js';
+
+const title = 'Cobble & Candle vs Popmenu vs a Custom Site';
+const description = 'Who should choose Popmenu, a Cobble & Candle WordPress site, a custom build or Squarespace for a restaurant. Three-year costs, dated prices and limits.';
+const rows = compare(DEFAULTS);
+const of = (id) => rows.find((r) => r.id === id);
+
+const facts = [
+  ['Menu you can edit', 'Yes', 'Yes, with diet and allergen filters', 'If it’s built that way'],
+  ['Online ordering', 'Add-on, plus $1.00 per order', 'No. Link to the service you use', 'Linked or built, at a cost'],
+  ['Table bookings', 'Add-on or higher plan', 'Request form, OpenTable, Resy or a call button', 'Whatever you pay for'],
+  ['Rooms for an inn', 'Not listed on the pricing page', 'Booking requests, with Airbnb, Booking.com and Vrbo calendar sync', 'Whatever you pay for'],
+  ['Email and text marketing', 'Email on every plan. Texts from Essentials', 'Not included', 'Usually a separate service'],
+  ['Who does the updates', 'Popmenu runs the platform', 'You, or a care plan', 'You, or a care plan'],
+  ['If you stop paying', 'Ask before you sign. The pricing page doesn’t say what you can take with you', 'The site keeps working. Theme updates and support stop', 'The site is yours if the contract says so'],
+];
+---
+<Base title={`${title} | Matt Hummel Labs`} description={description} heading="Cobble & Candle, Popmenu or a custom site?">
+  <section class="tool intro" aria-label="Short answer">
+    <p class="lede">Choose Popmenu if you want ordering and marketing run from one place. Choose Cobble &amp; Candle if you want to own a site with menus, hours, tables and rooms. Pay for a custom site when neither one fits how you work.</p>
+    <p class="muted">I make and sell Cobble &amp; Candle, so read this with that in mind. What I say about Popmenu comes only from its public pricing page, read on {CHECKED_LABEL}.</p>
+  </section>
+
+  <section class="tool" aria-labelledby="who-h">
+    <h2 id="who-h">Who should choose each one</h2>
+    <div class="grid two">
+      <article class="card"><h3>Popmenu</h3>
+        <p>Pick it if online orders and repeat guests drive your sales, and you’d rather pay monthly than look after a website.</p>
+        <ul class="notes"><li>Email marketing is on every plan.</li><li>Higher plans add text messages, guest groups and review tools.</li><li>It has phone apps for managing the site.</li></ul>
+        <p><strong>Skip it if</strong> you only need a menu, hours and a phone number.</p></article>
+      <article class="card"><h3>Cobble &amp; Candle</h3>
+        <p>Pick it if you run a restaurant, tavern or inn and want your own WordPress site, especially if you also rent rooms.</p>
+        <ul class="notes"><li>Hours, menus, table requests and room requests live in one dashboard.</li><li>One license covers one website, however many locations it lists.</li><li>You choose the host, and the content stays in your WordPress.</li></ul>
+        <p><strong>Skip it if</strong> you need built-in online ordering or card payments. It takes requests, and you confirm them.</p></article>
+      <article class="card"><h3>A custom site</h3>
+        <p>Pick it if you have an unusual booking process, a system that must connect, or a brand a theme can’t carry.</p>
+        <ul class="notes"><li>You get what you specify, so the brief matters.</li><li>Ask who owns the code, the domain and the hosting.</li></ul>
+        <p><strong>Skip it if</strong> your needs are ordinary. You’d be paying to rebuild menus and hours.</p></article>
+      <article class="card"><h3>Squarespace</h3>
+        <p>Pick it if you have one location, a simple menu and a free weekend. At my starting numbers it costs the least by a wide margin.</p>
+        <ul class="notes"><li>Hosting and updates are included.</li><li>Reservations and ordering come from connected services.</li></ul>
+        <p><strong>Skip it if</strong> you need live hours for several locations, or rooms with a shared calendar.</p></article>
+    </div>
+  </section>
+
+  <section class="tool" aria-labelledby="cost-h">
+    <h2 id="cost-h">What each costs over three years</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Three-year cost table"><table class="compare">
+      <thead><tr><th scope="col">Option</th><th scope="col">To start</th><th scope="col">Monthly average</th><th scope="col">Three years</th></tr></thead>
+      <tbody>{rows.map((r) => <tr><th scope="row">{r.name}</th><td>{money(r.start)}</td><td>{money(r.month)}</td><td><strong>{money(r.total)}</strong></td></tr>)}</tbody>
+    </table></div>
+    <p>The WordPress rows include {money(DEFAULTS.hosting)} a month for hosting and {money(DEFAULTS.upkeep)} a month for upkeep. Do the updates yourself and each drops by {money(DEFAULTS.upkeep * 36)}. Hire a US care plan at its $180 median and each rises by {money((180 - DEFAULTS.upkeep) * 36)}, which puts Cobble &amp; Candle with setup at {money(compare({ upkeep: 180 }).find((r) => r.id === 'candle-setup').total)}, above Popmenu Starter at {money(of('popmenu').total)}.</p>
+    <p class="muted">The setup row uses {money(DEFAULTS.setup)}, the middle of a planned {money(SETUP.low)} to {money(SETUP.high)} range. The custom row uses {money(DEFAULTS.custom)}. Ordering fees and add-ons aren’t included.</p>
+    <div class="actions"><a class="btn" href="/restaurant-website-cost/">Try your own numbers</a></div>
+  </section>
+
+  <section class="tool" aria-labelledby="get-h">
+    <h2 id="get-h">What you get</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Feature table"><table class="compare wide">
+      <thead><tr><th scope="col">What you need</th><th scope="col">Popmenu</th><th scope="col">Cobble &amp; Candle</th><th scope="col">Custom site</th></tr></thead>
+      <tbody>{facts.map(([need, ...cells]) => <tr><th scope="row">{need}</th>{cells.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+    </table></div>
+  </section>
+
+  <section class="tool" aria-labelledby="ask-h">
+    <h2 id="ask-h">Questions to ask before you pay anyone</h2>
+    <ul class="notes">
+      <li>Whose name is on the domain?</li>
+      <li>If I cancel, what can I export: menus, photos, guest emails, the site itself?</li>
+      <li>What does the price become after the first term?</li>
+      <li>Who fixes the site on a Friday night, and how fast?</li>
+      <li>Can I change tonight’s hours from my phone? Show me.</li>
+    </ul>
+  </section>
+
+  <section class="tool" aria-labelledby="try-h">
+    <h2 id="try-h">See if Cobble &amp; Candle fits</h2>
+    <p>Open the demo on your phone and look for the menu, the hours and a table. If it’s close to what you need, tell me about your place and I’ll say whether I’d recommend it.</p>
+    <div class="actions"><a class="btn" href={LINKS.demo}>Try the live demo</a><a class="button" href={LINKS.setup}>Ask about setup</a><a class="button" href={LINKS.product}>Plans and requirements</a></div>
+  </section>
+
+  <section class="tool" aria-labelledby="src-h">
+    <h2 id="src-h">Sources</h2>
+    <p class="muted">Each page was read on {CHECKED_LABEL}. Popmenu and Squarespace have no part in this page. Spot a mistake? <a href="mailto:matt@matthummel.com?subject=Comparison%20page%20correction">Tell me</a> and I’ll correct it.</p>
+    <dl class="sources">{SOURCES.map((s) => <div><dt><a href={s.url}>{s.name}</a></dt><dd>{s.text}</dd></div>)}</dl>
+  </section>
+  <ToolFooter />
+</Base>

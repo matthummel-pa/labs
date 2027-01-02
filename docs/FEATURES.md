@@ -26,3 +26,10 @@ Skip link, a single `h1`, labelled sections, visible focus and reduced-motion su
 ## Free tools and paid products
 
 Two card groups at the top of Projects. Edit the `TOOLS` and `PRODUCTS` lists in `src/lib/projects.js`.
+
+## Tools on this site
+
+- **Website handover checklist** (`/handover-checklist/`). The list is built in `src/lib/handover.js`. Answers and ticks are saved in the visitor's browser only.
+- **Restaurant website cost calculator** (`/restaurant-website-cost/`) and the **comparison page** (`/cobble-candle-vs-popmenu/`). Both read prices, sources and the checked date from `src/lib/restaurant-cost.js`. Recheck every source before you change `CHECKED`.
+
+Run `npm test` after changing either file.

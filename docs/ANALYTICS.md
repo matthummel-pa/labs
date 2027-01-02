@@ -14,6 +14,7 @@ Data is sent only from the `SITE_URL` hostname. Global Privacy Control counts as
 | `social_click` | A social profile | `item_name`, `section` |
 | `nav_click` | Menu or chip navigation | `item_name`, `section` |
 | `copy_command` | A starter command is copied | `item_name` |
+| `tool_use` | An answer is changed in the calculator or checklist. The value is never sent | `item_name` |
 | `section_view` | A section reaches mid-screen, once per page | `section` |
 
 Commenter names, email addresses, phone numbers and typed values are never sent.
