@@ -19,7 +19,7 @@ export const POPMENU = {
 export const SQUARESPACE_CORE = 29; // per month, billed yearly
 export const CANDLE_YEAR = 59.99; // one site, per year
 
-// The setup range is a planned test price. Confirm it with Matt before this goes live.
+// The setup range is a planned test price. Matt approved showing it on 2027-01-01.
 export const SETUP = { low: 950, high: 1950 };
 
 export const SOURCES = [

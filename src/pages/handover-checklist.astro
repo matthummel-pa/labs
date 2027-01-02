@@ -16,7 +16,7 @@ const description = 'Answer four questions and get a website handover checklist 
   <section class="tool" aria-labelledby="make-h">
     <h2 id="make-h">Make your list</h2>
     <div class="tool-cols">
-      <form id="handover" class="fields" autocomplete="off">
+      <form id="handover" class="fields" method="dialog" autocomplete="off">
         <div class="field"><label for="h-site">Client or site name (optional)</label><input id="h-site" name="site" type="text" maxlength="80" /></div>
         <label>How is the site built?
           <select name="platform">{Object.entries(PLATFORMS).map(([id, name]) => <option value={id} selected={id === DEFAULTS.platform}>{name}</option>)}</select>
@@ -61,7 +61,7 @@ const description = 'Answer four questions and get a website handover checklist 
   <ToolFooter />
 </Base>
 <script>
-  import { clean, toHtml, toMarkdown, titleFor, DEFAULTS } from '../lib/handover.js';
+  import { clean, stillDone, toHtml, toMarkdown, titleFor, DEFAULTS } from '../lib/handover.js';
   import { copyText } from '../lib/copy.js';
   const KEY = 'handover-checklist';
   const form = document.getElementById('handover');
@@ -69,6 +69,7 @@ const description = 'Answer four questions and get a website handover checklist 
   const progress = document.querySelector('[data-progress]');
   const said = document.querySelector('[data-said]');
   let done = new Set();
+  let last;
 
   const answers = () => {
     const f = new FormData(form);
@@ -85,9 +86,15 @@ const description = 'Answer four questions and get a website handover checklist 
     progress.textContent = `${boxes.filter((b) => b.checked).length} of ${boxes.length} done`;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ ...answers(), done: [...done] })); } catch { /* storage blocked: the list still works */ } }
-  function draw() { list.innerHTML = toHtml(answers(), done); count(); }
+  function draw() { last = answers(); list.innerHTML = toHtml(last, done); count(); }
 
-  form.addEventListener('input', () => { said.textContent = ''; draw(); save(); });
+  form.addEventListener('input', () => {
+    // A tick only counts for the wording that was ticked. Changing the platform rewrites some items.
+    const kept = stillDone(done, last, answers());
+    said.textContent = kept.size < done.size ? 'Some items changed, so their ticks were cleared.' : '';
+    done = kept;
+    draw(); save();
+  });
   form.addEventListener('change', () => window.mhTrack?.('tool_use', { item_name: 'Handover checklist' }));
   form.addEventListener('submit', (e) => e.preventDefault());
   list.addEventListener('change', (e) => {

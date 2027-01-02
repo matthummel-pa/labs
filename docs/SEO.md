@@ -6,7 +6,7 @@
 | Structured data | `src/lib/seo.js` | WebSite, CollectionPage, Person and the free tools. `toolGraph` covers a tool on its own page. The Person ID matches matthummel.com. |
 | Sitemap | `src/pages/sitemap.xml.js` | Add a path to `PAGES` when a new page's canonical URL is on this site. |
 | Crawler rules | `src/pages/robots.txt.js` | Everyone is allowed, AI crawlers included. |
-| AI text map | `src/pages/llms.txt.js` | Google ignores it. Some other AI tools read it. Built from the project lists, so it stays current. |
+| AI text map | `src/pages/llms.txt.js` | Google ignores it. Some other AI tools read it. Tools, projects and questions come from the project lists. The Comparisons link is typed by hand, so update it if that address changes. |
 | Questions | `QUESTIONS` in `src/lib/projects.js` | Plain answers on the page. No FAQPage markup, because Google stopped showing FAQ results in 2026. |
 | IndexNow | `public/c42d2c10b528c8caa4bd267c36010c1f.txt` and `.github/workflows/deploy.yml` | The key is public by design. |
 

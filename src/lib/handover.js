@@ -51,6 +51,14 @@ function clientTasks(has, wp) {
   ].slice(0, 5);
 }
 
+// Ticks to keep when the answers change. An item whose wording changed has to be checked again.
+export function stillDone(done, before, after) {
+  const words = (o) => new Map(buildChecklist(o).flatMap((s) => s.items.map((i) => [i.id, i.text])));
+  const was = words(before);
+  const now = words(after);
+  return new Set([...done].filter((id) => !was.has(id) || !now.has(id) || was.get(id) === now.get(id)));
+}
+
 export function buildChecklist(raw) {
   const o = clean(raw);
   const has = (f) => o.features.includes(f);

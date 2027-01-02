@@ -12,7 +12,7 @@ const top = Math.max(...rows.map((r) => r.total));
 
 const numbers = [
   { key: 'locations', label: 'Locations', hint: 'Popmenu charges per location and gives a discount it doesn’t publish, so the real total may be lower.' },
-  { key: 'addons', label: 'Popmenu add-ons, per month', hint: 'From your quote. Online ordering is an add-on with no published price.' },
+  { key: 'addons', label: 'Popmenu add-ons, per location, per month', hint: 'From your quote. If it covers every location, divide it by the number of locations. Online ordering is an add-on with no published price.' },
   { key: 'ordering', label: 'Ordering or booking service, per month', hint: 'What you’d pay a separate service if you ran your own site. Leave it at 0 if you don’t need one.' },
   { key: 'hosting', label: 'WordPress hosting, per month', hint: 'Starts at a renewal price, which is higher than the first-term deal.' },
   { key: 'upkeep', label: 'WordPress upkeep, per month', hint: 'Starts at the median price of a care plan. Use 0 if you’ll do updates and backups yourself.' },
@@ -22,7 +22,7 @@ const numbers = [
 ---
 <Base title={`${title} | Matt Hummel Labs`} description={description} heading="What a restaurant website costs over three years" graph={toolGraph(Astro.site, '/restaurant-website-cost/', 'Restaurant website cost calculator', description)}>
   <section class="tool intro" aria-label="About this calculator">
-    <p class="lede">A monthly plan looks small next to a one-time build. Three years shows the real gap. Change any number and the totals update right here.</p>
+    <p class="lede">A monthly plan looks small next to a one-time build. Three years shows the real gap. Change the numbers below and the totals update right here.</p>
     <p class="muted">I make Cobble &amp; Candle, one of the options below. It isn’t always the cheapest, and the calculator says so. Prices checked {CHECKED_LABEL}.</p>
   </section>
 
@@ -113,11 +113,13 @@ const numbers = [
     }
     // The spoken summary waits for a pause in typing, so a screen reader isn't interrupted on every key.
     clearTimeout(timer);
-    timer = setTimeout(() => {
-      const s = summary(rows);
-      results.querySelector('[data-low]').textContent = s.low;
-      results.querySelector('[data-versus]').textContent = s.versus;
-    }, 400);
+    timer = setTimeout(tell, 400);
+  }
+  function tell() {
+    clearTimeout(timer);
+    const s = summary(compare(values()));
+    results.querySelector('[data-low]').textContent = s.low;
+    results.querySelector('[data-versus]').textContent = s.versus;
   }
   function fill(v) { for (const [k, val] of Object.entries(v)) form.elements[k].value = val; }
 
@@ -134,6 +136,7 @@ const numbers = [
   form.addEventListener('submit', (e) => e.preventDefault());
   form.addEventListener('reset', () => setTimeout(() => { fill(DEFAULTS); draw(); }));
   addEventListener('hashchange', load);
+  addEventListener('beforeprint', tell); // covers the button and the browser's own Print command
 
   const copy = results.querySelector('[data-copy]');
   const print = results.querySelector('[data-print]');

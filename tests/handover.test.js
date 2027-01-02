@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildChecklist, toHtml, toMarkdown, clean, PLATFORMS, FEATURES, AFTERCARE } from '../src/lib/handover.js';
+import { buildChecklist, toHtml, toMarkdown, clean, stillDone, PLATFORMS, FEATURES, AFTERCARE } from '../src/lib/handover.js';
 
 const ids = (o) => buildChecklist(o).flatMap((s) => s.items.map((i) => i.id));
 const keys = Object.keys(FEATURES);
@@ -25,7 +25,7 @@ test('the answers change the list', () => {
 test('a typed site name cannot add markup', () => {
   const site = '<img src=x onerror=alert(1)>';
   assert.ok(!toHtml({ site }).includes('<img'));
-  assert.ok(!toMarkdown({ site }).includes('\n<img'));
+  assert.equal(toMarkdown({ site }).split('\n')[0], '# Website handover: \\<img src=x onerror=alert(1)\\>');
   assert.equal(clean({ site: 'a'.repeat(500) }).site.length, 80);
 });
 
@@ -33,4 +33,10 @@ test('ticked items stay ticked in both exports', () => {
   const done = new Set(['own-domain']);
   assert.match(toHtml({}, done), /data-id="own-domain" checked/);
   assert.match(toMarkdown({}, done), /- \[x\] The domain is registered/);
+});
+
+test('a tick is cleared when its wording changes, and kept when it does not', () => {
+  const done = new Set(['own-domain', 'care-updates']);
+  assert.deepEqual([...stillDone(done, { platform: 'blocks' }, { platform: 'static' })], ['own-domain']);
+  assert.deepEqual([...stillDone(done, { platform: 'blocks' }, { platform: 'builder' })], [...done]);
 });
